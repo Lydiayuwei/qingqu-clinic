@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️【可改文字】瀏覽器分頁標題、搜尋引擎摘要 -->
+  <title>衛教專欄｜清渠中醫診所</title>
+  <meta name="description" content="清渠中醫診所衛教專欄：四季養生、睡眠、婦科等中醫健康知識。">
+
+  <!-- 字型：Noto Serif TC（標題）＋ Noto Sans TC（內文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="subpage">
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  【Header 頁首導覽列】                                      ║
+     ║  ✏️ 可改文字：品牌名稱、選單文字                              ║
+     ║  🔗 每個選單連到一個分頁（about.html、news.html…）            ║
+     ║  ⚠️ 每一頁都有一份 Header，改選單時記得每頁都要改               ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="清渠中醫 回到首頁">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" />
+        <path d="M6 15c3-3 6-3 10 0s7 3 10 0M6 20c3-3 6-3 10 0s7 3 10 0" />
+      </svg>
+      <span class="brand-name">清渠中醫</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主選單">
+      <a href="about.html">關於清渠</a>
+      <a href="treatments.html">診療項目</a>
+      <a href="doctors.html">醫師介紹</a>
+      <a href="news.html">最新消息</a>
+      <a href="articles.html" aria-current="page">衛教專欄</a>
+      <a href="#contact">聯絡資訊</a>
+      <a href="appointment.html" class="btn btn-line nav-cta">預約掛號</a>
+    </nav>
+
+    <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<main id="top">
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║  【分頁標題區】✏️ 可改文字：英文小標、標題、簡介                ║
+       ╚══════════════════════════════════════════════════════════╝ -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="目前位置"><a href="index.html">首頁</a><span>／</span>衛教專欄</nav>
+      <p class="eyebrow reveal">JOURNAL</p>
+      <h1 class="page-title reveal">衛教專欄</h1>
+      <p class="page-lead reveal">從節氣、飲食到日常作息，分享貼近生活的中醫觀點。</p>
+    </div>
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <path d="M0 20 C100 6 200 6 300 20 S500 34 600 20 S800 6 900 20 S1100 34 1200 20" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║  【衛教文章列表】                                           ║
+       ║  ✏️ 每個 <article class="article-card"> 是一篇文章預覽        ║
+       ║     可改：分類標籤、日期、標題、摘要                           ║
+       ║  🔗 文章連結：改 href="#" 為文章頁面網址                      ║
+       ╚══════════════════════════════════════════════════════════╝ -->
+  <section class="section articles">
+    <div class="container article-grid">
+
+        <article class="article-card reveal">
+          <a href="#">
+            <div class="article-meta">
+              <span class="article-tag">四季養生</span>
+              <time datetime="2026-12-01">2026.12.01</time>
+            </div>
+            <h2>冬至前後，如何順應「藏」的節氣照顧自己</h2>
+            <p>冬季在中醫觀點中屬「藏」，是蓄養精氣的時節。從作息、飲食到情緒，談談這個季節可以留意的生活細節。</p>
+            <span class="read-more">閱讀全文</span>
+          </a>
+        </article>
+
+        <article class="article-card reveal">
+          <a href="#">
+            <div class="article-meta">
+              <span class="article-tag">睡眠</span>
+              <time datetime="2026-11-15">2026.11.15</time>
+            </div>
+            <h2>睡不好，不一定只是「想太多」：從中醫看睡眠</h2>
+            <p>難以入睡、容易醒來、多夢——這些不同的睡眠困擾，在中醫裡可能對應不同的體質傾向。本文帶您初步認識。</p>
+            <span class="read-more">閱讀全文</span>
+          </a>
+        </article>
+
+        <article class="article-card reveal">
+          <a href="#">
+            <div class="article-meta">
+              <span class="article-tag">婦科</span>
+              <time datetime="2026-10-28">2026.10.28</time>
+            </div>
+            <h2>經期前後的身體訊號，值得被好好記錄</h2>
+            <p>週期長短、經血顏色、經前情緒與睡眠變化，都是看診時重要的參考。分享一個簡單的自我記錄方式。</p>
+            <span class="read-more">閱讀全文</span>
+          </a>
+        </article>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║  【頁面底部預約引導】🔗 按鈕連到預約掛號頁                      ║
+       ╚══════════════════════════════════════════════════════════╝ -->
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <p class="cta-band-text reveal">想進一步了解自己的體質，歡迎預約看診。</p>
+      <a href="appointment.html" class="btn btn-solid reveal">預約掛號</a>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  【Footer 頁尾】                                            ║
+     ║  ⚠️ 每一頁都有一份 Footer，改資料時 7 個 .html 都要改           ║
+     ║                                                            ║
+     ║  ✏️ 社群連結：找「社群圖示」，改每個 <a href="..."> 的網址     ║
+     ║       LINE 已填官方帳號；Instagram、Facebook 目前是 # 佔位   ║
+     ║  ✏️ 門診時間：找「門診時間」表格（● 有看診，留空為休診）        ║
+     ║  ✏️ 地址電話：找「聯絡資訊」                                  ║
+     ║       電話要改兩處：顯示的號碼 ＋ href="tel:..." 的數字        ║
+     ║  ✏️ 地圖：找「Google 地圖」，換 iframe 的 src 網址             ║
+     ║                                                            ║
+     ║  版面：桌機左中右三欄／平板兩列／手機單欄，由 style.css 第 19 段控制 ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid footer-layout">
+
+    <!-- 品牌：標題＋副標 -->
+    <div class="footer-brand">
+      <p class="footer-name">清渠中醫診所</p>
+      <p class="footer-slogan">調和臟腑 · 溯本求源</p>
+    </div>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  【社群圖示】                                            ║
+         ║  ✏️ 改連結：把 href="#" 換成社群網址，例如：               ║
+         ║     Instagram → href="https://www.instagram.com/帳號/"   ║
+         ║     Facebook  → href="https://www.facebook.com/粉專/"    ║
+         ║  ⚠️ 前後的英文雙引號 " 要保留                             ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <ul class="footer-social">
+      <li>
+        <!-- ✏️ LINE 官方帳號網址 -->
+        <a href="https://lin.ee/RzG8T9f" target="_blank" rel="noopener" aria-label="清渠中醫 LINE 官方帳號（另開新分頁）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.6 7.1l-.5 2.9 4.2-3C18.4 16.9 21 14.1 21 10.8c0-4-4-7.2-9-7.2z"/><path d="M7.6 9.2v3.4h1.8M11.2 9.2v3.4M13.2 12.6V9.2l2.4 3.4V9.2M18.4 9.2h-1.6v3.4h1.6M16.8 10.9h1.4"/></svg>
+        </a>
+      </li>
+      <li>
+        <!-- ✏️ Instagram 網址（目前是 # 佔位） -->
+        <a href="#" target="_blank" rel="noopener" aria-label="清渠中醫 Instagram（另開新分頁）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+        </a>
+      </li>
+      <li>
+        <!-- ✏️ Facebook 網址（目前是 # 佔位） -->
+        <a href="#" target="_blank" rel="noopener" aria-label="清渠中醫 Facebook 粉絲專頁（另開新分頁）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13.2 20.4v-8.6c0-1.6.8-2.6 2.4-2.6h1.1M10.2 13h5.6"/></svg>
+        </a>
+      </li>
+    </ul>
+
+    <!-- 網站導覽（2 欄，由上往下排：左欄 4 個、右欄 3 個） -->
+    <nav class="footer-nav" aria-label="頁尾導覽">
+      <ul class="footer-links">
+        <li><a href="about.html">關於清渠</a></li>
+        <li><a href="treatments.html">診療項目</a></li>
+        <li><a href="selfpay.html">自費項目</a></li>
+        <li><a href="doctors.html">醫師介紹</a></li>
+        <li><a href="news.html">最新消息</a></li>
+        <li><a href="articles.html">衛教專欄</a></li>
+        <li><a href="appointment.html">預約掛號</a></li>
+      </ul>
+    </nav>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  【門診時間】                                            ║
+         ║  ✏️ 改時段：直接改文字；改看診日：格子裡放 ● 或留空         ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <div class="footer-col footer-hours">
+      <h4>門診時間</h4>
+      <table class="hours-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">一</th><th scope="col">二</th><th scope="col">三</th><th scope="col">四</th><th scope="col">五</th><th scope="col">六</th><th scope="col">日</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">早診<small>09:00–12:30</small></th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+          <tr><th scope="row">午診<small>14:00–17:30</small></th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+          <tr><th scope="row">晚診<small>18:00–21:30</small></th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="footer-note">※ 休診前 10 分鐘停止掛號。國定假日另行公告。</p>
+    </div>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  【聯絡資訊＋地圖】                                       ║
+         ║  ✏️ 地址：改 <dd> 裡的文字                                ║
+         ║  ✏️ 電話：改兩處 → href="tel:0300000000" 的數字（不含 -）  ║
+         ║                  ＋ 顯示的 03-000-0000                    ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <div class="footer-col footer-contact-col">
+      <h4>聯絡資訊</h4>
+      <dl class="footer-contact">
+        <dt>地址</dt>
+        <dd>新竹縣竹北市嘉豐十一路二段12號</dd>
+        <dt>電話</dt>
+        <dd><a href="tel:0300000000">03-000-0000</a></dd>
+      </dl>
+
+      <!-- ╔═════════════════════════════════════════════════════╗
+           ║  【Google 地圖】                                       ║
+           ║  ✏️ 換地圖：Google 地圖搜尋診所 →「分享」→「嵌入地圖」    ║
+           ║     → 複製 HTML，只把裡面 src="..." 的網址換到下面          ║
+           ║     <iframe> 的 src，其他屬性保留                          ║
+           ║  ⚠️ 不用加 width、height，地圖會自動填滿 4:3 的框           ║
+           ║  地圖預設是低彩度暖灰色，滑鼠移上去會恢復原色。              ║
+           ╚═════════════════════════════════════════════════════╝ -->
+      <div class="footer-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d57946.60736252698!2d120.9584113!3d24.806992!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346837ac97340173%3A0x279e95cf120853c8!2z5riF5rig5Lit6Yar6Ki65omA!5e0!3m2!1szh-TW!2stw!4v1797346899533!5m2!1szh-TW!2stw" title="清渠中醫診所 地圖位置" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <!-- ✏️ 地圖下方兩個連結（都在新分頁開啟）
+           「在 Google 地圖中開啟」→ 診所在 Google 地圖的分享網址
+           「導航前往」→ 直接開啟 Google 地圖路線規劃，目的地＝清渠中醫診所 -->
+      <div class="footer-map-links">
+        <a href="https://maps.app.goo.gl/8QehnTZkNdjPgNvz8" class="footer-map-link" target="_blank" rel="noopener">在 Google 地圖中開啟</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B8%85%E6%B8%A0%E4%B8%AD%E9%86%AB%E8%A8%BA%E6%89%80" class="footer-map-link" target="_blank" rel="noopener">導航前往</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="disclaimer">
+      本網站內容僅供衛生教育參考，不能取代醫師之診斷與治療。
+      每個人的體質與病況不同，實際診療方式與效果因人而異，須經醫師親自診察後評估。
+      如有身體不適，請儘速就醫。
+    </p>
+    <p class="copyright">© <span data-year>2026</span> 清渠中醫診所 All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️【可改文字】瀏覽器分頁標題、搜尋引擎摘要 -->
+  <title>診療項目｜清渠中醫診所</title>
+  <meta name="description" content="清渠中醫診所（新竹縣竹北市）診療項目：內科疾病、針傷治療、婦科調養、兒科體質／青少年成長、客製化水煎藥與自費項目。">
+
+  <!-- 字型：Noto Serif TC（標題）＋ Noto Sans TC（內文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="subpage">
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  【Header 頁首導覽列】                                      ║
+     ║  ✏️ 可改文字：品牌名稱、選單文字                              ║
+     ║  🔗 每個選單連到一個分頁（about.html、news.html…）            ║
+     ║  ⚠️ 每一頁都有一份 Header，改選單時記得每頁都要改               ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="清渠中醫 回到首頁">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" />
+        <path d="M6 15c3-3 6-3 10 0s7 3 10 0M6 20c3-3 6-3 10 0s7 3 10 0" />
+      </svg>
+      <span class="brand-name">清渠中醫</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主選單">
+      <a href="about.html">關於清渠</a>
+      <a href="treatments.html" aria-current="page">診療項目</a>
+      <a href="doctors.html">醫師介紹</a>
+      <a href="news.html">最新消息</a>
+      <a href="articles.html">衛教專欄</a>
+      <a href="#contact">聯絡資訊</a>
+      <a href="appointment.html" class="btn btn-line nav-cta">預約掛號</a>
+    </nav>
+
+    <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<main id="top">
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║  【分頁標題區】✏️ 可改文字：英文小標、標題、簡介                ║
+       ╚══════════════════════════════════════════════════════════╝ -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="目前位置"><a href="index.html">首頁</a><span>／</span>診療項目</nav>
+      <p class="eyebrow reveal">SERVICES</p>
+      <h1 class="page-title reveal">診療項目</h1>
+      <p class="page-lead reveal">每個人的體質與生活節奏不同，相同的症狀也可能有不同的成因。實際調理方式皆由醫師診察評估後，與您共同討論決定。</p>
+    </div>
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+        <path d="M0 20 C100 6 200 6 300 20 S500 34 600 20 S800 6 900 20 S1100 34 1200 20" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║  【快速跳轉連結】                                            ║
+       ║  ✏️ 文字可改；⚠️ href="#..." 要對應下方各項目的 id            ║
+       ╚══════════════════════════════════════════════════════════╝ -->
+  <nav class="treat-jump" aria-label="診療項目快速跳轉">
+    <div class="container">
+      <ul>
+        <li><a href="#internal">內科疾病</a></li>
+        <li><a href="#acupuncture">針傷治療</a></li>
+        <li><a href="#gynecology">婦科調養</a></li>
+        <li><a href="#pediatrics">兒科體質／青少年成長</a></li>
+        <li><a href="#decoction">客製化水煎藥</a></li>
+        <li><a href="selfpay.html">自費項目</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║  【診療項目 詳細說明】圖文左右交錯                             ║
+       ║  ✏️ 每個 <article class="treat-row"> 是一個項目                ║
+       ║  🖼️ 照片放在 images/，檔名寫在各項目上方的註解                  ║
+       ║     檔案不存在時，會自動顯示細框佔位，不會破圖                   ║
+       ║  ⚠️ 左右交錯是自動的（單數項照片在左），新增刪除不用調整         ║
+       ║  ⚖️ 文案請避免「治癒」「保證」「根治」等字眼（醫療法規範）       ║
+       ╚══════════════════════════════════════════════════════════╝ -->
+  <section class="section treat-section">
+    <div class="container">
+
+      <!-- ── 項目 一：內科疾病（id="internal"，首頁卡片與上方跳轉連結會連到這裡，請勿刪除 id）──
+           🖼️ 照片：images/treat-internal.webp（建議直式 4:5，例如 1200×1500）
+           ✏️ 可改：標題、英文副標、內文 <p>、標籤 <li> -->
+      <article class="treat-row" id="internal">
+        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/treat-internal.webp｜建議直式 4:5 把脈照片">
+          <img data-parallax="0.05" src="images/treat-internal.webp" alt="醫師為患者把脈" loading="lazy">
+        </div>
+        <div class="treat-text reveal">
+          <span class="treatment-no">一</span>
+          <h2 class="treat-title">內科疾病</h2>
+          <p class="treatment-en">Internal Medicine</p>
+          <div class="treat-body">
+              <p>長時間盯著螢幕，會議一個接一個，下班時天早已黑了，晚餐草草解決，睡前還在回訊息——這是許多竹科人的日常。年紀輕輕，健檢報告上卻開始出現紅字：血壓、血糖、血脂悄悄偏高，眼睛總是乾澀、痠脹，看螢幕看到模糊。</p>
+              <p>這些變化不是突然發生的，而是身體長期透支後發出的提醒。我們會從您的作息、飲食與壓力來源一起了解，以辨證論治評估臟腑與氣血的狀態，開立適合的方藥，並給您在忙碌生活中也做得到的調整建議。若您正在服用西藥或定期追蹤，我們也會與原有的治療相互配合。</p>
+              <p>此外，慢性腎臟病的照護、癌症治療期間的疲倦與食慾不振，以及腸胃、睡眠、過敏等體質問題，也都是常見的調理方向。初診時，建議攜帶近期的健檢報告與用藥清單。</p>
+          </div>
+          <ul class="tag-list"><li>三高調理</li><li>眼睛乾澀疲勞</li><li>慢性腎病</li><li>癌症治療期間照護</li><li>腸胃與睡眠</li><li>過敏體質</li></ul>
+        </div>
+      </article>
+
+      <!-- ── 項目 二：針傷治療（id="acupuncture"，首頁卡片與上方跳轉連結會連到這裡，請勿刪除 id）──
+           🖼️ 照片：images/treat-acupuncture.webp（建議直式 4:5，例如 1200×1500）
+           ✏️ 可改：標題、英文副標、內文 <p>、標籤 <li> -->
+      <article class="treat-row" id="acupuncture">
+        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/treat-acupuncture.webp｜建議直式 4:5 針灸照片">
+          <img data-parallax="0.05" src="images/treat-acupuncture.webp" alt="針灸治療" loading="lazy">
+        </div>
+        <div class="treat-text reveal">
+          <span class="treatment-no">二</span>
+          <h2 class="treat-title">針傷治療</h2>
+          <p class="treatment-en">Acupuncture &amp; Pain Care</p>
+          <div class="treat-body">
+              <p>肩頸僵硬、腰背痠痛、久坐久站的筋骨不適，或運動中的拉傷與扭傷，常常不只是單一部位的問題。醫師會從經絡穴位與肌肉骨骼結構一併觀察，評估受力與活動方式，以細針溫和施作，協助放鬆緊繃、改善活動度，並搭配日常姿勢與伸展的建議，讓身體慢慢找回順暢的節奏。</p>
+          </div>
+          <ul class="tag-list"><li>肩頸痠痛</li><li>腰背不適</li><li>運動傷害</li><li>筋膜緊繃</li><li>經絡調理</li></ul>
+        </div>
+      </article>
+
+      <!-- ── 項目 三：婦科調養（id="gynecology"，首頁卡片與上方跳轉連結會連到這裡，請勿刪除 id）──
+           🖼️ 照片：images/treat-gynecology.webp（建議直式 4:5，例如 1200×1500）
+           ✏️ 可改：標題、英文副標、內文 <p>、標籤 <li> -->
+      <article class="treat-row" id="gynecology">
+        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/treat-gynecology.webp｜建議直式 4:5 照片">
+          <img data-parallax="0.05" src="images/treat-gynecology.webp" alt="女性在溫暖的房間中休息" loading="lazy">
+        </div>
+        <div class="treat-text reveal">
+          <span class="treatment-no">三</span>
+          <h2 class="treat-title">婦科調養</h2>
+          <p class="treatment-en">Gynecology</p>
+          <div class="treat-body">
+              <p>女性的身體，隨著月經週期與生命階段不斷變化。從經期前後的不適、週期紊亂、多囊性卵巢，到備孕期的體質調養、產後的恢復，以及更年期的身心轉換，我們依您的週期與身體狀態，安排循序漸進的調理計畫，陪您在每個階段好好照顧自己。</p>
+          </div>
+          <ul class="tag-list"><li>經期調理</li><li>多囊性卵巢</li><li>備孕調養</li><li>產後照護</li><li>更年期</li></ul>
+        </div>
+      </article>
+
+      <!-- ── 項目 四：兒科體質／青少年成長（id="pediatrics"，首頁卡片與上方跳轉連結會連到這裡，請勿刪除 id）──
+           🖼️ 照片：images/treat-pediatrics.webp（建議直式 4:5，例如 1200×1500）
+           ✏️ 可改：標題、英文副標、內文 <p>、標籤 <li> -->
+      <article class="treat-row" id="pediatrics">
+        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/treat-pediatrics.webp｜建議直式 4:5 孩子玩積木照片">
+          <img data-parallax="0.05" src="images/treat-pediatrics.webp" alt="孩子在玩積木" loading="lazy">
+        </div>
+        <div class="treat-text reveal">
+          <span class="treatment-no">四</span>
+          <h2 class="treat-title">兒科體質／青少年成長</h2>
+          <p class="treatment-en">Pediatrics &amp; Adolescence</p>
+          <div class="treat-body">
+              <p>孩子不是縮小版的大人，體質與需求也隨著成長不斷改變。我們針對容易過敏、鼻子不適、腸胃虛弱、食慾不佳或睡不安穩的孩子，依體質溫和調理；也陪伴青春期的孩子，照顧成長發育階段的體力、作息與初經前後的身心變化。用藥會依年齡與體重斟酌劑量，也會考量孩子的服藥習慣。</p>
+          </div>
+          <ul class="tag-list"><li>過敏體質</li><li>腸胃與食慾</li><li>睡眠作息</li><li>成長發育</li><li>青春期照護</li></ul>
+        </div>
+      </article>
+
+      <!-- ── 項目 五：客製化水煎藥（id="decoction"，首頁卡片與上方跳轉連結會連到這裡，請勿刪除 id）──
+           🖼️ 照片：images/treat-decoction.webp（建議直式 4:5，例如 1200×1500）
+           ✏️ 可改：標題、英文副標、引言、引文與出處、內文 <p>、標籤 <li> -->
+      <article class="treat-row" id="decoction">
+        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/treat-decoction.webp｜建議直式 4:5 照片">
+          <img data-parallax="0.05" src="images/treat-decoction.webp" alt="陶鍋中煎煮的中藥" loading="lazy">
+        </div>
+        <div class="treat-text reveal">
+          <span class="treatment-no">五</span>
+          <h2 class="treat-title">客製化水煎藥</h2>
+          <p class="treatment-en">Custom Herbal Decoction</p>
+          <!-- ✏️ 引言（明體、字級略大） -->
+          <p class="treat-lead">一人一方，讓每一帖藥都有其所本</p>
+          <!-- ✏️ 引文：<p> 是引文，<cite> 是出處 -->
+          <blockquote class="verse treat-verse">
+            <p>謹察陰陽所在而調之，以平為期。</p>
+            <cite>——《黃帝內經・素問》〈至真要大論〉</cite>
+          </blockquote>
+          <div class="treat-body">
+            <p>中醫講究辨證論治，看的不只是眼前的症狀，更是個人體質、臟腑氣血，以及疾病一路以來的變化。</p>
+            <p>對於病程較長、症候複雜，或需要細緻調整治療方向的情況，醫師會依診察結果，斟酌藥材特性、配伍與劑量，量身擬定水煎藥處方，並隨著身體狀態與病程變化，適時調整用藥。</p>
+            <p>傳統水煎藥保有依個別處方選用藥材、調整配伍與煎煮方式的彈性；科學中藥則有攜帶方便、服用便利、劑量標準化的優點。兩者各有所長，醫師會依您的病情與生活型態，與您一起討論適合的劑型。</p>
+            <p>清渠提供代煎與宅配服務：藥材由診所依處方煎煮、分裝成每次服用的藥包，再宅配到府，忙碌的時候也能按時服藥。保存方式與服用方法，取藥時會詳細說明。</p>
+            <p>我們相信，治療不只是追求便利與速度，而是回到疾病本身，審慎辨證，讓每一帖藥都符合您真正的需要。</p>
+          </div>
+          <ul class="tag-list"><li>一人一方</li><li>隨證調方</li><li>病程較長</li><li>症候複雜</li><li>劑型評估</li><li>代煎宅配</li></ul>
+        </div>
+      </article>
+
+      <!-- ╔═══════════════════════════════════════════════════════╗
+           ║  【項目 六：自費項目 導引】                                ║
+           ║  自費項目的完整介紹在 selfpay.html，這裡只放簡短說明與按鈕   ║
+           ║  ✏️ 可改：說明文字 <p class="treat-guide-text">            ║
+           ║  ⚠️ 請勿刪除 id="self-pay"（舊連結可能會連到這裡）          ║
+           ╚═══════════════════════════════════════════════════════╝ -->
+      <article class="treat-guide reveal" id="self-pay">
+        <span class="treatment-no">六</span>
+        <h2 class="treat-title">自費項目</h2>
+        <p class="treatment-en">Self-pay Services</p>
+        <p class="treat-guide-text">小針刀、結構調整、浮針、美顏針、MTS 微針、AMCT 美式脊骨神經矯正技術等自費治療，皆需經醫師評估後施作。</p>
+        <a href="selfpay.html" class="btn btn-line btn-more">了解自費項目</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║  【頁面底部預約引導】🔗 按鈕連到預約掛號頁                      ║
+       ╚══════════════════════════════════════════════════════════╝ -->
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <p class="cta-band-text reveal">想進一步了解自己的體質，歡迎預約看診。</p>
+      <a href="appointment.html" class="btn btn-solid reveal">預約掛號</a>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║  【Footer 頁尾】                                            ║
+     ║  ⚠️ 每一頁都有一份 Footer，改資料時 7 個 .html 都要改           ║
+     ║                                                            ║
+     ║  ✏️ 社群連結：找「社群圖示」，改每個 <a href="..."> 的網址     ║
+     ║       LINE 已填官方帳號；Instagram、Facebook 目前是 # 佔位   ║
+     ║  ✏️ 門診時間：找「門診時間」表格（● 有看診，留空為休診）        ║
+     ║  ✏️ 地址電話：找「聯絡資訊」                                  ║
+     ║       電話要改兩處：顯示的號碼 ＋ href="tel:..." 的數字        ║
+     ║  ✏️ 地圖：找「Google 地圖」，換 iframe 的 src 網址             ║
+     ║                                                            ║
+     ║  版面：桌機左中右三欄／平板兩列／手機單欄，由 style.css 第 19 段控制 ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid footer-layout">
+
+    <!-- 品牌：標題＋副標 -->
+    <div class="footer-brand">
+      <p class="footer-name">清渠中醫診所</p>
+      <p class="footer-slogan">調和臟腑 · 溯本求源</p>
+    </div>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  【社群圖示】                                            ║
+         ║  ✏️ 改連結：把 href="#" 換成社群網址，例如：               ║
+         ║     Instagram → href="https://www.instagram.com/帳號/"   ║
+         ║     Facebook  → href="https://www.facebook.com/粉專/"    ║
+         ║  ⚠️ 前後的英文雙引號 " 要保留                             ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <ul class="footer-social">
+      <li>
+        <!-- ✏️ LINE 官方帳號網址 -->
+        <a href="https://lin.ee/RzG8T9f" target="_blank" rel="noopener" aria-label="清渠中醫 LINE 官方帳號（另開新分頁）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.6 7.1l-.5 2.9 4.2-3C18.4 16.9 21 14.1 21 10.8c0-4-4-7.2-9-7.2z"/><path d="M7.6 9.2v3.4h1.8M11.2 9.2v3.4M13.2 12.6V9.2l2.4 3.4V9.2M18.4 9.2h-1.6v3.4h1.6M16.8 10.9h1.4"/></svg>
+        </a>
+      </li>
+      <li>
+        <!-- ✏️ Instagram 網址（目前是 # 佔位） -->
+        <a href="#" target="_blank" rel="noopener" aria-label="清渠中醫 Instagram（另開新分頁）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+        </a>
+      </li>
+      <li>
+        <!-- ✏️ Facebook 網址（目前是 # 佔位） -->
+        <a href="#" target="_blank" rel="noopener" aria-label="清渠中醫 Facebook 粉絲專頁（另開新分頁）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13.2 20.4v-8.6c0-1.6.8-2.6 2.4-2.6h1.1M10.2 13h5.6"/></svg>
+        </a>
+      </li>
+    </ul>
+
+    <!-- 網站導覽（2 欄，由上往下排：左欄 4 個、右欄 3 個） -->
+    <nav class="footer-nav" aria-label="頁尾導覽">
+      <ul class="footer-links">
+        <li><a href="about.html">關於清渠</a></li>
+        <li><a href="treatments.html">診療項目</a></li>
+        <li><a href="selfpay.html">自費項目</a></li>
+        <li><a href="doctors.html">醫師介紹</a></li>
+        <li><a href="news.html">最新消息</a></li>
+        <li><a href="articles.html">衛教專欄</a></li>
+        <li><a href="appointment.html">預約掛號</a></li>
+      </ul>
+    </nav>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  【門診時間】                                            ║
+         ║  ✏️ 改時段：直接改文字；改看診日：格子裡放 ● 或留空         ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <div class="footer-col footer-hours">
+      <h4>門診時間</h4>
+      <table class="hours-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">一</th><th scope="col">二</th><th scope="col">三</th><th scope="col">四</th><th scope="col">五</th><th scope="col">六</th><th scope="col">日</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">早診<small>09:00–12:30</small></th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+          <tr><th scope="row">午診<small>14:00–17:30</small></th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+          <tr><th scope="row">晚診<small>18:00–21:30</small></th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="footer-note">※ 休診前 10 分鐘停止掛號。國定假日另行公告。</p>
+    </div>
+
+    <!-- ╔═══════════════════════════════════════════════════════╗
+         ║  【聯絡資訊＋地圖】                                       ║
+         ║  ✏️ 地址：改 <dd> 裡的文字                                ║
+         ║  ✏️ 電話：改兩處 → href="tel:0300000000" 的數字（不含 -）  ║
+         ║                  ＋ 顯示的 03-000-0000                    ║
+         ╚═══════════════════════════════════════════════════════╝ -->
+    <div class="footer-col footer-contact-col">
+      <h4>聯絡資訊</h4>
+      <dl class="footer-contact">
+        <dt>地址</dt>
+        <dd>新竹縣竹北市嘉豐十一路二段12號</dd>
+        <dt>電話</dt>
+        <dd><a href="tel:0300000000">03-000-0000</a></dd>
+      </dl>
+
+      <!-- ╔═════════════════════════════════════════════════════╗
+           ║  【Google 地圖】                                       ║
+           ║  ✏️ 換地圖：Google 地圖搜尋診所 →「分享」→「嵌入地圖」    ║
+           ║     → 複製 HTML，只把裡面 src="..." 的網址換到下面          ║
+           ║     <iframe> 的 src，其他屬性保留                          ║
+           ║  ⚠️ 不用加 width、height，地圖會自動填滿 4:3 的框           ║
+           ║  地圖預設是低彩度暖灰色，滑鼠移上去會恢復原色。              ║
+           ╚═════════════════════════════════════════════════════╝ -->
+      <div class="footer-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d57946.60736252698!2d120.9584113!3d24.806992!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346837ac97340173%3A0x279e95cf120853c8!2z5riF5rig5Lit6Yar6Ki65omA!5e0!3m2!1szh-TW!2stw!4v1797346899533!5m2!1szh-TW!2stw" title="清渠中醫診所 地圖位置" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <!-- ✏️ 地圖下方兩個連結（都在新分頁開啟）
+           「在 Google 地圖中開啟」→ 診所在 Google 地圖的分享網址
+           「導航前往」→ 直接開啟 Google 地圖路線規劃，目的地＝清渠中醫診所 -->
+      <div class="footer-map-links">
+        <a href="https://maps.app.goo.gl/8QehnTZkNdjPgNvz8" class="footer-map-link" target="_blank" rel="noopener">在 Google 地圖中開啟</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B8%85%E6%B8%A0%E4%B8%AD%E9%86%AB%E8%A8%BA%E6%89%80" class="footer-map-link" target="_blank" rel="noopener">導航前往</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="disclaimer">
+      本網站內容僅供衛生教育參考，不能取代醫師之診斷與治療。
+      每個人的體質與病況不同，實際診療方式與效果因人而異，須經醫師親自診察後評估。
+      如有身體不適，請儘速就醫。
+    </p>
+    <p class="copyright">© <span data-year>2026</span> 清渠中醫診所 All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

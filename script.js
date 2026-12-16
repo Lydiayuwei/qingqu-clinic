@@ -1,0 +1,563 @@
+/* ============================================================
+   清渠中醫診所｜互動效果 script.js
+   ------------------------------------------------------------
+   1. 圖片缺漏時顯示佔位框
+   2. 手機版選單
+   3. 平滑滾動
+   4. 滾動視差（Parallax）
+   5. 捲動漸進浮現（Scroll Reveal）
+   6. 頁尾年份自動更新
+   7. 最新消息（讀取 news-data.js、分類篩選、展開內文）
+   8. 頂部臨時公告列
+   9. 圖片放大燈箱
+   ------------------------------------------------------------
+   一般改文字、換圖片不需要動這個檔案。
+   要發「臨時公告」只要改下面的 CLINIC_NOTICE。
+   ============================================================ */
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  【頂部臨時公告列 設定】所有頁面共用這一則公告                     ║
+   ║                                                                  ║
+   ║  ✏️ 發公告：把文字寫在 text 的雙引號裡，存檔後重新整理網頁         ║
+   ║       text: "12/24（三）晚診臨時休診，造成不便敬請見諒",           ║
+   ║                                                                  ║
+   ║  ✏️ 撤掉公告：把 text 改回空的雙引號（兩個引號中間什麼都不寫）      ║
+   ║       text: "",                                                  ║
+   ║     公告列就會完全消失，不會留下空白。                              ║
+   ║                                                                  ║
+   ║  🔗 連結（選填）：想讓訪客點「詳情 →」看完整說明時填寫               ║
+   ║       連到最新消息頁：      link: "news.html"                     ║
+   ║       直接展開某一則消息：  link: "news.html#news-2026-12-10-1"   ║
+   ║         （# 後面是「news-日期-1」；同一天有兩則時，                ║
+   ║           在 news-data.js 裡排在上面的是 -1，下面那則是 -2）        ║
+   ║       不需要連結：          link: ""                              ║
+   ║                                                                  ║
+   ║  ⚠️ 注意事項：                                                     ║
+   ║     ・文字要放在英文雙引號 "  " 之間，裡面要用引號請用「」          ║
+   ║     ・訪客按 × 關掉後，這次瀏覽期間不會再出現；                     ║
+   ║       只要公告文字有改，就會重新顯示給所有人                        ║
+   ║     ・文案請避免「治癒」「保證」「根治」等字眼（醫療法規範）          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+const CLINIC_NOTICE = {
+  text: "【測試公告】這是臨時公告列的範例，正式上線前請改成實際內容或清空",
+  link: "news.html"
+};
+
+
+(function () {
+  'use strict';
+
+  const root = document.documentElement;
+  const header = document.querySelector('.site-header');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isMobile = window.matchMedia('(max-width: 820px)');
+
+
+  /* ---------- 1. 圖片缺漏時顯示佔位框 ----------
+     還沒把照片放進 images/ 時，會改顯示細框線與「請放入的檔名」，版面不會壞掉。 */
+  document.querySelectorAll('.photo-frame img, .hero-media img').forEach((img) => {
+    const markEmpty = () => {
+      img.parentElement.classList.add('is-empty');
+      img.remove();
+    };
+    // 延遲載入（lazy）的圖片尚未開始下載，交給 error 事件判斷
+    if (img.loading !== 'lazy' && img.complete && img.naturalWidth === 0) markEmpty();
+    else img.addEventListener('error', markEmpty, { once: true });
+  });
+
+
+  /* ---------- 2. 手機版選單 ---------- */
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+
+  function setMenu(open) {
+    root.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+  }
+
+  toggle.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  isMobile.addEventListener('change', () => setMenu(false));
+
+
+  /* ---------- 3. 平滑滾動（扣除固定頁首的高度） ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href');
+      if (id === '#') return;                    // 尚未設定網址的按鈕，不處理
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = id === '#top'
+        ? 0
+        : target.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+      window.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', id);
+    });
+  });
+
+
+  /* ---------- 4. 滾動視差 ----------
+     index.html 中有 data-parallax="數字" 的元素會隨捲動緩慢位移。
+     數字越大位移越明顯；負數代表反方向。
+     手機或「減少動態效果」時自動關閉。 */
+  const layers = [...document.querySelectorAll('[data-parallax]')];
+  let ticking = false;
+
+  function parallaxEnabled() {
+    return !reduceMotion.matches && !isMobile.matches;
+  }
+
+  function updateParallax() {
+    ticking = false;
+    const vh = window.innerHeight;
+
+    layers.forEach((el) => {
+      if (!el.isConnected) return;               // 圖片缺漏已被移除
+      if (!parallaxEnabled()) { el.style.transform = ''; return; }
+
+      const speed = parseFloat(el.dataset.parallax) || 0;
+      const box = el.parentElement.getBoundingClientRect();
+      if (box.bottom < -100 || box.top > vh + 100) return;   // 不在畫面附近就略過
+
+      let offset;
+      if (el.classList.contains('hero-img')) {
+        // 主視覺：隨捲動距離以較慢速率往下移，營造景深
+        offset = window.scrollY * speed;
+      } else {
+        // 其他：以元素與畫面中心的距離計算，並限制在照片框預留的範圍內
+        offset = (box.top + box.height / 2 - vh / 2) * -speed;
+        const limit = box.height * 0.06;
+        offset = Math.max(-limit, Math.min(limit, offset));
+      }
+      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+    });
+  }
+
+  function requestParallax() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+  }
+
+  window.addEventListener('scroll', requestParallax, { passive: true });
+  window.addEventListener('resize', requestParallax);
+  reduceMotion.addEventListener('change', requestParallax);
+  updateParallax();
+
+
+  // 插入頂部臨時公告列（程式在檔案最下方第 8 段）
+  setupNotice();
+
+  // 先把最新消息產生出來（程式在檔案最下方第 7 段），新消息才會套用到下面的浮現動畫
+  renderNews();
+
+
+  /* ---------- 5. 捲動漸進浮現 ----------
+     加上 class="reveal" 的元素，進入畫面時會緩緩浮現。 */
+  const revealItems = document.querySelectorAll('.reveal');
+
+  if (!('IntersectionObserver' in window) || reduceMotion.matches) {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    // 同一層的元素依序錯開浮現（手機上間隔較短）
+    revealItems.forEach((el) => {
+      const group = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+      const step = isMobile.matches ? 0.06 : 0.12;
+      el.style.transitionDelay = `${Math.min(group.indexOf(el), 4) * step}s`;
+      io.observe(el);
+    });
+  }
+
+
+  /* ---------- 6. 頁尾年份自動更新 ---------- */
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+
+
+  /* ---------- 7. 最新消息 ----------
+     資料來源：news-data.js 裡的 window.CLINIC_NEWS
+     ・首頁：<ul data-news-list data-limit="3" data-mode="link">
+             只列最新幾則，點標題會到 news.html 並展開該則
+     ・news.html：<ul data-news-list data-mode="accordion">
+             全部列出，點標題在原地展開內文；上方可依分類篩選
+     ・置頂（pinned: true）：永遠排最前面；news.html 預設展開並以「置頂」取代日期，首頁在標題前加「置頂」
+     ・圖片（image）：顯示在內文下方，點擊用第 9 段的燈箱放大
+     要新增消息請改 news-data.js，不需要改這裡。 */
+  function renderNews() {
+    const lists = document.querySelectorAll('[data-news-list]');
+    if (!lists.length) return;
+
+    const data = window.CLINIC_NEWS;
+    if (!Array.isArray(data)) {
+      // news-data.js 不存在或格式寫錯
+      lists.forEach((list) => {
+        list.insertAdjacentHTML('afterend',
+          '<p class="news-empty">消息資料讀取失敗，請檢查 news-data.js 的格式（引號、逗號是否完整）。</p>');
+      });
+      return;
+    }
+
+    // 依日期由新到舊排序，並給每則一個固定的 id（首頁連結會用到）
+    const seen = {};
+    const items = data
+      .filter((n) => n && n.date && n.title)
+      .slice()
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .map((n) => {
+        seen[n.date] = (seen[n.date] || 0) + 1;
+        return {
+          id: `news-${n.date}-${seen[n.date]}`,
+          date: String(n.date),
+          category: n.category || '',
+          title: String(n.title),
+          content: Array.isArray(n.content) ? n.content.filter(Boolean) : (n.content ? [String(n.content)] : []),
+          pinned: n.pinned === true,
+          image: n.image ? String(n.image) : '',
+          imageAlt: n.imageAlt ? String(n.imageAlt) : String(n.title),
+        };
+      })
+      // 置頂的消息排到最前面（置頂之間仍依日期新到舊）
+      .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+
+    const formatDate = (d) => d.replace(/-/g, '.');
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    // pinPlace：置頂標籤放在哪裡 —— 'date'＝取代日期（news.html）、'title'＝標題前面（首頁）
+    function rowContent(row, n, pinPlace) {
+      const showPinInDate = n.pinned && pinPlace === 'date';
+      let first;
+      if (showPinInDate) {
+        first = el('span', 'news-pin', '置頂');
+      } else {
+        first = el('time', 'news-date', formatDate(n.date));
+        first.dateTime = n.date;
+      }
+      const cat = el('span', 'news-cat', n.category);
+      cat.dataset.cat = n.category;
+      const title = el('span', 'news-title');
+      if (n.pinned && pinPlace === 'title') title.append(el('span', 'news-pin', '置頂'));
+      title.append(document.createTextNode(n.title));
+      row.append(first, cat, title);
+    }
+
+    lists.forEach((list) => {
+      const mode = list.dataset.mode || 'accordion';
+      const limit = parseInt(list.dataset.limit, 10) || items.length;
+      const shown = items.slice(0, limit);
+
+      if (!shown.length) {
+        list.insertAdjacentHTML('afterend', '<p class="news-empty">目前沒有最新消息。</p>');
+        return;
+      }
+
+      shown.forEach((n) => {
+        const li = el('li', 'news-item reveal');
+        li.dataset.category = n.category;
+        if (n.pinned) li.classList.add('is-pinned');
+
+        if (mode === 'link') {
+          // 首頁：整列是連結，到 news.html 並自動展開（只顯示標題，不顯示圖片）
+          const a = el('a', 'news-row');
+          a.href = `news.html#${n.id}`;
+          rowContent(a, n, 'title');
+          li.append(a);
+        } else {
+          li.id = n.id;
+          if (n.content.length || n.image) {
+            // 有內文或圖片：可展開
+            const btn = el('button', 'news-row');
+            btn.type = 'button';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-controls', `${n.id}-body`);
+            rowContent(btn, n, 'date');
+            btn.append(el('span', 'news-toggle'));
+
+            const body = el('div', 'news-body');
+            body.id = `${n.id}-body`;
+            body.hidden = true;
+            n.content.forEach((p) => body.append(el('p', null, p)));
+
+            if (n.image) {
+              // 圖片：顯示在內文下方，點一下全螢幕放大（第 9 段）
+              const fig = el('figure', 'news-figure');
+              const zoom = el('button', 'news-image');
+              zoom.type = 'button';
+              zoom.dataset.lightbox = '';
+              zoom.setAttribute('aria-label', `放大檢視：${n.imageAlt}`);
+              const img = el('img');
+              img.src = n.image;
+              img.alt = n.imageAlt;
+              img.loading = 'lazy';
+              zoom.append(img);
+              fig.append(zoom, el('figcaption', 'news-figure-hint', '點擊圖片可放大檢視'));
+              body.append(fig);
+            }
+
+            btn.addEventListener('click', () => toggleNews(li));
+            li.append(btn, body);
+            if (n.pinned) toggleNews(li, true);   // 置頂消息預設展開
+          } else {
+            // 沒有內文：只顯示標題
+            const row = el('div', 'news-row is-static');
+            rowContent(row, n, 'date');
+            li.append(row);
+          }
+        }
+        list.append(li);
+      });
+    });
+
+    setupNewsFilter();
+    setupLightbox();
+    openNewsFromHash();
+    window.addEventListener('hashchange', openNewsFromHash);
+  }
+
+  // 展開／收合一則消息
+  function toggleNews(li, forceOpen) {
+    const btn = li.querySelector('.news-row');
+    const body = li.querySelector('.news-body');
+    if (!btn || !body) return;
+    const open = forceOpen != null ? forceOpen : btn.getAttribute('aria-expanded') !== 'true';
+
+    btn.setAttribute('aria-expanded', String(open));
+    li.classList.toggle('is-open', open);
+    if (open) {
+      body.hidden = false;
+      requestAnimationFrame(() => body.classList.add('is-visible'));   // 內文淡入
+    } else {
+      body.classList.remove('is-visible');
+      body.hidden = true;
+    }
+  }
+
+  // 分類篩選（news.html）
+  function setupNewsFilter() {
+    const bar = document.querySelector('[data-news-filter]');
+    const list = document.querySelector('[data-news-list][data-mode="accordion"]');
+    if (!bar || !list) return;
+    const empty = document.querySelector('[data-news-empty]');
+
+    bar.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      const filter = btn.dataset.filter;
+
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+      let count = 0;
+      list.querySelectorAll('.news-item').forEach((li) => {
+        const match = filter === 'all' || li.dataset.category === filter;
+        li.hidden = !match;
+        if (match) { count += 1; li.classList.add('is-visible'); }
+      });
+      if (empty) empty.hidden = count > 0;
+    });
+  }
+
+  // 從首頁點進來（網址帶 #news-日期）時，自動展開並捲到那一則
+  function openNewsFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id.startsWith('news-')) return;
+    const li = document.getElementById(id);
+    if (!li) return;
+    toggleNews(li, true);
+    li.classList.add('is-visible');
+    setTimeout(() => {
+      const top = li.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 24;
+      window.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }, 80);
+  }
+
+
+  /* ---------- 8. 頂部臨時公告列 ----------
+     公告內容請改檔案最上方的 CLINIC_NOTICE，不需要改這裡。
+     ・公告列放在頁面最上方，會跟著頁面捲走
+     ・Header 依公告列高度往下讓位，捲動時平順回到最頂端
+     ・關閉後記在 sessionStorage（這次瀏覽期間有效），公告文字改了就重新顯示 */
+  function setupNotice() {
+    const config = (typeof CLINIC_NOTICE === 'object' && CLINIC_NOTICE) || {};
+    const text = String(config.text || '').trim();
+    const link = String(config.link || '').trim();
+    if (!text) return;                                   // 沒有公告：完全不顯示
+
+    const STORAGE_KEY = 'qingqu-notice-dismissed';
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === text) return;   // 這則已被關閉
+    } catch (e) { /* 瀏覽器不允許暫存時，照常顯示 */ }
+
+    // 建立公告列
+    const bar = document.createElement('div');
+    bar.className = 'notice-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', '臨時公告');
+
+    const p = document.createElement('p');
+    p.className = 'notice-text';
+    const span = document.createElement('span');
+    span.textContent = text;
+    p.append(span);
+    if (link) {
+      const a = document.createElement('a');
+      a.className = 'notice-link';
+      a.href = link;
+      a.textContent = '詳情';
+      p.append(a);
+    }
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'notice-close';
+    close.setAttribute('aria-label', '關閉公告');
+
+    bar.append(p, close);
+    document.body.prepend(bar);
+
+    // 依公告列高度，讓 Header 與頁面內容往下讓位
+    let barHeight = 0;
+    let ticking = false;
+
+    function setOffset() {
+      ticking = false;
+      if (!root.classList.contains('has-notice')) return;
+      const offset = Math.max(0, barHeight - window.scrollY);
+      root.style.setProperty('--notice-offset', `${offset}px`);
+    }
+    function measure() {
+      if (!root.classList.contains('has-notice')) return;
+      barHeight = bar.offsetHeight;
+      root.style.setProperty('--notice-h', `${barHeight}px`);
+      setOffset();
+    }
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(setOffset); }
+    };
+
+    const animate = !reduceMotion.matches;
+
+    // 出現：由上往下滑入，Header 跟著平順下移
+    root.style.setProperty('--notice-h', '0px');
+    root.style.setProperty('--notice-offset', '0px');
+    root.classList.add('has-notice');
+    if (animate) root.classList.add('notice-animating');
+    void bar.offsetHeight;                                   // 讓瀏覽器先套用起始狀態
+    measure();
+    bar.classList.add('is-shown');
+    if (animate) setTimeout(() => root.classList.remove('notice-animating'), 600);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+
+    // 關閉：淡出收合
+    close.addEventListener('click', () => {
+      try { sessionStorage.setItem(STORAGE_KEY, text); } catch (e) { /* 忽略 */ }
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+
+      const finish = () => {
+        bar.remove();
+        root.classList.remove('has-notice', 'notice-animating');
+        root.style.removeProperty('--notice-h');
+        root.style.removeProperty('--notice-offset');
+      };
+
+      if (!animate || window.scrollY >= barHeight) {
+        // 公告列已捲出畫面（或不播動畫）：直接移除，並補回捲動位置避免畫面跳動
+        const y = window.scrollY;
+        finish();
+        if (y >= barHeight) window.scrollTo(0, y - barHeight);
+        return;
+      }
+
+      root.classList.add('notice-animating');
+      bar.classList.remove('is-shown');
+      bar.classList.add('is-closing');
+      root.style.setProperty('--notice-h', '0px');
+      root.style.setProperty('--notice-offset', '0px');
+      setTimeout(finish, 500);
+    });
+  }
+
+
+  /* ---------- 9. 圖片放大燈箱 ----------
+     任何加上 data-lightbox 的按鈕（裡面放一張 <img>），點了就全螢幕顯示大圖。
+     目前用在 news.html 的消息圖片（例如門診時間表）。
+     點背景、點 ×、或按 Esc 關閉；手機上可用兩指縮放。 */
+  function setupLightbox() {
+    if (!document.querySelector('[data-lightbox]')) return;
+
+    let box = null;
+    let lastFocus = null;
+
+    function build() {
+      box = document.createElement('div');
+      box.className = 'lightbox';
+      box.hidden = true;
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', '圖片放大檢視');
+
+      const img = document.createElement('img');
+      img.className = 'lightbox-img';
+
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'lightbox-close';
+      close.setAttribute('aria-label', '關閉放大圖片');
+
+      box.append(img, close);
+      document.body.append(box);
+
+      // 點背景或 × 關閉（點圖片本身不關閉）
+      box.addEventListener('click', (e) => { if (e.target !== img) closeBox(); });
+    }
+
+    function openBox(src, alt, trigger) {
+      if (!box) build();
+      const img = box.querySelector('.lightbox-img');
+      img.src = src;
+      img.alt = alt;
+      lastFocus = trigger;
+      box.hidden = false;
+      requestAnimationFrame(() => box.classList.add('is-open'));   // 淡入
+      root.classList.add('lightbox-open');
+      box.querySelector('.lightbox-close').focus();
+    }
+
+    function closeBox() {
+      if (!box || box.hidden) return;
+      box.classList.remove('is-open');
+      root.classList.remove('lightbox-open');
+      setTimeout(() => { box.hidden = true; }, reduceMotion.matches ? 0 : 300);
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-lightbox]');
+      if (!trigger) return;
+      const img = trigger.querySelector('img');
+      if (img) openBox(img.currentSrc || img.src, img.alt, trigger);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBox(); });
+  }
+})();
