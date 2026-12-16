@@ -1668,3 +1668,92 @@ a.news-row:hover::after { opacity: 1; transform: translateX(4px); }
 @media (max-width: 767px) {
   .selfpay-more-list { grid-template-columns: 1fr; }
 }
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  25. 新增：品牌 Logo 全站套用                                    ║
+   ║  🖼️ 換 Logo：用同檔名覆蓋 images/ 裡的檔案即可，不用改程式          ║
+   ║     logo-full.svg       → Header                               ║
+   ║     logo-full-white.svg → Footer（深色背景用白色版）              ║
+   ║     logo-wave.svg       → 區塊標題小水波、首頁水波分隔、Footer 浮水印║
+   ║  ⚠️ 以下規則會蓋過既有的：.eyebrow::before（小圓點→水波）、        ║
+   ║     Footer 標題對齊高度、.site-footer 加上定位；舊規則本身沒有刪改    ║
+   ║     舊的 .brand-mark／.brand-name 樣式保留未刪，只是不再使用         ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ----- 25-1. Header Logo（桌機 56px／手機 44px） ----- */
+.brand-logo-img { display: block; height: 56px; width: auto; }
+@media (max-width: 820px) {
+  .brand-logo-img { height: 44px; }
+}
+/* 首頁：主視覺已有完整 Logo，Header Logo 先隱藏，捲過主視覺後淡入（script.js 第 6-2 段） */
+.has-hero-logo .brand-logo {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s var(--ease), visibility .6s var(--ease);
+}
+.has-hero-logo.brand-visible .brand-logo { opacity: 1; visibility: visible; }
+
+/* ----- 25-2. 區塊標題：eyebrow 前的小圓點換成水波（寬 26px） ----- */
+.eyebrow::before {
+  width: 26px;
+  height: 4px;
+  border-radius: 0;
+  background: url("images/logo-wave.svg") center / contain no-repeat;
+  flex-shrink: 0;
+}
+
+/* ----- 25-3. 首頁水波分隔：置中水波（80px）＋兩側極細淡色線 ----- */
+.wave-sep {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 640px;
+  width: 100%;
+  margin: clamp(64px, 8vw, 112px) auto 0;
+  grid-column: 1 / -1;                    /* 放在雙欄版面裡時，也橫跨整列置中 */
+  justify-self: center;
+}
+.wave-sep::before,
+.wave-sep::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(226, 216, 191, 0.9);   /* 淡金細線 */
+}
+.wave-sep img { width: 80px; height: auto; flex-shrink: 0; }
+.wave-sep.reveal { transform: none; }      /* 只淡入，不位移 */
+
+/* ----- 25-4. Footer Logo（白色版，高 64px） ----- */
+.footer-logo img { display: block; height: 64px; width: auto; }
+.footer-layout .footer-name.footer-logo { height: 64px; }
+/* 桌機：「門診時間」「聯絡資訊」標題與 Logo 底部對齊在同一條水平線 */
+@media (min-width: 1101px) {
+  .footer-layout h4 { height: 64px; }
+}
+@media (max-width: 1100px) {
+  .footer-layout .footer-name.footer-logo { height: auto; }
+}
+
+/* ----- 25-5. Footer 右下角大型水波浮水印（不擋文字與連結） ----- */
+.site-footer { position: relative; overflow: hidden; }
+.site-footer > .container { position: relative; z-index: 1; }
+.site-footer::after {
+  content: "";
+  position: absolute;
+  right: clamp(24px, 4vw, 64px);
+  bottom: clamp(32px, 4vw, 56px);
+  width: 360px;
+  aspect-ratio: 566.5 / 84.5;              /* 水波原檔比例 */
+  background: url("images/logo-wave.svg") center / contain no-repeat;
+  opacity: .06;
+  pointer-events: none;
+  z-index: 0;
+}
+@media (max-width: 767px) {
+  .site-footer::after { width: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-hero-logo .brand-logo { transition: none; }
+}

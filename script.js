@@ -188,6 +188,24 @@ const CLINIC_NOTICE = {
   });
 
 
+  /* ---------- 6-2. 首頁 Header Logo 淡入 ----------
+     首頁主視覺圖本身已有完整 Logo，為了「同一畫面不出現兩個完整 Logo」：
+     首頁一開始先隱藏 Header 的 Logo，主視覺捲過約一半（圖中的 Logo 離開畫面）後才淡入。
+     其他頁面沒有主視覺（.hero），Header Logo 一直顯示，不受影響。
+     ✏️ 想更早或更晚出現：改下面的 0.5（主視覺高度的比例） */
+  const heroForLogo = document.querySelector('.hero');
+  if (heroForLogo) {
+    document.documentElement.classList.add('has-hero-logo');
+    const toggleHeaderLogo = () => {
+      const passed = window.scrollY > heroForLogo.offsetHeight * 0.5;
+      document.documentElement.classList.toggle('brand-visible', passed);
+    };
+    toggleHeaderLogo();
+    window.addEventListener('scroll', toggleHeaderLogo, { passive: true });
+    window.addEventListener('resize', toggleHeaderLogo);
+  }
+
+
   /* ---------- 7. 最新消息 ----------
      資料來源：news-data.js 裡的 window.CLINIC_NEWS
      ・首頁：<ul data-news-list data-limit="3" data-mode="link">
