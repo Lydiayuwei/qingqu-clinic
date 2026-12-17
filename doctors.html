@@ -6,7 +6,7 @@
 
   <!-- ✏️【可改文字】瀏覽器分頁標題、搜尋引擎摘要 -->
   <title>醫師介紹｜清渠中醫診所</title>
-  <meta name="description" content="清渠中醫診所醫師介紹。">
+  <meta name="description" content="清渠中醫診所（新竹縣竹北市）醫師團隊介紹。">
 
   <!-- 字型：Noto Serif TC（標題）＋ Noto Sans TC（內文） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,14 +62,19 @@
 <main id="top">
 
   <!-- ╔══════════════════════════════════════════════════════════╗
-       ║  【分頁標題區】✏️ 可改文字：英文小標、標題、簡介                ║
+       ║  【分頁標題區】✏️ 可改文字：直排小字、英文小標、標題、說明      ║
        ╚══════════════════════════════════════════════════════════╝ -->
   <section class="page-hero">
     <div class="container">
-      <nav class="breadcrumb" aria-label="目前位置"><a href="index.html">首頁</a><span>／</span>醫師介紹</nav>
-      <p class="eyebrow reveal">DOCTORS</p>
-      <h1 class="page-title reveal">醫師介紹</h1>
-      <p class="page-lead reveal">細心傾聽，與您一起找出身體不適的源頭。</p>
+      <nav class="breadcrumb" aria-label="目前位置"><a href="index.html">首頁</a><span>／</span>醫師團隊</nav>
+      <header class="section-head page-head">
+        <span class="vertical-mark" aria-hidden="true">醫師</span>
+        <div>
+          <p class="eyebrow reveal">DOCTORS</p>
+          <h1 class="page-title reveal">醫師團隊</h1>
+        </div>
+      </header>
+      <p class="page-lead reveal">清渠的每一位醫師，都帶著自己深耕多年的專長而來。我們彼此討論、互相支援，只為了讓每一位走進清渠的人，都能找到適合自己的照顧。</p>
     </div>
     <div class="wave-divider" aria-hidden="true">
       <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
@@ -79,50 +84,101 @@
   </section>
 
   <!-- ╔══════════════════════════════════════════════════════════╗
-       ║  【醫師介紹 詳細資料】                                       ║
-       ║  🖼️ 換醫師照片：改 <img src="images/doctor-1.webp">          ║
-       ║  ✏️ 可改文字：職稱、姓名、理念短句、學經歷、專長               ║
-       ║  ➕ 新增醫師：複製一整段 <article class="doctor">…</article>  ║
-       ║     貼在下面，並把照片檔名改成 doctor-2.webp 等               ║
+       ║  【醫師團隊 卡片列表】桌機 3 欄／平板 2 欄／手機 1 欄           ║
+       ║  每張卡片整張可點，連到該醫師的個人頁                          ║
+       ║  ⚖️ 文案請避免「治癒」「保證」「根治」「名醫」「權威」等字眼      ║
        ╚══════════════════════════════════════════════════════════╝ -->
-  <section class="section doctors">
-    <div class="container doctor-list">
+  <section class="section dr-team">
+    <div class="container">
+      <div class="dr-grid">
 
-      <!-- 醫師 1 -->
-      <article class="doctor grid-5-7">
-        <figure class="photo-frame ratio-4x5 reveal" data-placeholder="images/doctor-1.webp｜建議直式 4:5 形象照">
-          <img data-parallax="0.05" src="images/doctor-1.webp" alt="【醫師姓名】醫師 形象照">
-        </figure>
-
-        <div class="doctor-info">
-          <p class="doctor-role reveal">院長</p>
-          <h2 class="doctor-name reveal">【醫師姓名】<span>醫師</span></h2>
-          <p class="doctor-quote reveal">【一句醫師的看診理念，例如：先聽懂身體，再談調理。】</p>
-
-          <dl class="doctor-profile reveal">
-            <div>
-              <dt>學歷</dt>
-              <dd>【例如：○○大學 中醫學系】</dd>
-            </div>
-            <div>
-              <dt>經歷</dt>
-              <dd>
-                【例如：○○醫院 中醫部 主治醫師】<br>
-                【例如：○○中醫診所 醫師】
-              </dd>
-            </div>
-            <div>
-              <dt>專長</dt>
-              <dd>
-                <ul class="tag-list">
-                  <li>【專長一】</li><li>【專長二】</li><li>【專長三】</li>
-                </ul>
-              </dd>
-            </div>
-          </dl>
+      <!-- ╔═══════════════════════════════════════════════════════╗
+           ║  ★ 醫師卡片範本：新增一位醫師 ★                            ║
+           ║  1. 複製下面一整段 <a class="dr-card">…</a>                ║
+           ║  2. 貼在想要的位置（卡片的順序＝網頁上的順序）               ║
+           ║  3. 修改：                                                ║
+           ║     ① href="doctor-英文.html"（個人頁檔名）                  ║
+           ║     ② 🖼️ 照片 src、alt，以及 data-placeholder 裡的檔名       ║
+           ║        照片放在 images/，建議直式 4:5（例如 1200×1500）       ║
+           ║        還沒有照片時會自動顯示細框佔位                         ║
+           ║     ③ ✏️ 職稱 <p class="dr-card-title">                    ║
+           ║     ④ ✏️ 姓名 <h2 class="dr-card-name">                    ║
+           ║     ⑤ ✏️ 主治項目 <p class="dr-card-focus">，用「、」分隔   ║
+           ║  4. 再建立這位醫師的個人頁（見 doctor-wang.html 的說明）      ║
+           ╚═══════════════════════════════════════════════════════╝ -->
+      <!-- ── 王雨薇 院長 ── -->
+      <a href="doctor-wang.html" class="dr-card reveal">
+        <div class="photo-frame ratio-4x5 dr-card-photo" data-placeholder="images/doctor-wang.webp｜建議直式 4:5 照片">
+          <img src="images/doctor-wang.webp" alt="王雨薇院長" loading="lazy">
         </div>
-      </article>
+        <p class="dr-card-title">院長</p>
+        <h2 class="dr-card-name">王雨薇</h2>
+        <p class="dr-card-label">主治項目</p>
+        <p class="dr-card-focus">【主治項目待補】</p>
+        <span class="dr-more">了解更多<span class="dr-more-arrow" aria-hidden="true">→</span></span>
+      </a>
 
+      <!-- ── 呂桓毅 醫師 ── -->
+      <a href="doctor-lu.html" class="dr-card reveal">
+        <div class="photo-frame ratio-4x5 dr-card-photo" data-placeholder="images/doctor-lu.webp｜建議直式 4:5 照片">
+          <img src="images/doctor-lu.webp" alt="呂桓毅醫師" loading="lazy">
+        </div>
+        <p class="dr-card-title">醫師</p>
+        <h2 class="dr-card-name">呂桓毅</h2>
+        <p class="dr-card-label">主治項目</p>
+        <p class="dr-card-focus">【主治項目待補】</p>
+        <span class="dr-more">了解更多<span class="dr-more-arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- ── 許千慧 醫師 ── -->
+      <a href="doctor-xu.html" class="dr-card reveal">
+        <div class="photo-frame ratio-4x5 dr-card-photo" data-placeholder="images/doctor-xu.webp｜建議直式 4:5 照片">
+          <img src="images/doctor-xu.webp" alt="許千慧醫師" loading="lazy">
+        </div>
+        <p class="dr-card-title">醫師</p>
+        <h2 class="dr-card-name">許千慧</h2>
+        <p class="dr-card-label">主治項目</p>
+        <p class="dr-card-focus">【主治項目待補】</p>
+        <span class="dr-more">了解更多<span class="dr-more-arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- ── 林運芸 醫師 ── -->
+      <a href="doctor-lin.html" class="dr-card reveal">
+        <div class="photo-frame ratio-4x5 dr-card-photo" data-placeholder="images/doctor-lin.webp｜建議直式 4:5 照片">
+          <img src="images/doctor-lin.webp" alt="林運芸醫師" loading="lazy">
+        </div>
+        <p class="dr-card-title">醫師</p>
+        <h2 class="dr-card-name">林運芸</h2>
+        <p class="dr-card-label">主治項目</p>
+        <p class="dr-card-focus">【主治項目待補】</p>
+        <span class="dr-more">了解更多<span class="dr-more-arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- ── 黃盟嵐 醫師 ── -->
+      <a href="doctor-huang.html" class="dr-card reveal">
+        <div class="photo-frame ratio-4x5 dr-card-photo" data-placeholder="images/doctor-huang.webp｜建議直式 4:5 照片">
+          <img src="images/doctor-huang.webp" alt="黃盟嵐醫師" loading="lazy">
+        </div>
+        <p class="dr-card-title">醫師</p>
+        <h2 class="dr-card-name">黃盟嵐</h2>
+        <p class="dr-card-label">主治項目</p>
+        <p class="dr-card-focus">【主治項目待補】</p>
+        <span class="dr-more">了解更多<span class="dr-more-arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- ── 陳廷陽 醫師 ── -->
+      <a href="doctor-chen.html" class="dr-card reveal">
+        <div class="photo-frame ratio-4x5 dr-card-photo" data-placeholder="images/doctor-chen.webp｜建議直式 4:5 照片">
+          <img src="images/doctor-chen.webp" alt="陳廷陽醫師" loading="lazy">
+        </div>
+        <p class="dr-card-title">醫師</p>
+        <h2 class="dr-card-name">陳廷陽</h2>
+        <p class="dr-card-label">主治項目</p>
+        <p class="dr-card-focus">【主治項目待補】</p>
+        <span class="dr-more">了解更多<span class="dr-more-arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      </div>
     </div>
   </section>
 
