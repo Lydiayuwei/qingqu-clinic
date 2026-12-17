@@ -142,7 +142,7 @@
 
 
   <!-- ╔══════════════════════════════════════════════════════════╗
-       ║  【首頁摘要：最新消息】自動顯示最新 3 則                       ║
+       ║  【首頁摘要：最新消息】置頂門診表＋最新 2 則                   ║
        ║  ✏️ 消息內容不在這裡改！請改 news-data.js                      ║
        ║  🔗「了解更多」→ news.html                                    ║
        ║  ⚠️ 下面的 <ul data-news-list> 是空的，內容由 script.js 自動填入 ║
@@ -160,7 +160,19 @@
         <a href="news.html" class="btn btn-line btn-more reveal">了解更多</a>
       </div>
 
-      <ul class="news-list" data-news-list data-limit="3" data-mode="link"></ul>
+      <!-- ╔══════════════════════════════════════════════════════╗
+           ║  【置頂消息：門診時間表】固定展開，不能收合                 ║
+           ║  桌機：左文右圖（圖約 3/5 寬）；平板與手機：文字在上、圖在下 ║
+           ║  ✏️ 文字與圖片不在這裡改！請改 news-data.js 裡                ║
+           ║     pinned: true 的那一則（title、content、image）          ║
+           ║  🖼️ 換門診表：用同檔名覆蓋 images/schedule.webp 即可         ║
+           ║  ⚠️ 下面的 <div data-news-feature> 是空的，由 script.js 填入 ║
+           ║     沒有「置頂＋圖片」的消息時，這區自動隱藏，清單改列 3 則  ║
+           ╚══════════════════════════════════════════════════════╝ -->
+      <div class="news-feature" data-news-feature></div>
+
+      <!-- ✏️ data-limit="2"：門診表下方再列幾則消息 -->
+      <ul class="news-list" data-news-list data-limit="2" data-mode="link"></ul>
       <noscript><p class="news-empty">請開啟瀏覽器的 JavaScript 以顯示最新消息，或前往 <a href="news.html">最新消息</a> 頁面。</p></noscript>
     </div>
   </section>

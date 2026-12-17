@@ -80,38 +80,109 @@
         </div>
 
         <div class="dr-info">
-          <!-- ✏️ 職稱、姓名、英文姓名 -->
+          <!-- ✏️ 職稱、姓名 -->
           <p class="dr-title reveal">醫師</p>
           <h1 class="dr-name reveal">許千慧</h1>
-          <p class="dr-en reveal">【英文姓名】</p>
 
-          <!-- ✏️ 現職：一行一個職銜，一個 <li> 是一行 -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【現職】一行一個職銜，一個 <li> 是一行          ║
+               ║     新增：複製一行 <li>…</li>；刪除：整行刪掉       ║
+               ╚═══════════════════════════════════════════════╝ -->
           <ul class="dr-current reveal">
-            <li>【現職】</li>
+            <li>竹北清渠中醫診所　主治醫師</li>
+            <li>八德厚德堂中醫診所　主治醫師</li>
+            <li>中壢明醫中醫診所　主治醫師</li>
+            <li>龍潭懷恩堂中醫診所　主治醫師</li>
           </ul>
 
           <hr class="dr-rule">
 
-          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li> -->
+          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li>；沒有資料的區塊整段 <section> 不放 -->
           <section class="dr-block">
             <h2 class="dr-sub">學歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>國立成功大學　醫學檢驗生物技術學系　學士</li>
+              <li>義守大學　學士後中醫學系　學士</li>
+            </ul>
           </section>
 
-          <section class="dr-block">
-            <h2 class="dr-sub">經歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
-          </section>
-
-          <section class="dr-block">
-            <h2 class="dr-sub">專業認證與學會</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
-          </section>
-
-          <!-- ✏️ 主治項目：一項一個 <li> -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【主治項目】一個分類是一個 <div class="dr-cat"> ║
+               ║     分類名稱改 <p class="dr-cat-name">               ║
+               ║     標籤一項一個 <li>，會自動換行                    ║
+               ║  新增分類：複製整段 <div class="dr-cat">…</div>      ║
+               ╚═══════════════════════════════════════════════╝ -->
           <section class="dr-block">
             <h2 class="dr-sub">主治項目</h2>
-            <ul class="tag-list dr-tags"><li>【主治項目】</li></ul>
+            <div class="dr-cat-list">
+              <div class="dr-cat">
+                <p class="dr-cat-name">內科</p>
+                <ul class="tag-list dr-tags">
+                  <li>自律神經失調</li>
+                  <li>失眠</li>
+                  <li>新冠後遺症</li>
+                  <li>頭痛頭暈</li>
+                  <li>感冒</li>
+                  <li>過敏性鼻炎</li>
+                  <li>鼻竇炎</li>
+                  <li>腸躁症</li>
+                  <li>腸胃炎</li>
+                  <li>胃食道逆流</li>
+                  <li>便秘</li>
+                  <li>體質調整</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">婦科</p>
+                <ul class="tag-list dr-tags">
+                  <li>月經失調</li>
+                  <li>經痛</li>
+                  <li>更年期症候群</li>
+                  <li>白帶</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">皮膚科</p>
+                <ul class="tag-list dr-tags">
+                  <li>蕁麻疹</li>
+                  <li>汗皰疹</li>
+                  <li>濕疹</li>
+                  <li>異位性皮膚炎</li>
+                  <li>乾癬</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">針傷科</p>
+                <ul class="tag-list dr-tags">
+                  <li>頸椎病</li>
+                  <li>腰椎骨刺</li>
+                  <li>腰椎滑脫</li>
+                  <li>坐骨神經痛</li>
+                  <li>扭挫傷</li>
+                  <li>肩頸痠痛</li>
+                  <li>五十肩</li>
+                  <li>網球肘</li>
+                  <li>高爾夫球肘</li>
+                  <li>媽媽手</li>
+                  <li>扳機指</li>
+                  <li>腕隧道症候群</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【特色治療】一項一個 <li>（細框標籤）            ║
+               ║  ⚠️ 沒有特色治療的醫師：整段 <section> 不放          ║
+               ╚═══════════════════════════════════════════════╝ -->
+          <section class="dr-block">
+            <h2 class="dr-sub">特色治療</h2>
+            <ul class="tag-list dr-tags">
+              <li>AMCT 脊椎活化術</li>
+              <li>小針刀</li>
+              <li>山元式頭皮針</li>
+              <li>埋線減重</li>
+            </ul>
           </section>
 
           <!-- ╔═════════════════════════════════════════════════════╗

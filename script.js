@@ -212,7 +212,8 @@ const CLINIC_NOTICE = {
              只列最新幾則，點標題會到 news.html 並展開該則
      ・news.html：<ul data-news-list data-mode="accordion">
              全部列出，點標題在原地展開內文；上方可依分類篩選
-     ・置頂（pinned: true）：永遠排最前面；news.html 預設展開並以「置頂」取代日期，首頁在標題前加「置頂」
+     ・置頂（pinned: true）：永遠排最前面；news.html 固定展開（不能收合）並以「置頂」取代日期
+             首頁：有圖片的置頂消息顯示在 <div data-news-feature>（左文右圖、固定展開），見 7-1
      ・圖片（image）：顯示在內文下方，點擊用第 9 段的燈箱放大
      要新增消息請改 news-data.js，不需要改這裡。 */
   function renderNews() {
@@ -260,6 +261,22 @@ const CLINIC_NOTICE = {
       return node;
     }
 
+    // news.html 消息圖片：顯示在內文下方，點一下全螢幕放大（第 9 段）
+    function newsFigure(n) {
+      const fig = el('figure', 'news-figure');
+      const zoom = el('button', 'news-image');
+      zoom.type = 'button';
+      zoom.dataset.lightbox = '';
+      zoom.setAttribute('aria-label', `放大檢視：${n.imageAlt}`);
+      const img = el('img');
+      img.src = n.image;
+      img.alt = n.imageAlt;
+      img.loading = 'lazy';
+      zoom.append(img);
+      fig.append(zoom, el('figcaption', 'news-figure-hint', '點擊圖片可放大檢視'));
+      return fig;
+    }
+
     // pinPlace：置頂標籤放在哪裡 —— 'date'＝取代日期（news.html）、'title'＝標題前面（首頁）
     function rowContent(row, n, pinPlace) {
       const showPinInDate = n.pinned && pinPlace === 'date';
@@ -278,10 +295,52 @@ const CLINIC_NOTICE = {
       row.append(first, cat, title);
     }
 
+    /* ----- 7-1. 首頁置頂區塊（左文右圖，固定展開） -----
+       ・找第一則「pinned: true 而且有 image」的消息，放進 <div data-news-feature>
+       ・下方清單就不再重複列這一則
+       ・沒有符合的消息：區塊隱藏，清單自動多列 1 則（恢復原本的則數） */
+    const featureBox = document.querySelector('[data-news-feature]');
+    const featured = featureBox ? (items.find((n) => n.pinned && n.image) || null) : null;
+    if (featureBox) {
+      if (featured) renderFeature(featureBox, featured);
+      else featureBox.hidden = true;
+    }
+
+    function renderFeature(box, n) {
+      const text = el('div', 'news-feature-text reveal');
+      const meta = el('p', 'news-feature-meta');
+      const cat = el('span', 'news-cat', n.category);
+      cat.dataset.cat = n.category;
+      meta.append(el('span', 'news-pin', '置頂'), cat);
+      const body = el('div', 'news-feature-body');
+      n.content.forEach((p) => body.append(el('p', null, p)));
+      text.append(meta, el('h3', 'news-feature-title', n.title), body);
+
+      // 圖片：點一下用第 9 段的燈箱放大
+      const fig = el('figure', 'news-feature-figure reveal');
+      const zoom = el('button', 'photo-frame news-feature-image');
+      zoom.type = 'button';
+      zoom.dataset.lightbox = '';
+      zoom.setAttribute('aria-label', `放大檢視：${n.imageAlt}`);
+      const img = el('img');
+      img.src = n.image;
+      img.alt = n.imageAlt;
+      img.loading = 'lazy';
+      const hint = el('span', 'news-feature-hint', '點圖放大');
+      hint.setAttribute('aria-hidden', 'true');
+      zoom.append(img, hint);
+      fig.append(zoom);
+
+      box.append(text, fig);
+    }
+
     lists.forEach((list) => {
       const mode = list.dataset.mode || 'accordion';
-      const limit = parseInt(list.dataset.limit, 10) || items.length;
-      const shown = items.slice(0, limit);
+      // 首頁：已經放進置頂區塊的那一則，清單不重複列
+      const pool = (mode === 'link' && featured) ? items.filter((n) => n !== featured) : items;
+      let limit = parseInt(list.dataset.limit, 10) || pool.length;
+      if (mode === 'link' && featureBox && !featured) limit += 1;
+      const shown = pool.slice(0, limit);
 
       if (!shown.length) {
         list.insertAdjacentHTML('afterend', '<p class="news-empty">目前沒有最新消息。</p>');
@@ -301,7 +360,16 @@ const CLINIC_NOTICE = {
           li.append(a);
         } else {
           li.id = n.id;
-          if (n.content.length || n.image) {
+          if (n.pinned && (n.content.length || n.image)) {
+            // 置頂：永遠展開，沒有「＋／－」，點標題也不會收合
+            li.classList.add('is-open', 'is-fixed');
+            const row = el('div', 'news-row is-static');
+            rowContent(row, n, 'date');
+            const body = el('div', 'news-body is-visible');
+            n.content.forEach((p) => body.append(el('p', null, p)));
+            if (n.image) body.append(newsFigure(n));
+            li.append(row, body);
+          } else if (n.content.length || n.image) {
             // 有內文或圖片：可展開
             const btn = el('button', 'news-row');
             btn.type = 'button';
@@ -315,25 +383,10 @@ const CLINIC_NOTICE = {
             body.hidden = true;
             n.content.forEach((p) => body.append(el('p', null, p)));
 
-            if (n.image) {
-              // 圖片：顯示在內文下方，點一下全螢幕放大（第 9 段）
-              const fig = el('figure', 'news-figure');
-              const zoom = el('button', 'news-image');
-              zoom.type = 'button';
-              zoom.dataset.lightbox = '';
-              zoom.setAttribute('aria-label', `放大檢視：${n.imageAlt}`);
-              const img = el('img');
-              img.src = n.image;
-              img.alt = n.imageAlt;
-              img.loading = 'lazy';
-              zoom.append(img);
-              fig.append(zoom, el('figcaption', 'news-figure-hint', '點擊圖片可放大檢視'));
-              body.append(fig);
-            }
+            if (n.image) body.append(newsFigure(n));
 
             btn.addEventListener('click', () => toggleNews(li));
             li.append(btn, body);
-            if (n.pinned) toggleNews(li, true);   // 置頂消息預設展開
           } else {
             // 沒有內文：只顯示標題
             const row = el('div', 'news-row is-static');
@@ -353,6 +406,7 @@ const CLINIC_NOTICE = {
 
   // 展開／收合一則消息
   function toggleNews(li, forceOpen) {
+    if (li.classList.contains('is-fixed')) return;   // 置頂消息永遠展開，不切換
     const btn = li.querySelector('.news-row');
     const body = li.querySelector('.news-body');
     if (!btn || !body) return;
@@ -519,7 +573,7 @@ const CLINIC_NOTICE = {
 
   /* ---------- 9. 圖片放大燈箱 ----------
      任何加上 data-lightbox 的按鈕（裡面放一張 <img>），點了就全螢幕顯示大圖。
-     目前用在 news.html 的消息圖片（例如門診時間表）。
+     目前用在首頁置頂區塊與 news.html 的消息圖片（例如門診時間表）。
      點背景、點 ×、或按 Esc 關閉；手機上可用兩指縮放。 */
   function setupLightbox() {
     if (!document.querySelector('[data-lightbox]')) return;
@@ -578,4 +632,38 @@ const CLINIC_NOTICE = {
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBox(); });
   }
+
+
+  /* ---------- 10. 可展開清單（醫師頁「查看全部著作」） ----------
+     HTML 用 <details data-collapse>，沒有 JS 也能正常展開／收合；
+     這裡只負責加上約 0.3 秒的高度淡入動畫（減少動態效果時直接切換）。
+     summary 的文字（查看全部／收合）由 CSS 依 [open] 切換，不用改這裡。 */
+  document.querySelectorAll('details[data-collapse]').forEach((details) => {
+    const summary = details.querySelector('summary');
+    const body = summary && summary.nextElementSibling;
+    if (!body || !body.animate) return;
+    let anim = null;
+
+    summary.addEventListener('click', (e) => {
+      if (reduceMotion.matches) return;              // 不播動畫，交給瀏覽器
+      e.preventDefault();
+      if (anim) anim.cancel();
+      const opening = !details.open;
+      details.classList.toggle('is-closing', !opening);
+      if (opening) details.open = true;
+      const h = body.scrollHeight;
+      anim = body.animate(
+        { height: opening ? ['0px', `${h}px`] : [`${h}px`, '0px'],
+          opacity: opening ? [0, 1] : [1, 0] },
+        { duration: 300, easing: 'cubic-bezier(.4, 0, .2, 1)' }
+      );
+      body.style.overflow = 'hidden';
+      anim.onfinish = () => {
+        if (!opening) details.open = false;
+        details.classList.remove('is-closing');
+        body.style.overflow = '';
+        anim = null;
+      };
+    });
+  });
 })();

@@ -67,11 +67,13 @@
        ║     ① <title>：「姓名 職稱｜清渠中醫診所」                     ║
        ║     ② 麵包屑最後的姓名                                        ║
        ║     ③ 🖼️ 照片 src、alt、data-placeholder（images/doctor-英文.webp）║
-       ║     ④ ✏️ 職稱、姓名、英文姓名、現職                             ║
-       ║     ⑤ ✏️ 學歷／經歷／專業認證與學會：一項一個 <li>               ║
-       ║     ⑥ ✏️ 主治項目標籤：一項一個 <li>                            ║
-       ║     ⑦ ✏️ 門診時段表：見表格上方的說明                           ║
-       ║     ⑧ ✏️「更多關於醫師」連結網址（只有部分醫師有這一區）           ║
+       ║     ④ ✏️ 職稱、姓名、現職                                     ║
+       ║     ⑤ ✏️ 學歷／經歷／專業認證與學會／著作發表：一項一個 <li>     ║
+       ║     ⑥ ✏️ 主治項目：一個分類一個 <div class="dr-cat">，標籤一項一個 <li> ║
+       ║     ⑦ ✏️ 特色治療：一項一個 <li>                                ║
+       ║     ⑧ ✏️ 門診時段表：見表格上方的說明                           ║
+       ║     ⑨ ✏️「更多關於醫師」連結（呂、黃醫師頁有，可從那裡複製）       ║
+       ║     ⚠️ 沒有資料的區塊（經歷、著作、特色治療…）整段 <section> 刪掉 ║
        ║  二、醫師團隊頁 doctors.html：這位醫師的卡片                    ║
        ║     （職稱、姓名、主治項目、照片要和這頁一致）                   ║
        ║  三、換照片：用同檔名覆蓋 images/ 裡的照片即可，兩頁會一起更新   ║
@@ -98,38 +100,170 @@
         </div>
 
         <div class="dr-info">
-          <!-- ✏️ 職稱、姓名、英文姓名 -->
+          <!-- ✏️ 職稱、姓名 -->
           <p class="dr-title reveal">院長</p>
           <h1 class="dr-name reveal">王雨薇</h1>
-          <p class="dr-en reveal">【英文姓名】</p>
 
-          <!-- ✏️ 現職：一行一個職銜，一個 <li> 是一行 -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【現職】一行一個職銜，一個 <li> 是一行          ║
+               ║     新增：複製一行 <li>…</li>；刪除：整行刪掉       ║
+               ╚═══════════════════════════════════════════════╝ -->
           <ul class="dr-current reveal">
-            <li>【現職】</li>
+            <li>清渠中醫診所　院長</li>
+            <li>中醫醫療機構負責醫師訓練　臨床醫學指導教師（中醫內科學、針灸科學）</li>
+            <li>中國鍼灸學會　第 21 屆理事</li>
+            <li>中華民國中醫癌症醫學會　第 8 屆理事</li>
+            <li>中華民國中醫肝病醫學會　第 8 屆監事</li>
           </ul>
 
           <hr class="dr-rule">
 
-          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li> -->
+          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li>；沒有資料的區塊整段 <section> 不放 -->
           <section class="dr-block">
             <h2 class="dr-sub">學歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>中國醫藥大學　學士後中醫學系　學士</li>
+              <li>國立中正大學　心理學研究所　碩士</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">經歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>楊梅風澤中醫診所　院長</li>
+              <li>勞動部勞動力發展署桃竹苗分署　兼任講師（傳統整復推拿與腳底按摩調理課程）</li>
+              <li>中華民國中西醫結合神經醫學會　理事（2021–2024）</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">專業認證與學會</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>中醫內科專科醫師</li>
+              <li>中華民國肥胖研究學會　肥胖症中醫專科醫師</li>
+              <li>台灣顏面針灸醫學會　美顏針專科醫師</li>
+              <li>世界脊柱健康醫學聯合總會　ISAT AMCT 活化器脊骨神經整療全脊柱精英課程　檢定合格</li>
+              <li>礒谷式力學療法宗家　法術師正師範</li>
+              <li>礒谷式力學療法總本部　健康指導員</li>
+              <li>日本小顏矯正師認定協會　國際小顏矯正師</li>
+              <li>日本小顏矯正師認定協會　國際骨盤矯正師</li>
+              <li>台灣中醫醫學教育學會　完成中醫家庭暨社區醫學科師培訓練</li>
+              <li>特定癌症中醫門診加強照護計畫　認證醫師</li>
+            </ul>
           </section>
 
-          <!-- ✏️ 主治項目：一項一個 <li> -->
+          <!-- ╔═══════════════════════════════════════════════════════╗
+               ║  【著作發表】精簡版＋可展開                                ║
+               ║  ✏️ 代表作：<ul class="dr-pub-key"> 一筆一個 <li>          ║
+               ║     <span class="dr-pub-year">年份</span>                  ║
+               ║     <span class="dr-pub-name">短標題</span>                ║
+               ║     <span class="dr-pub-src">期刊或出版社</span>           ║
+               ║  ✏️ 完整清單：「期刊論文」「專書」各一個 <ul>，一篇一個 <li> ║
+               ║     由新到舊排列，書名號《》〈〉照原文保留                  ║
+               ║  ⚠️ 新增／刪除著作後，記得改「查看全部著作（8）」的數字     ║
+               ║  ⚠️ 展開動畫在 script.js 第 10 段（不用改）                 ║
+               ╚═══════════════════════════════════════════════════════╝ -->
+          <section class="dr-block">
+            <h2 class="dr-sub">著作發表</h2>
+
+            <!-- ✏️ 代表作（預設顯示） -->
+            <ul class="dr-pub-key">
+              <li><span class="dr-pub-year">2026</span><span class="dr-pub-sep" aria-hidden="true">｜</span><span class="dr-pub-name">眼肌型重症肌無力中西醫結合治療病例報告</span><span class="dr-pub-sep" aria-hidden="true">｜</span><span class="dr-pub-src"><a href="https://tcwmna.org.tw/" target="_blank" rel="noopener" class="dr-pub-link">中西結合神經醫學雜誌</a></span></li>
+              <li><span class="dr-pub-year">2026</span><span class="dr-pub-sep" aria-hidden="true">｜</span><span class="dr-pub-name">眼瞼下垂中西醫結合鑑別診斷與療效醫案研究</span><span class="dr-pub-sep" aria-hidden="true">｜</span><span class="dr-pub-src">中國鍼灸學雜誌</span></li>
+              <li><span class="dr-pub-year">2024</span><span class="dr-pub-sep" aria-hidden="true">｜</span><span class="dr-pub-name">《中西醫共治免疫性疾病（上）》共同作者</span><span class="dr-pub-sep" aria-hidden="true">｜</span><span class="dr-pub-src">元氣齋出版</span></li>
+            </ul>
+
+            <!-- ✏️ 完整清單（點「查看全部著作」展開） -->
+            <details class="dr-pub-all" data-collapse>
+              <summary class="dr-pub-more"><span class="dr-pub-more-open">查看全部著作（8）＋</span><span class="dr-pub-more-close">收合 －</span></summary>
+              <div class="dr-pub-all-body">
+                <h3 class="dr-pub-group">期刊論文</h3>
+                <ul class="dr-list dr-pub">
+                  <li>王雨薇、柯中龍（Kakhovskii Petr）、李政育（2026）。中西醫結合治療西醫長期用藥無法緩解的免疫性胸腺濾泡型眼肌型重症肌無力：以育生補中益氣湯加方促使抗體提高、症狀改善、遞減西藥，再配合育生溫膽湯合併育生免疫過亢方動態靈活穿插運用的病例報告。《<a href="https://tcwmna.org.tw/" target="_blank" rel="noopener" class="dr-pub-link">中西結合神經醫學雜誌</a>》，19(2)，79–89。</li>
+                  <li>王雨薇（第一作者）（2026）。探討眼瞼下垂（Blepharoptosis/Ptosis）臨床之中西醫結合之鑑別診斷與療效之醫案研究。《中國鍼灸學雜誌》，14(1)，53–72。</li>
+                  <li>王雨薇（第三作者）（2026）。嗅幻覺之中醫辨證治療：病例報告與病機探討。《中國鍼灸學雜誌》，14(1)，73–87。</li>
+                  <li>王雨薇、何信諄、施沛志、侯耀華、王鵬鈞、姜智釗（2022）。中醫治療嬰兒腸絞痛：文獻回顧。《中醫家庭醫學雜誌》，1(1)，3–19。</li>
+                  <li>古佳穎、王雨薇、林佳葦、陳瑋羚、葉兼碩（2020）。從晉代到近代：中草藥外敷燒燙傷效果及不良反應之系統性文獻回顧。《中醫藥研究論叢》，23(3)，111–127。</li>
+                </ul>
+                <h3 class="dr-pub-group">專書</h3>
+                <ul class="dr-list dr-pub">
+                  <li>《中西醫共治免疫性疾病（上）》（2024），元氣齋出版。共同作者，撰寫第 10 章〈類風濕性關節炎〉。</li>
+                  <li>《中西醫結合共治肝膽病》（2023），元氣齋出版。共同作者，撰寫病毒感染之急慢性肝炎、藥物毒物性急性肝炎、肝硬化腹水及其他併發症。</li>
+                  <li>《中西醫共治腦腫瘤》（2023），元氣齋出版。共同作者，撰寫腦下垂體及下視丘疾病。</li>
+                </ul>
+              </div>
+            </details>
+          </section>
+
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【主治項目】一個分類是一個 <div class="dr-cat"> ║
+               ║     分類名稱改 <p class="dr-cat-name">               ║
+               ║     標籤一項一個 <li>，會自動換行                    ║
+               ║  新增分類：複製整段 <div class="dr-cat">…</div>      ║
+               ╚═══════════════════════════════════════════════╝ -->
           <section class="dr-block">
             <h2 class="dr-sub">主治項目</h2>
-            <ul class="tag-list dr-tags"><li>【主治項目】</li></ul>
+            <div class="dr-cat-list">
+              <div class="dr-cat">
+                <p class="dr-cat-name">內科</p>
+                <ul class="tag-list dr-tags">
+                  <li>呼吸道疾病</li>
+                  <li>肝膽腸胃疾病</li>
+                  <li>慢性腎衰竭</li>
+                  <li>暈眩</li>
+                  <li>頭痛</li>
+                  <li>失眠</li>
+                  <li>三高調理</li>
+                  <li>眼耳鼻疾病</li>
+                  <li>神經相關疾病</li>
+                  <li>免疫疾病</li>
+                  <li>癌症化放療中西醫整合調理</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">皮膚科</p>
+                <ul class="tag-list dr-tags">
+                  <li>青春痘</li>
+                  <li>濕疹</li>
+                  <li>蕁麻疹</li>
+                  <li>乾癬</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">婦兒科</p>
+                <ul class="tag-list dr-tags">
+                  <li>經痛</li>
+                  <li>月經失調</li>
+                  <li>多囊性卵巢</li>
+                  <li>更年期症候群</li>
+                  <li>助孕養胎</li>
+                  <li>產後調理</li>
+                  <li>青春期生長發育</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">針傷科</p>
+                <ul class="tag-list dr-tags">
+                  <li>針灸疼痛治療</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【特色治療】一項一個 <li>（細框標籤）            ║
+               ║  ⚠️ 沒有特色治療的醫師：整段 <section> 不放          ║
+               ╚═══════════════════════════════════════════════╝ -->
+          <section class="dr-block">
+            <h2 class="dr-sub">特色治療</h2>
+            <ul class="tag-list dr-tags">
+              <li>美式脊骨神經矯正（AMCT）</li>
+              <li>美顏針</li>
+              <li>日本礒谷式療法</li>
+              <li>浮針</li>
+              <li>埋線減重</li>
+              <li>客製化水煎藥</li>
+            </ul>
           </section>
 
           <!-- ╔═════════════════════════════════════════════════════╗
@@ -175,20 +309,11 @@
             <p class="dr-hours-note">門診時段如有異動，以最新消息公告為準。</p>
           </section>
 
-          <!-- ╔═════════════════════════════════════════════════╗
-               ║  【更多關於醫師】                                   ║
-               ║  ✏️ 網址填在每個 <a href="#"> 的 # 位置               ║
-               ║  ⚠️ 某位醫師沒有其中一種連結 → 刪掉那一個 <a>…</a> 即可 ║
-               ║     三種都沒有 → 整段 <section class="dr-block dr-links"> 刪掉 ║
-               ╚═════════════════════════════════════════════════╝ -->
-          <section class="dr-block dr-links">
-            <h2 class="dr-sub">更多關於醫師</h2>
-            <div class="dr-link-row">
-              <a href="#" target="_blank" rel="noopener" aria-label="王雨薇醫師 個人網站（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></svg><span>個人網站</span></a>
-              <a href="#" target="_blank" rel="noopener" aria-label="王雨薇醫師 Instagram（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span>Instagram</span></a>
-              <a href="#" target="_blank" rel="noopener" aria-label="王雨薇醫師 Facebook（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13.2 20.4v-8.6c0-1.6.8-2.6 2.4-2.6h1.1M10.2 13h5.6"/></svg><span>Facebook</span></a>
-            </div>
-          </section>
+          <!-- ╔═══════════════════════════════════════════════════╗
+               ║  【更多關於醫師】目前先不放                            ║
+               ║  ✏️ 個人網站、粉專成立後，從呂醫師頁（doctor-lu.html）   ║
+               ║     複製「更多關於醫師」這一區貼回來，再改網址與醫師姓名 ║
+               ╚═══════════════════════════════════════════════════╝ -->
 
           <div class="dr-actions">
             <a href="appointment.html" class="btn btn-line">預約掛號</a>

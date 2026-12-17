@@ -116,6 +116,9 @@
        ║     ⑤ 引文 <blockquote>：沒有引文就把整段 <blockquote>…        ║
        ║        </blockquote> 刪掉                                    ║
        ║     ⑥ 內文 <p>（一段一個 <p>）、標籤 <li>                     ║
+       ║     ⑦ 施作醫師 <div class="treat-doctors">：每個自費項目都要有 ║
+       ║        放在標籤下方；一位醫師一個 <li>，連到 doctor-英文.html   ║
+       ║        一排三位、手機一排兩位，樣式不用另外寫（style.css 第 31 段）║
        ║  4. 上方「快速跳轉連結」加一行，href="#新的id"                  ║
        ║  5. 下方「更多自費項目」清單，刪掉這個項目那一個 <li>           ║
        ║  6. 其他頁面要直接連過來：selfpay.html#新的id                   ║
@@ -144,6 +147,26 @@
             <p>常見的應用包括五十肩、網球肘、慢性肩頸僵硬、腰背疼痛與足底筋膜不適，為長期困擾的筋骨問題，提供針灸之外的另一種選擇。施作前，醫師會先評估您的狀況是否適合，並說明治療過程與術後注意事項。</p>
           </div>
           <ul class="tag-list"><li>五十肩</li><li>網球肘</li><li>肩頸僵硬</li><li>腰背疼痛</li><li>足底筋膜</li></ul>
+
+          <!-- ╔══════════════════════════════════════════════════════╗
+               ║  【施作醫師】可重複使用：其他自費項目複製整段           ║
+               ║  <div class="treat-doctors">…</div> 貼在標籤下方即可     ║
+               ║  ✏️ 一位醫師一個 <li>：                                 ║
+               ║     href="doctor-英文.html"（連到醫師個人頁）           ║
+               ║     <span class="treat-doctors-name">姓名</span>        ║
+               ║     <span class="treat-doctors-title">職稱</span>       ║
+               ║  新增：複製一整行 <li>…</li>；刪除：整行刪掉             ║
+               ╚══════════════════════════════════════════════════════╝ -->
+          <div class="treat-doctors">
+            <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
+            <ul class="treat-doctors-list">
+              <li><a href="doctor-lu.html"><span class="treat-doctors-name">呂桓毅</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-xu.html"><span class="treat-doctors-name">許千慧</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-lin.html"><span class="treat-doctors-name">林運芸</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-huang.html"><span class="treat-doctors-name">黃盟嵐</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-chen.html"><span class="treat-doctors-name">陳廷陽</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
         </div>
       </article>
       <!-- ── 子項目：AMCT 脊椎矯正（id="amct"）──
@@ -167,6 +190,16 @@
             <p>適合長期肩頸、胸背、腰部痠痛，骨盆不適或姿勢失衡的朋友；成長階段的兒童與青少年，也可以透過評估了解姿勢與身體結構的狀態，再視需要安排調整。施作前，醫師會先評估是否適合，並說明調整的方式。</p>
           </div>
           <ul class="tag-list"><li>肩頸胸背痠痛</li><li>腰部痠痛</li><li>骨盆不適</li><li>姿勢失衡</li><li>兒童青少年姿勢評估</li></ul>
+
+          <!-- ✏️ 施作醫師：一位醫師一個 <li>（說明見小針刀區塊上方的註解框） -->
+          <div class="treat-doctors">
+            <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
+            <ul class="treat-doctors-list">
+              <li><a href="doctor-wang.html"><span class="treat-doctors-name">王雨薇</span><span class="treat-doctors-title">院長</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-xu.html"><span class="treat-doctors-name">許千慧</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-lin.html"><span class="treat-doctors-name">林運芸</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
         </div>
       </article>
       <!-- ↑ 新的自費子項目貼在這一行上方（最後一個 </article> 之後） -->

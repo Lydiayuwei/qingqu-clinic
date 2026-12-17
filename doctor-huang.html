@@ -80,38 +80,147 @@
         </div>
 
         <div class="dr-info">
-          <!-- ✏️ 職稱、姓名、英文姓名 -->
+          <!-- ✏️ 職稱、姓名 -->
           <p class="dr-title reveal">醫師</p>
           <h1 class="dr-name reveal">黃盟嵐</h1>
-          <p class="dr-en reveal">【英文姓名】</p>
 
-          <!-- ✏️ 現職：一行一個職銜，一個 <li> 是一行 -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【現職】一行一個職銜，一個 <li> 是一行          ║
+               ║     新增：複製一行 <li>…</li>；刪除：整行刪掉       ║
+               ╚═══════════════════════════════════════════════╝ -->
           <ul class="dr-current reveal">
-            <li>【現職】</li>
+            <li>竹北清渠中醫診所　主治醫師</li>
+            <li>新埔慈樂中醫診所　主治醫師</li>
           </ul>
 
           <hr class="dr-rule">
 
-          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li> -->
+          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li>；沒有資料的區塊整段 <section> 不放 -->
           <section class="dr-block">
             <h2 class="dr-sub">學歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>澳洲昆士蘭科技大學（QUT）　碩士</li>
+              <li>中國醫藥大學　學士後中醫學系　學士</li>
+              <li>輔仁大學　食品營養學系　學士</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">經歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>雅丰維心中醫診所林口院區　院長</li>
+              <li>竹科奇御中醫診所　副院長</li>
+              <li>悅展中醫診所　主治醫師</li>
+              <li>重慶堂中醫診所　主治醫師</li>
+              <li>沐稼親子中醫診所　主治醫師</li>
+              <li>臺北市立聯合醫院陽明院區　住院醫師</li>
+              <li>亞東醫院　西醫實習醫師</li>
+              <li>國立成功大學　營養科實習生</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">專業認證與學會</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>中醫師國家考試及格</li>
+              <li>營養師國家考試及格</li>
+              <li>TMSA 小針刀證照</li>
+              <li>FJ 超音波證照</li>
+              <li>台灣推拿整復協會證照</li>
+              <li>建構台灣小兒推拿證照</li>
+            </ul>
           </section>
 
-          <!-- ✏️ 主治項目：一項一個 <li> -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【主治項目】一個分類是一個 <div class="dr-cat"> ║
+               ║     分類名稱改 <p class="dr-cat-name">               ║
+               ║     標籤一項一個 <li>，會自動換行                    ║
+               ║  新增分類：複製整段 <div class="dr-cat">…</div>      ║
+               ╚═══════════════════════════════════════════════╝ -->
           <section class="dr-block">
             <h2 class="dr-sub">主治項目</h2>
-            <ul class="tag-list dr-tags"><li>【主治項目】</li></ul>
+            <div class="dr-cat-list">
+              <div class="dr-cat">
+                <p class="dr-cat-name">男科</p>
+                <ul class="tag-list dr-tags">
+                  <li>勃起功能障礙</li>
+                  <li>早洩</li>
+                  <li>性慾低下</li>
+                  <li>不孕症</li>
+                  <li>頻尿</li>
+                  <li>攝護腺保養</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">婦科</p>
+                <ul class="tag-list dr-tags">
+                  <li>經前症候群</li>
+                  <li>經痛</li>
+                  <li>月經不規則</li>
+                  <li>更年期症候群</li>
+                  <li>白帶</li>
+                  <li>泌尿道感染</li>
+                  <li>不孕症</li>
+                  <li>頻尿</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">健檢紅字管理</p>
+                <ul class="tag-list dr-tags">
+                  <li>三高</li>
+                  <li>脂肪肝</li>
+                  <li>肝病</li>
+                  <li>乾燥症</li>
+                  <li>胃食道逆流</li>
+                  <li>失眠</li>
+                  <li>過敏性鼻炎</li>
+                  <li>偏頭痛</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">中醫美顏</p>
+                <ul class="tag-list dr-tags">
+                  <li>青春痘</li>
+                  <li>濕疹</li>
+                  <li>異位性皮膚炎</li>
+                  <li>蕁麻疹</li>
+                  <li>皺紋</li>
+                  <li>肌膚彈性</li>
+                  <li>富貴包</li>
+                  <li>體重調整</li>
+                  <li>肌少症</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">針傷整復</p>
+                <ul class="tag-list dr-tags">
+                  <li>顳顎關節</li>
+                  <li>坐骨神經痛</li>
+                  <li>閃到腰</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">兒科</p>
+                <ul class="tag-list dr-tags">
+                  <li>兒童生長發育調理</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【特色治療】一項一個 <li>（細框標籤）            ║
+               ║  ⚠️ 沒有特色治療的醫師：整段 <section> 不放          ║
+               ╚═══════════════════════════════════════════════╝ -->
+          <section class="dr-block">
+            <h2 class="dr-sub">特色治療</h2>
+            <ul class="tag-list dr-tags">
+              <li>小針刀</li>
+              <li>推拿整復</li>
+              <li>小兒推拿</li>
+              <li>營養諮詢</li>
+              <li>中英雙語看診</li>
+            </ul>
           </section>
 
           <!-- ╔═════════════════════════════════════════════════════╗
@@ -166,9 +275,8 @@
           <section class="dr-block dr-links">
             <h2 class="dr-sub">更多關於醫師</h2>
             <div class="dr-link-row">
-              <a href="#" target="_blank" rel="noopener" aria-label="黃盟嵐醫師 個人網站（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></svg><span>個人網站</span></a>
-              <a href="#" target="_blank" rel="noopener" aria-label="黃盟嵐醫師 Instagram（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span>Instagram</span></a>
-              <a href="#" target="_blank" rel="noopener" aria-label="黃盟嵐醫師 Facebook（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13.2 20.4v-8.6c0-1.6.8-2.6 2.4-2.6h1.1M10.2 13h5.6"/></svg><span>Facebook</span></a>
+              <a href="https://www.instagram.com/dr.muscleman/" target="_blank" rel="noopener" aria-label="黃盟嵐醫師 Instagram（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span>Instagram</span></a>
+              <a href="https://www.facebook.com/profile.php?id=100094661655079" target="_blank" rel="noopener" aria-label="黃盟嵐醫師 Facebook（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13.2 20.4v-8.6c0-1.6.8-2.6 2.4-2.6h1.1M10.2 13h5.6"/></svg><span>Facebook</span></a>
             </div>
           </section>
 

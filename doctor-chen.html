@@ -80,38 +80,96 @@
         </div>
 
         <div class="dr-info">
-          <!-- ✏️ 職稱、姓名、英文姓名 -->
+          <!-- ✏️ 職稱、姓名 -->
           <p class="dr-title reveal">醫師</p>
           <h1 class="dr-name reveal">陳廷陽</h1>
-          <p class="dr-en reveal">【英文姓名】</p>
 
-          <!-- ✏️ 現職：一行一個職銜，一個 <li> 是一行 -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【現職】一行一個職銜，一個 <li> 是一行          ║
+               ║     新增：複製一行 <li>…</li>；刪除：整行刪掉       ║
+               ╚═══════════════════════════════════════════════╝ -->
           <ul class="dr-current reveal">
-            <li>【現職】</li>
+            <li>竹北清渠中醫診所　主治醫師</li>
+            <li>龍潭懷恩堂中醫診所　主治醫師</li>
           </ul>
 
           <hr class="dr-rule">
 
-          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li> -->
+          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li>；沒有資料的區塊整段 <section> 不放 -->
           <section class="dr-block">
             <h2 class="dr-sub">學歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>中國醫藥大學　學士後中醫學系　學士</li>
+              <li>國立清華大學　工程與系統科學系　學士</li>
+              <li>國立交通大學　材料科學與工程研究所　碩士</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">經歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>台南永康奇美醫院　中醫師</li>
+              <li>韓國慶熙大學　交換研習</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">專業認證與學會</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>台灣福爾摩沙經方中醫學會　會員</li>
+              <li>中國鍼灸學會　會員</li>
+            </ul>
           </section>
 
-          <!-- ✏️ 主治項目：一項一個 <li> -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【主治項目】一個分類是一個 <div class="dr-cat"> ║
+               ║     分類名稱改 <p class="dr-cat-name">               ║
+               ║     標籤一項一個 <li>，會自動換行                    ║
+               ║  新增分類：複製整段 <div class="dr-cat">…</div>      ║
+               ╚═══════════════════════════════════════════════╝ -->
           <section class="dr-block">
             <h2 class="dr-sub">主治項目</h2>
-            <ul class="tag-list dr-tags"><li>【主治項目】</li></ul>
+            <div class="dr-cat-list">
+              <div class="dr-cat">
+                <p class="dr-cat-name">腎臟與泌尿</p>
+                <ul class="tag-list dr-tags">
+                  <li>慢性腎臟病調理</li>
+                  <li>泡泡尿</li>
+                  <li>頻尿夜尿</li>
+                  <li>排尿困難</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">神經與高齡</p>
+                <ul class="tag-list dr-tags">
+                  <li>頭痛暈眩</li>
+                  <li>顏面神經麻痺</li>
+                  <li>中風後遺症</li>
+                  <li>失智健忘</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">內婦科</p>
+                <ul class="tag-list dr-tags">
+                  <li>月經不規律</li>
+                  <li>經痛</li>
+                  <li>多囊性卵巢</li>
+                  <li>一般感冒</li>
+                  <li>過敏性鼻炎</li>
+                  <li>失眠</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">針灸疼痛</p>
+                <ul class="tag-list dr-tags">
+                  <li>腰部痠痛</li>
+                  <li>媽媽手</li>
+                  <li>扳機指</li>
+                  <li>腕隧道症候群</li>
+                  <li>內科針灸</li>
+                </ul>
+              </div>
+            </div>
           </section>
 
           <!-- ╔═════════════════════════════════════════════════════╗

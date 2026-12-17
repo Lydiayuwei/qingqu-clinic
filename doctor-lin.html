@@ -80,38 +80,138 @@
         </div>
 
         <div class="dr-info">
-          <!-- ✏️ 職稱、姓名、英文姓名 -->
+          <!-- ✏️ 職稱、姓名 -->
           <p class="dr-title reveal">醫師</p>
           <h1 class="dr-name reveal">林運芸</h1>
-          <p class="dr-en reveal">【英文姓名】</p>
 
-          <!-- ✏️ 現職：一行一個職銜，一個 <li> 是一行 -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【現職】一行一個職銜，一個 <li> 是一行          ║
+               ║     新增：複製一行 <li>…</li>；刪除：整行刪掉       ║
+               ╚═══════════════════════════════════════════════╝ -->
           <ul class="dr-current reveal">
-            <li>【現職】</li>
+            <li>清渠中醫診所　主治醫師</li>
+            <li>中華民國女中醫師協會　理事</li>
+            <li>新北市鍼灸學會　理事</li>
           </ul>
 
           <hr class="dr-rule">
 
-          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li> -->
+          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li>；沒有資料的區塊整段 <section> 不放 -->
           <section class="dr-block">
             <h2 class="dr-sub">學歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>中國醫藥大學　學士後中醫學系</li>
+              <li>長庚大學　生物醫學系</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">經歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>臺北市立聯合醫院林森中醫昆明院區　醫師</li>
+              <li>天梁堂中醫診所　主治醫師</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">專業認證與學會</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>ISAT AMCT 活化器脊骨神經全脊柱精英整療　檢定合格</li>
+              <li>台灣董氏針灸正經奇穴醫學會　會員</li>
+              <li>中西醫結合神經醫學會　會員</li>
+            </ul>
           </section>
 
-          <!-- ✏️ 主治項目：一項一個 <li> -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【著作發表】一篇一個 <li>，書名號《》照原文保留  ║
+               ║  ⚠️ 沒有著作的醫師：整段 <section> 不放（不留空標題）║
+               ╚═══════════════════════════════════════════════╝ -->
+          <section class="dr-block">
+            <h2 class="dr-sub">著作發表</h2>
+            <ul class="dr-list dr-pub">
+              <li>林運芸（2026）。胸椎 6、7 節非創傷性截癱之中醫治療。《<a href="https://tcwmna.org.tw/" target="_blank" rel="noopener" class="dr-pub-link">中西結合神經醫學雜誌</a>》，19(1)，1–17。</li>
+              <li>林運芸（2026）。中西醫結合治療超高齡（80 歲以上）老人胃神經內分泌癌（瘤）胃次全切除之醫案病例報告。《<a href="https://tcwmna.org.tw/" target="_blank" rel="noopener" class="dr-pub-link">中西結合神經醫學雜誌</a>》，19(2)，103–118。</li>
+            </ul>
+          </section>
+
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【主治項目】一個分類是一個 <div class="dr-cat"> ║
+               ║     分類名稱改 <p class="dr-cat-name">               ║
+               ║     標籤一項一個 <li>，會自動換行                    ║
+               ║  新增分類：複製整段 <div class="dr-cat">…</div>      ║
+               ╚═══════════════════════════════════════════════╝ -->
           <section class="dr-block">
             <h2 class="dr-sub">主治項目</h2>
-            <ul class="tag-list dr-tags"><li>【主治項目】</li></ul>
+            <div class="dr-cat-list">
+              <div class="dr-cat">
+                <p class="dr-cat-name">一般內科</p>
+                <ul class="tag-list dr-tags">
+                  <li>感冒</li>
+                  <li>過敏性鼻炎</li>
+                  <li>胃食道逆流</li>
+                  <li>耳鳴</li>
+                  <li>睡眠障礙</li>
+                  <li>肝膽腸胃</li>
+                  <li>腹瀉</li>
+                  <li>便秘</li>
+                  <li>癌症調理</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">婦兒科</p>
+                <ul class="tag-list dr-tags">
+                  <li>月經調理</li>
+                  <li>更年期症候群</li>
+                  <li>小兒過敏</li>
+                  <li>生長發育</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">皮膚科</p>
+                <ul class="tag-list dr-tags">
+                  <li>青春痘</li>
+                  <li>蕁麻疹</li>
+                  <li>濕疹</li>
+                  <li>帶狀皰疹</li>
+                  <li>乾癬</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">針傷科</p>
+                <ul class="tag-list dr-tags">
+                  <li>肩頸腰痠痛</li>
+                  <li>五十肩</li>
+                  <li>媽媽手</li>
+                  <li>網球肘</li>
+                  <li>坐骨神經痛</li>
+                  <li>顏面神經麻痺</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">眼科</p>
+                <ul class="tag-list dr-tags">
+                  <li>白內障</li>
+                  <li>黃斑部病變</li>
+                  <li>青光眼</li>
+                  <li>眼球異位</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【特色治療】一項一個 <li>（細框標籤）            ║
+               ║  ⚠️ 沒有特色治療的醫師：整段 <section> 不放          ║
+               ╚═══════════════════════════════════════════════╝ -->
+          <section class="dr-block">
+            <h2 class="dr-sub">特色治療</h2>
+            <ul class="tag-list dr-tags">
+              <li>董氏針灸</li>
+              <li>美式脊骨神經矯正（AMCT）</li>
+              <li>小針刀</li>
+              <li>美顏針</li>
+              <li>客製化水煎藥</li>
+            </ul>
           </section>
 
           <!-- ╔═════════════════════════════════════════════════════╗

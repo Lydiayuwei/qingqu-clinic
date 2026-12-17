@@ -80,38 +80,112 @@
         </div>
 
         <div class="dr-info">
-          <!-- ✏️ 職稱、姓名、英文姓名 -->
+          <!-- ✏️ 職稱、姓名 -->
           <p class="dr-title reveal">醫師</p>
           <h1 class="dr-name reveal">呂桓毅</h1>
-          <p class="dr-en reveal">【英文姓名】</p>
 
-          <!-- ✏️ 現職：一行一個職銜，一個 <li> 是一行 -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【現職】一行一個職銜，一個 <li> 是一行          ║
+               ║     新增：複製一行 <li>…</li>；刪除：整行刪掉       ║
+               ╚═══════════════════════════════════════════════╝ -->
           <ul class="dr-current reveal">
-            <li>【現職】</li>
+            <li>清渠中醫診所　主治醫師</li>
+            <li>中國鍼灸學會　理事</li>
+            <li>中華黃庭醫學會　理事</li>
+            <li>華人正念減壓中心　專任師資</li>
           </ul>
 
           <hr class="dr-rule">
 
-          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li> -->
+          <!-- ✏️ 學歷／經歷／專業認證與學會：一項一個 <li>；沒有資料的區塊整段 <section> 不放 -->
           <section class="dr-block">
             <h2 class="dr-sub">學歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>義守醫學院　學士後中醫　醫學士</li>
+              <li>國立臺灣大學　機械工程學系</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">經歷</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>臺北市立聯合醫院陽明院區　中醫科</li>
+            </ul>
           </section>
 
           <section class="dr-block">
             <h2 class="dr-sub">專業認證與學會</h2>
-            <ul class="dr-list"><li>【待補】</li></ul>
+            <ul class="dr-list">
+              <li>中華民國肥胖研究學會　會員</li>
+              <li>社團法人台灣身心靈全人健康醫學會　會員</li>
+            </ul>
           </section>
 
-          <!-- ✏️ 主治項目：一項一個 <li> -->
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【著作發表】一篇一個 <li>，書名號《》照原文保留  ║
+               ║  ⚠️ 沒有著作的醫師：整段 <section> 不放（不留空標題）║
+               ╚═══════════════════════════════════════════════╝ -->
+          <section class="dr-block">
+            <h2 class="dr-sub">著作發表</h2>
+            <ul class="dr-list dr-pub">
+              <li>《瘦身藍圖：中醫師的四十堂減重減壓課》</li>
+            </ul>
+          </section>
+
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【主治項目】一個分類是一個 <div class="dr-cat"> ║
+               ║     分類名稱改 <p class="dr-cat-name">               ║
+               ║     標籤一項一個 <li>，會自動換行                    ║
+               ║  新增分類：複製整段 <div class="dr-cat">…</div>      ║
+               ╚═══════════════════════════════════════════════╝ -->
           <section class="dr-block">
             <h2 class="dr-sub">主治項目</h2>
-            <ul class="tag-list dr-tags"><li>【主治項目】</li></ul>
+            <div class="dr-cat-list">
+              <div class="dr-cat">
+                <p class="dr-cat-name">皮膚</p>
+                <ul class="tag-list dr-tags">
+                  <li>乾癬</li>
+                  <li>異位性皮膚炎</li>
+                  <li>脂漏性皮膚炎</li>
+                  <li>蕁麻疹</li>
+                  <li>青春痘</li>
+                  <li>汗皰疹</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">針傷</p>
+                <ul class="tag-list dr-tags">
+                  <li>急慢性疼痛</li>
+                  <li>媽媽手</li>
+                  <li>五十肩</li>
+                  <li>運動傷害</li>
+                  <li>結構錯位</li>
+                  <li>體態調整</li>
+                </ul>
+              </div>
+              <div class="dr-cat">
+                <p class="dr-cat-name">內婦科</p>
+                <ul class="tag-list dr-tags">
+                  <li>胃食道逆流</li>
+                  <li>過敏性鼻炎</li>
+                  <li>睡眠障礙</li>
+                  <li>月經不規則</li>
+                  <li>更年期症候群</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ╔═══════════════════════════════════════════════╗
+               ║  ✏️ 【特色治療】一項一個 <li>（細框標籤）            ║
+               ║  ⚠️ 沒有特色治療的醫師：整段 <section> 不放          ║
+               ╚═══════════════════════════════════════════════╝ -->
+          <section class="dr-block">
+            <h2 class="dr-sub">特色治療</h2>
+            <ul class="tag-list dr-tags">
+              <li>健康減重</li>
+              <li>微創針刀結構治療</li>
+            </ul>
           </section>
 
           <!-- ╔═════════════════════════════════════════════════════╗
@@ -166,9 +240,9 @@
           <section class="dr-block dr-links">
             <h2 class="dr-sub">更多關於醫師</h2>
             <div class="dr-link-row">
-              <a href="#" target="_blank" rel="noopener" aria-label="呂桓毅醫師 個人網站（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></svg><span>個人網站</span></a>
-              <a href="#" target="_blank" rel="noopener" aria-label="呂桓毅醫師 Instagram（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span>Instagram</span></a>
-              <a href="#" target="_blank" rel="noopener" aria-label="呂桓毅醫師 Facebook（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13.2 20.4v-8.6c0-1.6.8-2.6 2.4-2.6h1.1M10.2 13h5.6"/></svg><span>Facebook</span></a>
+              <a href="https://tcmhuan.com/" target="_blank" rel="noopener" aria-label="呂桓毅醫師 個人網站（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5z"/></svg><span>個人網站</span></a>
+              <a href="https://www.instagram.com/tcmhuan/" target="_blank" rel="noopener" aria-label="呂桓毅醫師 Instagram（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span>Instagram</span></a>
+              <a href="https://www.facebook.com/share/1Nm1j74zQE/" target="_blank" rel="noopener" aria-label="呂桓毅醫師 Facebook（另開新分頁）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13.2 20.4v-8.6c0-1.6.8-2.6 2.4-2.6h1.1M10.2 13h5.6"/></svg><span>Facebook</span></a>
             </div>
           </section>
 

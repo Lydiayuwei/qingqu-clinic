@@ -2092,3 +2092,235 @@ a.news-row:hover::after { opacity: 1; transform: translateX(4px); }
   .dr-sched-mark { width: 32px; height: 32px; font-size: 14px; }
   .dr-sched-sp { top: calc(50% + 21px); }
 }
+
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  28. 醫師個人頁：主治項目分類、著作發表                      ║
+   ║  ⚠️ 只新增 class，不修改既有樣式                               ║
+   ╚══════════════════════════════════════════════════════════╝ */
+
+/* ----- 28-1. 主治項目分類：左側分類名稱，右側細框標籤 ----- */
+.dr-cat-list { border-top: 1px solid rgba(226, 216, 191, 0.8); }
+.dr-cat {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;   /* ✏️ 分類名稱欄寬（最長「健檢紅字管理」） */
+  gap: 0 20px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(226, 216, 191, 0.8);
+}
+.dr-cat-name {
+  padding-top: 3px;                   /* 與第一排標籤文字對齊 */
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  color: var(--text-body);
+  opacity: .75;
+}
+.dr-cat .tag-list { margin-top: 0; }
+
+/* 手機：分類名稱在上、標籤在下 */
+@media (max-width: 600px) {
+  .dr-cat { grid-template-columns: 1fr; gap: 10px; padding: 16px 0; }
+  .dr-cat-name { padding-top: 0; }
+}
+
+/* ----- 28-2. 著作發表：長標題行距放寬 ----- */
+.dr-pub li { line-height: 1.85; }
+.dr-pub li + li { margin-top: 12px; }
+
+/* 期刊名稱連結：青碧色細底線 */
+.dr-pub-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(26, 140, 132, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color .3s var(--ease), text-decoration-color .3s var(--ease);
+}
+.dr-pub-link:hover { color: var(--accent-teal); text-decoration-color: var(--accent-teal); }
+
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  29. 置頂門診表：首頁左文右圖、news.html 固定展開             ║
+   ║  ✏️ 內容請改 news-data.js（pinned: true 的那一則）             ║
+   ║  ⚠️ 只新增 class，不修改既有樣式                               ║
+   ╚══════════════════════════════════════════════════════════╝ */
+
+/* ----- 29-1. 首頁置頂區塊：桌機 2 : 3（圖約占 3/5） ----- */
+.news-feature {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(32px, 4vw, 48px) 0;
+  border-top: var(--line);
+}
+.news-feature[hidden] { display: none; }
+
+.news-feature-meta { display: flex; align-items: center; gap: 16px; }
+.news-feature-title {
+  margin-top: 20px;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+.news-feature-body { margin-top: 20px; font-size: 15px; line-height: 2; }
+.news-feature-body p + p { margin-top: .6em; }
+.news-feature-body p:first-child {          /* 第一段（時段）用明體，較醒目 */
+  font-family: var(--font-serif);
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+}
+
+/* 圖片：沿用 photo-frame 淡色細框；這裡讓圖片完整顯示（不裁切、不視差） */
+.news-feature-figure { margin: 0; }
+.news-feature-image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+  transition: border-color .3s var(--ease);
+}
+.news-feature-image img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: none !important;
+}
+.news-feature-image:hover { border-color: var(--accent-teal); }
+
+/* 右下角「點圖放大」：半透明米白底、細字 */
+.news-feature-hint {
+  position: absolute;
+  right: 10px; bottom: 10px;
+  padding: 2px 10px;
+  background: rgba(250, 248, 243, 0.82);
+  border: var(--line);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  color: var(--text-body);
+  pointer-events: none;
+}
+
+/* 平板與手機：文字在上、圖片在下（滿寬） */
+@media (max-width: 1024px) {
+  .news-feature { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ----- 29-2. news.html 置頂消息：固定展開，滑過不變色 ----- */
+.news-item.is-fixed .news-title { color: var(--text-primary); }
+
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  30. 醫師頁「著作發表」精簡版＋可展開（doctor-wang.html）      ║
+   ║  ✏️ 文字請改 HTML；展開動畫在 script.js 第 10 段               ║
+   ║  ⚠️ 只新增 class，不修改既有樣式                               ║
+   ╚══════════════════════════════════════════════════════════╝ */
+
+/* ----- 30-1. 代表作：年份｜短標題｜出處（年份、出處小字淺灰） ----- */
+.dr-pub-key li {
+  font-size: 15px;
+  line-height: 1.9;
+}
+.dr-pub-key li + li { margin-top: 6px; }
+.dr-pub-year,
+.dr-pub-src,
+.dr-pub-sep {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-body);
+  opacity: .7;
+}
+.dr-pub-sep { margin: 0 .5em; opacity: .45; }
+.dr-pub-name { color: var(--text-primary); letter-spacing: 0.04em; }
+
+/* ----- 30-2. 「查看全部著作（8）＋」文字連結（無外框） ----- */
+.dr-pub-all { margin-top: 22px; }
+.dr-pub-more {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--accent-teal);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s var(--ease);
+}
+.dr-pub-more::-webkit-details-marker { display: none; }
+.dr-pub-more:hover { border-bottom-color: currentColor; }
+.dr-pub-more:focus-visible { outline: 1px solid var(--accent-teal); outline-offset: 4px; }
+
+/* 文字切換：展開前「查看全部」，展開後「收合」 */
+.dr-pub-more-close { display: none; }
+.dr-pub-all[open]:not(.is-closing) .dr-pub-more-open { display: none; }
+.dr-pub-all[open]:not(.is-closing) .dr-pub-more-close { display: inline; }
+
+/* ----- 30-3. 展開後的「期刊論文」「專書」小標（比 .dr-sub 再小一級） ----- */
+.dr-pub-all-body { padding-top: 8px; }
+.dr-pub-group {
+  margin: 24px 0 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--text-body);
+  opacity: .6;
+}
+
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  31. 自費項目「施作醫師」（可重複使用）                       ║
+   ║  用法：在任一 .treat-text 的標籤下方放 <div class="treat-doctors">║
+   ║  ⚠️ 只用既有的字體、字級、顏色變數，不新增顏色                 ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.treat-doctors {
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: var(--line);                 /* 1px 淺米色細線 */
+}
+
+/* 小標「施作醫師」＋英文小字（英文沿用 .treatment-en） */
+.treat-doctors-head { display: flex; align-items: baseline; gap: 14px; }
+.treat-doctors-label {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+}
+.treat-doctors .treatment-en { margin-top: 0; }
+
+/* 每位醫師一行：純文字，滑過／點擊只讓文字變青碧色 */
+/* 一排三位醫師（第 4 位起自動換到下一排）；窄手機改一排兩位 */
+.treat-doctors-list {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 10px 40px;
+  margin-top: 18px;
+}
+@media (max-width: 480px) {
+  .treat-doctors-list { grid-template-columns: repeat(2, max-content); gap: 10px 32px; }
+}
+.treat-doctors-list a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+  color: var(--text-body);
+  transition: color .3s var(--ease);
+}
+.treat-doctors-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+}
+.treat-doctors-title { font-size: 12px; letter-spacing: 0.14em; opacity: .75; }
+.treat-doctors-arrow { font-size: 13px; opacity: .6; }
+.treat-doctors-list a:hover,
+.treat-doctors-list a:active,
+.treat-doctors-list a:focus-visible { color: var(--accent-teal); }   /* 滑過變青碧色（網站既有主色） */
