@@ -2324,3 +2324,32 @@ a.news-row:hover::after { opacity: 1; transform: translateX(4px); }
 .treat-doctors-list a:hover,
 .treat-doctors-list a:active,
 .treat-doctors-list a:focus-visible { color: var(--accent-teal); }   /* 滑過變青碧色（網站既有主色） */
+
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  32. 自費項目：精簡版子項目 .treat-row-compact               ║
+   ║  用法：<article class="treat-row treat-row-compact">          ║
+   ║  桌機：左圖約 240px＋右文（字級較小）；手機：圖在上（最寬 320px 置中）║
+   ║  目前用在 3D 體態分析；小字註記沿用既有的 .treat-note          ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.treat-row.treat-row-compact {
+  grid-template-columns: 240px 1fr;
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(40px, 5vw, 64px) 0;
+}
+.treat-row-compact .treat-photo img { top: 0; height: 100%; }   /* 不做視差，圖片完整不裁切 */
+.treat-row-compact .treat-title { font-size: clamp(18px, 1.6vw, 20px); letter-spacing: 0.12em; }
+.treat-row-compact .treat-body { margin-top: 16px; }
+.treat-row-compact .treat-body p { font-size: 13px; line-height: 2; }
+.treat-row-compact .treat-body .treat-note { margin-top: 12px; font-size: 12px; }
+
+/* 平板：維持左圖右文（圖小，不需改上下） */
+@media (max-width: 1024px) {
+  .treat-row.treat-row-compact { grid-template-columns: 240px 1fr; }
+  .treat-row-compact .treat-photo.ratio-4x5 { aspect-ratio: 4 / 5; }
+}
+/* 手機：圖在上（最寬 320px 置中）、文在下 */
+@media (max-width: 767px) {
+  .treat-row.treat-row-compact { grid-template-columns: 1fr; gap: 24px; }
+  .treat-row-compact .treat-photo { width: 100%; max-width: 320px; margin: 0 auto; }
+}
