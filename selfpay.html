@@ -84,51 +84,85 @@
   </section>
 
   <!-- ╔══════════════════════════════════════════════════════════╗
-       ║  【快速跳轉連結】                                            ║
-       ║  ✏️ 每新增一個自費子項目，就在這裡加一行：                     ║
-       ║     <li><a href="#子項目的id">名稱</a></li>                  ║
+       ║  【快速跳轉連結】依分類分組                                   ║
+       ║  每組 = 灰色小字分類名 <span class="selfpay-jump-label">      ║
+       ║        ＋ 該類項目的連結 <li><a href="#項目id">名稱</a></li>  ║
+       ║  ✏️ 新增自費項目時，在它所屬分類那一組加一個 <li>             ║
+       ║  🎨 每組的 cat-xxx class 決定分類顏色（新增分類時要加）        ║
+       ║  美容保養目前沒有完整項目，分類名直接連到該分類標題           ║
+       ║  點連結會自動展開該項目（script.js「自費頁：錨點自動展開」）  ║
        ╚══════════════════════════════════════════════════════════╝ -->
   <nav class="treat-jump" aria-label="自費項目快速跳轉">
     <div class="container">
-      <ul>
-        <li><a href="#motiphysio">3D 體態分析</a></li>
-        <li><a href="#acupotomy">小針刀</a></li>
-        <li><a href="#amct">AMCT 脊椎矯正</a></li>
-        <li><a href="#adjustment">徒手矯正結構調整</a></li>
-        <li><a href="#dryneedling">乾針治療</a></li>
-      </ul>
+      <div class="selfpay-jump">
+        <div class="selfpay-jump-group cat-assess"><span class="selfpay-jump-label">評估檢測</span><ul><li><a href="#motiphysio">3D 體態分析</a></li></ul></div>
+        <div class="selfpay-jump-group cat-structure"><span class="selfpay-jump-label">筋骨結構調整</span><ul><li><a href="#amct">AMCT 脊椎矯正</a></li><li><a href="#adjustment">徒手矯正結構調整</a></li></ul></div>
+        <div class="selfpay-jump-group cat-needle"><span class="selfpay-jump-label">針法治療</span><ul><li><a href="#acupotomy">小針刀</a></li><li><a href="#dryneedling">乾針治療</a></li></ul></div>
+        <div class="selfpay-jump-group cat-beauty"><a class="selfpay-jump-label" href="#cat-beauty">美容保養</a></div>
+      </div>
     </div>
   </nav>
 
   <!-- ╔══════════════════════════════════════════════════════════╗
-       ║  【自費子項目】每個 <article class="treat-row"> 是一個項目     ║
+       ║  【自費子項目】每個 <article class="treat-row selfpay-item">  ║
+       ║  是一個項目；依分類排列（分類說明見下方【分類】註解框）        ║
        ║  照片左右交錯是自動的（第 1、3、5… 項照片在左）                ║
+       ║  平常顯示：小圖、標題、英文名稱、引言、標籤、施作醫師          ║
+       ║  點「了解更多 →」才展開：引文、內文                            ║
        ║  ⚖️ 文案請避免「治癒」「保證」「根治」等字眼（醫療法規範）       ║
        ║                                                            ║
        ║  ★ 自費子項目範本：新增一個項目的步驟 ★                         ║
        ║  1. 複製下方「小針刀」整段：從 <!-- ── 子項目：小針刀 開始，     ║
        ║     到它的 </article> 結束                                    ║
-       ║  2. 貼在最後一個 </article> 的下一行                          ║
+       ║  2. 決定分類，貼在該分類最後一個 </article> 的下一行：          ║
+       ║     評估檢測／筋骨結構調整／針法治療／美容保養                  ║
+       ║     （美容保養目前沒有 article，貼在美容保養分類標題下方）      ║
        ║  3. 修改以下地方：                                           ║
+       ║     ⓪ 分類配色 class：<article class="treat-row selfpay-item   ║
+       ║        cat-needle"> 的 cat-needle 改成所屬分類：               ║
+       ║        評估檢測 cat-assess／筋骨結構調整 cat-structure／        ║
+       ║        針法治療 cat-needle／美容保養 cat-beauty                ║
+       ║        （顏色在 style.css 第 35 段「自費分類配色」）            ║
        ║     ① id="acupotomy" → 新的英文 id（小寫英文與 -，不可重複）   ║
        ║        例如 浮針 id="fsn"、美顏針 id="facial-acupuncture"     ║
        ║     ② 🖼️ 照片：src="images/selfpay-新檔名.webp"、alt 文字、     ║
        ║        data-placeholder 裡的檔名（找不到照片時會顯示細框佔位）  ║
        ║     ③ 中文標題 <h2>、英文名稱 <p class="treatment-en">         ║
        ║     ④ 引言 <p class="treat-lead">                            ║
-       ║     ⑤ 引文 <blockquote>：沒有引文就把整段 <blockquote>…        ║
-       ║        </blockquote> 刪掉                                    ║
-       ║     ⑥ 內文 <p>（一段一個 <p>）、標籤 <li>                     ║
-       ║     ⑦ 施作醫師 <div class="treat-doctors">：原則上每項都要有   ║
-       ║        （3D 體態分析依指示不放）                              ║
-       ║        放在標籤下方；一位醫師一個 <li>，連到 doctor-英文.html   ║
-       ║        一排三位、手機一排兩位，樣式不用另外寫（style.css 第 31 段）║
-       ║  4. 上方「快速跳轉連結」加一行，href="#新的id"                  ║
-       ║  5. 下方「更多自費項目」清單，刪掉這個項目那一個 <li>           ║
-       ║  6. 其他頁面要直接連過來：selfpay.html#新的id                   ║
+       ║     ⑤ 標籤 <li>（放在引言下方，平常就看得到）                  ║
+       ║     ⑥ 施作醫師 <div class="treat-doctors selfpay-doctors">：   ║
+       ║        放在標籤下方，平常就看得到；原則上每項都要有            ║
+       ║        （3D 體態分析依指示不放）；一位醫師一個 <li>，          ║
+       ║        連到 doctor-英文.html；畫面上會排成一行，用「・」分隔    ║
+       ║     ⑦ <details class="selfpay-detail"> 裡面（點開才顯示）：    ║
+       ║        ・引文 <blockquote>：沒有引文就整段刪掉                  ║
+       ║        ・內文 <p>（一段一個 <p>）                              ║
+       ║        ✏️ <summary> 的「了解更多 →／收合 ↑」文字可改           ║
+       ║  4. 上方「快速跳轉連結」所屬分類那一組加一個 <li>，href="#新的id" ║
+       ║  5. 如果這項原本在分類下的名稱小清單裡，把那個 <li> 刪掉         ║
+       ║  6. treatments.html「六 自費項目」分類清單也要加名稱與連結       ║
+       ║  7. 其他頁面要直接連過來：selfpay.html#新的id（會自動展開）     ║
        ╚══════════════════════════════════════════════════════════╝ -->
   <section class="section treat-section">
     <div class="container">
+
+      <!-- ╔══════════════════════════════════════════════════════╗
+           ║  【分類】四類依序：評估檢測 → 筋骨結構調整 →             ║
+           ║        針法治療 → 美容保養                               ║
+           ║  每類 = 一個分類標題 <div class="selfpay-cat-head">      ║
+           ║        ＋ 該類的項目 <article>（＋ 只有名稱的小清單）     ║
+           ║  ✏️ 改分類名稱：<h2> 中文、<p class="eyebrow"> 英文       ║
+           ║  🎨 分類顏色由 class 決定：cat-assess／cat-structure／    ║
+           ║     cat-needle／cat-beauty（分類標題、項目、跳轉列都要加）║
+           ║  ⚠️ 所有 <article> 要放在同一層，照片才會自動左右交錯      ║
+           ║     （第 1、3、5… 項照片在左，第 2、4… 項在右）           ║
+           ╚══════════════════════════════════════════════════════╝ -->
+
+      <!-- ── 分類：評估檢測（✏️ 中文分類名、英文 eyebrow 小字可改）── -->
+      <div class="selfpay-cat-head is-first cat-assess reveal" id="cat-assessment">
+        <p class="eyebrow">ASSESSMENT</p>
+        <h2 class="selfpay-cat-title">評估檢測</h2>
+      </div>
 
       <!-- ╔══════════════════════════════════════════════════════╗
            ║  ── 子項目：3D 體態分析（id="motiphysio"）──             ║
@@ -136,9 +170,9 @@
            ║     （直式 4:5，例如 1200×1500；同檔名覆蓋即可）          ║
            ║  ✏️ 可改：標題、英文名稱、內文 <p>、小字註記 treat-note    ║
            ║  ⚠️ 這一項依指示不放「施作醫師」區塊                      ║
-           ║  版面：精簡版 treat-row-compact（style.css 第 32 段）     ║
+           ║  ⚠️ 內容很短，依指示直接顯示，不放「了解更多」收合        ║
            ╚══════════════════════════════════════════════════════╝ -->
-      <article class="treat-row treat-row-compact" id="motiphysio">
+      <article class="treat-row selfpay-item cat-assess" id="motiphysio">
         <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/selfpay-motiphysio.webp｜建議直式 4:5 照片">
           <img src="images/selfpay-motiphysio.webp" alt="3D 體態分析 Moti Physio 站姿檢測示意" loading="lazy">
         </div>
@@ -152,53 +186,16 @@
         </div>
       </article>
 
-      <!-- ── 子項目：小針刀（id="acupotomy"）──
-           🖼️ 照片：images/selfpay-acupotomy.webp（建議直式 4:5，例如 1200×1500）
-           ✏️ 可改：標題、英文名稱、引言、引文與出處、內文 <p>、標籤 <li> -->
-      <article class="treat-row" id="acupotomy">
-        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/selfpay-acupotomy.webp｜建議直式 4:5 照片">
-          <img data-parallax="0.05" src="images/selfpay-acupotomy.webp" alt="醫師以小針刀為患者施作" loading="lazy">
-        </div>
-        <div class="treat-text reveal">
-          <h2 class="treat-title selfpay-title">小針刀</h2>
-          <p class="treatment-en">Acupotomy</p>
-          <p class="treat-lead">針入筋結，鬆解有道</p>
-          <blockquote class="verse treat-verse">
-            <p>諸筋者，皆屬於節。</p>
-            <cite>——《黃帝內經・素問》〈五藏生成〉</cite>
-          </blockquote>
-          <div class="treat-body">
-            <p>筋脈與關節的活動息息相關。當筋膜緊繃、軟組織沾黏，或局部張力失衡，常會帶來反覆的疼痛與活動受限。</p>
-            <p>小針刀結合傳統針刺與現代微創鬆解的概念，外觀像一根細長的針，前端帶有微小的刀刃。一般針灸著重穴位刺激與經絡調理；小針刀則針對特定部位的軟組織進行鬆解，協助改善筋膜緊繃、組織沾黏與活動受限。</p>
-            <p>常見的應用包括五十肩、網球肘、慢性肩頸僵硬、腰背疼痛與足底筋膜不適，為長期困擾的筋骨問題，提供針灸之外的另一種選擇。施作前，醫師會先評估您的狀況是否適合，並說明治療過程與術後注意事項。</p>
-          </div>
-          <ul class="tag-list"><li>五十肩</li><li>網球肘</li><li>肩頸僵硬</li><li>腰背疼痛</li><li>足底筋膜</li></ul>
+      <!-- ── 分類：筋骨結構調整（✏️ 中文分類名、英文 eyebrow 小字可改）── -->
+      <div class="selfpay-cat-head cat-structure reveal" id="cat-structural">
+        <p class="eyebrow">STRUCTURAL CARE</p>
+        <h2 class="selfpay-cat-title">筋骨結構調整</h2>
+      </div>
 
-          <!-- ╔══════════════════════════════════════════════════════╗
-               ║  【施作醫師】可重複使用：其他自費項目複製整段           ║
-               ║  <div class="treat-doctors">…</div> 貼在標籤下方即可     ║
-               ║  ✏️ 一位醫師一個 <li>：                                 ║
-               ║     href="doctor-英文.html"（連到醫師個人頁）           ║
-               ║     <span class="treat-doctors-name">姓名</span>        ║
-               ║     <span class="treat-doctors-title">職稱</span>       ║
-               ║  新增：複製一整行 <li>…</li>；刪除：整行刪掉             ║
-               ╚══════════════════════════════════════════════════════╝ -->
-          <div class="treat-doctors">
-            <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
-            <ul class="treat-doctors-list">
-              <li><a href="doctor-lu.html"><span class="treat-doctors-name">呂桓毅</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
-              <li><a href="doctor-xu.html"><span class="treat-doctors-name">許千慧</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
-              <li><a href="doctor-lin.html"><span class="treat-doctors-name">林運芸</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
-              <li><a href="doctor-huang.html"><span class="treat-doctors-name">黃盟嵐</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
-              <li><a href="doctor-chen.html"><span class="treat-doctors-name">陳廷陽</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
-            </ul>
-          </div>
-        </div>
-      </article>
       <!-- ── 子項目：AMCT 脊椎矯正（id="amct"）──
            🖼️ 照片：images/selfpay-amct.webp（建議直式 4:5，例如 1200×1500）
            ✏️ 可改：標題、英文名稱、引言、引文與出處、內文 <p>、標籤 <li> -->
-      <article class="treat-row" id="amct">
+      <article class="treat-row selfpay-item cat-structure" id="amct">
         <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/selfpay-amct.webp｜建議直式 4:5 照片">
           <img data-parallax="0.05" src="images/selfpay-amct.webp" alt="醫師以活化槍為患者進行 AMCT 調整" loading="lazy">
         </div>
@@ -206,19 +203,10 @@
           <h2 class="treat-title selfpay-title">AMCT 脊椎矯正</h2>
           <p class="treatment-en">Activator Methods Chiropractic Technique</p>
           <p class="treat-lead">骨正筋柔，調和有度</p>
-          <blockquote class="verse treat-verse">
-            <p>骨正筋柔，氣血以流。</p>
-            <cite>——《黃帝內經・素問》〈生氣通天論〉</cite>
-          </blockquote>
-          <div class="treat-body">
-            <p>骨骼結構與筋脈張力彼此牽動。身體結構維持平衡，活動才能自在。</p>
-            <p>AMCT（美式脊骨神經矯正技術）結合動態長短腳檢測與活化槍脈衝調整。醫師會先從長短腳的變化，觀察身體功能性的不平衡，評估脊椎、骨盆與關節的活動狀態，再以活化槍施予方向明確、力道輕的脈衝調整。過程不需要大幅度扭轉或快速施力，比傳統徒手矯正更溫和細緻。</p>
-            <p>適合長期肩頸、胸背、腰部痠痛，骨盆不適或姿勢失衡的朋友；成長階段的兒童與青少年，也可以透過評估了解姿勢與身體結構的狀態，再視需要安排調整。施作前，醫師會先評估是否適合，並說明調整的方式。</p>
-          </div>
           <ul class="tag-list"><li>肩頸胸背痠痛</li><li>腰部痠痛</li><li>骨盆不適</li><li>姿勢失衡</li><li>兒童青少年姿勢評估</li></ul>
 
           <!-- ✏️ 施作醫師：一位醫師一個 <li>（說明見小針刀區塊上方的註解框） -->
-          <div class="treat-doctors">
+          <div class="treat-doctors selfpay-doctors">
             <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
             <ul class="treat-doctors-list">
               <li><a href="doctor-wang.html"><span class="treat-doctors-name">王雨薇</span><span class="treat-doctors-title">院長</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
@@ -226,6 +214,22 @@
               <li><a href="doctor-lin.html"><span class="treat-doctors-name">林運芸</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
             </ul>
           </div>
+
+          <!-- ✏️ 「了解更多 →／收合 ↑」文字可改；點開才顯示：引文、內文 -->
+          <details class="selfpay-detail" data-collapse>
+            <summary class="selfpay-toggle"><span class="selfpay-toggle-open">了解更多 →</span><span class="selfpay-toggle-close">收合 ↑</span></summary>
+            <div class="selfpay-detail-body">
+              <blockquote class="verse treat-verse">
+                <p>骨正筋柔，氣血以流。</p>
+                <cite>——《黃帝內經・素問》〈生氣通天論〉</cite>
+              </blockquote>
+              <div class="treat-body">
+                <p>骨骼結構與筋脈張力彼此牽動。身體結構維持平衡，活動才能自在。</p>
+                <p>AMCT（美式脊骨神經矯正技術）結合動態長短腳檢測與活化槍脈衝調整。醫師會先從長短腳的變化，觀察身體功能性的不平衡，評估脊椎、骨盆與關節的活動狀態，再以活化槍施予方向明確、力道輕的脈衝調整。過程不需要大幅度扭轉或快速施力，比傳統徒手矯正更溫和細緻。</p>
+                <p>適合長期肩頸、胸背、腰部痠痛，骨盆不適或姿勢失衡的朋友；成長階段的兒童與青少年，也可以透過評估了解姿勢與身體結構的狀態，再視需要安排調整。施作前，醫師會先評估是否適合，並說明調整的方式。</p>
+              </div>
+            </div>
+          </details>
         </div>
       </article>
 
@@ -236,7 +240,7 @@
            ║  ✏️ 可改：標題、英文名稱、引言、引文與出處、             ║
            ║     內文 <p>（一段一個 <p>）、標籤 <li>、施作醫師 <li>   ║
            ╚══════════════════════════════════════════════════════╝ -->
-      <article class="treat-row" id="adjustment">
+      <article class="treat-row selfpay-item cat-structure" id="adjustment">
         <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/selfpay-adjustment.webp｜建議直式 4:5 照片">
           <img data-parallax="0.05" src="images/selfpay-adjustment.webp" alt="醫師以徒手手法進行結構調整" loading="lazy">
         </div>
@@ -244,25 +248,91 @@
           <h2 class="treat-title selfpay-title">徒手矯正結構調整</h2>
           <p class="treatment-en">MANUAL STRUCTURAL ADJUSTMENT</p>
           <p class="treat-lead">筋骨並重，正骨理筋</p>
-          <blockquote class="verse treat-verse">
-            <p>或拽之離而復合，或推之就而復位，或正其斜。</p>
-            <cite>——《醫宗金鑑・正骨心法要旨》〈手法總論〉</cite>
-          </blockquote>
-          <div class="treat-body">
-            <p>正如《醫宗金鑑・正骨心法要旨》所述的「骨縫開錯」，以及《黃帝內經》中筋傷與筋縱的問題，千古有之。</p>
-            <p>結構調整依循傳統中醫「筋骨並重」的理念，以雙手徒手施作，力道輕柔。醫師先以頂、分骨、拔伸、旋轉、端提等手法，將骨架調整回正確的軸線，再以按、摩、推、捻等手法理筋。</p>
-            <p>骨正而筋柔，氣血便能順暢運行。適合常見的筋骨痠痛與全身筋膜、骨架的不適。施作前，醫師會先評估是否適合。</p>
-          </div>
           <ul class="tag-list"><li>正骨</li><li>理筋</li><li>徒手調整</li><li>筋骨痠痛</li></ul>
 
           <!-- ✏️ 施作醫師：一位醫師一個 <li>（說明見小針刀區塊上方的註解框） -->
-          <div class="treat-doctors">
+          <div class="treat-doctors selfpay-doctors">
             <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
             <ul class="treat-doctors-list">
               <li><a href="doctor-lin.html"><span class="treat-doctors-name">林運芸</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
               <li><a href="doctor-huang.html"><span class="treat-doctors-name">黃盟嵐</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
             </ul>
           </div>
+
+          <!-- ✏️ 「了解更多 →／收合 ↑」文字可改；點開才顯示：引文、內文 -->
+          <details class="selfpay-detail" data-collapse>
+            <summary class="selfpay-toggle"><span class="selfpay-toggle-open">了解更多 →</span><span class="selfpay-toggle-close">收合 ↑</span></summary>
+            <div class="selfpay-detail-body">
+              <blockquote class="verse treat-verse">
+                <p>或拽之離而復合，或推之就而復位，或正其斜。</p>
+                <cite>——《醫宗金鑑・正骨心法要旨》〈手法總論〉</cite>
+              </blockquote>
+              <div class="treat-body">
+                <p>正如《醫宗金鑑・正骨心法要旨》所述的「骨縫開錯」，以及《黃帝內經》中筋傷與筋縱的問題，千古有之。</p>
+                <p>結構調整依循傳統中醫「筋骨並重」的理念，以雙手徒手施作，力道輕柔。醫師先以頂、分骨、拔伸、旋轉、端提等手法，將骨架調整回正確的軸線，再以按、摩、推、捻等手法理筋。</p>
+                <p>骨正而筋柔，氣血便能順暢運行。適合常見的筋骨痠痛與全身筋膜、骨架的不適。施作前，醫師會先評估是否適合。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ── 分類：針法治療（✏️ 中文分類名、英文 eyebrow 小字可改）── -->
+      <div class="selfpay-cat-head cat-needle reveal" id="cat-needle">
+        <p class="eyebrow">NEEDLE THERAPY</p>
+        <h2 class="selfpay-cat-title">針法治療</h2>
+      </div>
+
+      <!-- ── 子項目：小針刀（id="acupotomy"）──
+           🖼️ 照片：images/selfpay-acupotomy.webp（建議直式 4:5，例如 1200×1500）
+           ✏️ 可改：標題、英文名稱、引言、引文與出處、內文 <p>、標籤 <li> -->
+      <article class="treat-row selfpay-item cat-needle" id="acupotomy">
+        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/selfpay-acupotomy.webp｜建議直式 4:5 照片">
+          <img data-parallax="0.05" src="images/selfpay-acupotomy.webp" alt="醫師以小針刀為患者施作" loading="lazy">
+        </div>
+        <div class="treat-text reveal">
+          <h2 class="treat-title selfpay-title">小針刀</h2>
+          <p class="treatment-en">Acupotomy</p>
+          <p class="treat-lead">針入筋結，鬆解有道</p>
+          <ul class="tag-list"><li>五十肩</li><li>網球肘</li><li>肩頸僵硬</li><li>腰背疼痛</li><li>足底筋膜</li></ul>
+
+          <!-- ╔══════════════════════════════════════════════════════╗
+               ║  【施作醫師】可重複使用：其他自費項目複製整段           ║
+               ║  <div class="treat-doctors selfpay-doctors">…</div>      ║
+               ║  貼在標籤下方、「了解更多」<details> 上方（平常就顯示）  ║
+               ║  畫面上排成一行：施作醫師　姓名 職稱・姓名 職稱          ║
+               ║  ✏️ 一位醫師一個 <li>：                                 ║
+               ║     href="doctor-英文.html"（連到醫師個人頁）           ║
+               ║     <span class="treat-doctors-name">姓名</span>        ║
+               ║     <span class="treat-doctors-title">職稱</span>       ║
+               ║  新增：複製一整行 <li>…</li>；刪除：整行刪掉             ║
+               ╚══════════════════════════════════════════════════════╝ -->
+          <div class="treat-doctors selfpay-doctors">
+            <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
+            <ul class="treat-doctors-list">
+              <li><a href="doctor-lu.html"><span class="treat-doctors-name">呂桓毅</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-xu.html"><span class="treat-doctors-name">許千慧</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-lin.html"><span class="treat-doctors-name">林運芸</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-huang.html"><span class="treat-doctors-name">黃盟嵐</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+              <li><a href="doctor-chen.html"><span class="treat-doctors-name">陳廷陽</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+
+          <!-- ✏️ 「了解更多 →／收合 ↑」文字可改；點開才顯示：引文、內文 -->
+          <details class="selfpay-detail" data-collapse>
+            <summary class="selfpay-toggle"><span class="selfpay-toggle-open">了解更多 →</span><span class="selfpay-toggle-close">收合 ↑</span></summary>
+            <div class="selfpay-detail-body">
+              <blockquote class="verse treat-verse">
+                <p>諸筋者，皆屬於節。</p>
+                <cite>——《黃帝內經・素問》〈五藏生成〉</cite>
+              </blockquote>
+              <div class="treat-body">
+                <p>筋脈與關節的活動息息相關。當筋膜緊繃、軟組織沾黏，或局部張力失衡，常會帶來反覆的疼痛與活動受限。</p>
+                <p>小針刀結合傳統針刺與現代微創鬆解的概念，外觀像一根細長的針，前端帶有微小的刀刃。一般針灸著重穴位刺激與經絡調理；小針刀則針對特定部位的軟組織進行鬆解，協助改善筋膜緊繃、組織沾黏與活動受限。</p>
+                <p>常見的應用包括五十肩、網球肘、慢性肩頸僵硬、腰背疼痛與足底筋膜不適，為長期困擾的筋骨問題，提供針灸之外的另一種選擇。施作前，醫師會先評估您的狀況是否適合，並說明治療過程與術後注意事項。</p>
+              </div>
+            </div>
+          </details>
         </div>
       </article>
 
@@ -273,7 +343,7 @@
            ║  ✏️ 可改：標題、英文名稱、引言、引文與出處、             ║
            ║     內文 <p>（一段一個 <p>）、標籤 <li>、施作醫師 <li>   ║
            ╚══════════════════════════════════════════════════════╝ -->
-      <article class="treat-row" id="dryneedling">
+      <article class="treat-row selfpay-item cat-needle" id="dryneedling">
         <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/selfpay-dryneedling.webp｜建議直式 4:5 照片">
           <img data-parallax="0.05" src="images/selfpay-dryneedling.webp" alt="肩背肌肉激痛點與乾針施作位置示意圖" loading="lazy">
         </div>
@@ -281,43 +351,51 @@
           <h2 class="treat-title selfpay-title">乾針治療</h2>
           <p class="treatment-en">DRY NEEDLING</p>
           <p class="treat-lead">精準定位，深層舒筋</p>
-          <blockquote class="verse treat-verse">
-            <p>經脈者，所以行血氣而營陰陽，濡筋骨，利關節者也。</p>
-            <cite>——《黃帝內經・靈樞》〈本藏〉</cite>
-          </blockquote>
-          <div class="treat-body">
-            <p>筋脈與肌肉的協調，是維持身體活動的重要基礎。</p>
-            <p>乾針起源於二十世紀的西方醫學。當時醫師治療疼痛，常在痛點注射藥物，例如類固醇或消炎止痛針。後來發現，即使不注射藥物，單純以針刺入激痛點（Trigger Point），也能緩解疼痛。這種「不打藥的針」，便被稱為乾針。</p>
-            <p>乾針結合現代解剖學與神經肌肉學，使用不含藥物的細針，直接針對肌肉激痛點與深層緊繃結節施作，透過局部肌肉抽動反應，協助釋放肌肉張力，改善疼痛與活動受限。因為機制與傳統針灸不同，也有人稱它為「西式針灸」：針灸以經絡穴位為依據，乾針則依肌肉解剖位置與疼痛來源定位，兩者各有所長。</p>
-            <p>適合長期肩頸僵硬、膏肓痛、肌筋膜疼痛，以及運動後肌肉緊繃等情況。也可依個別狀況搭配傳統針灸與伸展運動，兼顧局部放鬆與整體調理。施作前，醫師會先評估是否適合。</p>
-          </div>
           <ul class="tag-list"><li>激痛點</li><li>肩頸僵硬</li><li>膏肓痛</li><li>肌筋膜疼痛</li><li>運動後緊繃</li></ul>
 
           <!-- ✏️ 施作醫師：一位醫師一個 <li>（說明見小針刀區塊上方的註解框） -->
-          <div class="treat-doctors">
+          <div class="treat-doctors selfpay-doctors">
             <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
             <ul class="treat-doctors-list">
               <li><a href="doctor-lu.html"><span class="treat-doctors-name">呂桓毅</span><span class="treat-doctors-title">醫師</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
             </ul>
           </div>
+
+          <!-- ✏️ 「了解更多 →／收合 ↑」文字可改；點開才顯示：引文、內文 -->
+          <details class="selfpay-detail" data-collapse>
+            <summary class="selfpay-toggle"><span class="selfpay-toggle-open">了解更多 →</span><span class="selfpay-toggle-close">收合 ↑</span></summary>
+            <div class="selfpay-detail-body">
+              <blockquote class="verse treat-verse">
+                <p>經脈者，所以行血氣而營陰陽，濡筋骨，利關節者也。</p>
+                <cite>——《黃帝內經・靈樞》〈本藏〉</cite>
+              </blockquote>
+              <div class="treat-body">
+                <p>筋脈與肌肉的協調，是維持身體活動的重要基礎。</p>
+                <p>乾針起源於二十世紀的西方醫學。當時醫師治療疼痛，常在痛點注射藥物，例如類固醇或消炎止痛針。後來發現，即使不注射藥物，單純以針刺入激痛點（Trigger Point），也能緩解疼痛。這種「不打藥的針」，便被稱為乾針。</p>
+                <p>乾針結合現代解剖學與神經肌肉學，使用不含藥物的細針，直接針對肌肉激痛點與深層緊繃結節施作，透過局部肌肉抽動反應，協助釋放肌肉張力，改善疼痛與活動受限。因為機制與傳統針灸不同，也有人稱它為「西式針灸」：針灸以經絡穴位為依據，乾針則依肌肉解剖位置與疼痛來源定位，兩者各有所長。</p>
+                <p>適合長期肩頸僵硬、膏肓痛、肌筋膜疼痛，以及運動後肌肉緊繃等情況。也可依個別狀況搭配傳統針灸與伸展運動，兼顧局部放鬆與整體調理。施作前，醫師會先評估是否適合。</p>
+              </div>
+            </div>
+          </details>
         </div>
       </article>
-      <!-- ↑ 新的自費子項目貼在這一行上方（最後一個 </article> 之後） -->
+      <!-- ✏️ 還沒有完整介紹的針法項目：只列名稱（一項一個 <li>）；完成介紹後改成上方的完整 <article>，並刪掉這裡的 <li> -->
+      <ul class="selfpay-more-list selfpay-name-list reveal">
+        <li><h3>浮針</h3></li>
+      </ul>
 
-      <!-- ╔═══════════════════════════════════════════════════════╗
-           ║  【更多自費項目】還沒有完整介紹的項目                       ║
-           ║  ✏️ 每個 <li> 是一項：<h3> 名稱、<p> 一行說明              ║
-           ║  ⚠️ 某一項完成介紹、移到上方成為子項目後，把這裡那個 <li> 刪掉 ║
-           ║     全部移完時，整個 <div class="selfpay-more"> 都可以刪掉   ║
-           ╚═══════════════════════════════════════════════════════╝ -->
-      <div class="selfpay-more reveal">
-        <h2 class="selfpay-more-title">更多自費項目</h2>
-        <ul class="selfpay-more-list">
-          <li><h3>浮針</h3><p>【一行說明】</p></li>
-          <li><h3>美顏針</h3><p>【一行說明】</p></li>
-        </ul>
-        <p class="treat-note">詳細內容與費用請洽診所櫃檯。</p>
+      <!-- ── 分類：美容保養（✏️ 中文分類名、英文 eyebrow 小字可改）── -->
+      <div class="selfpay-cat-head cat-beauty reveal" id="cat-beauty">
+        <p class="eyebrow">BEAUTY CARE</p>
+        <h2 class="selfpay-cat-title">美容保養</h2>
       </div>
+      <!-- ✏️ 美容保養目前只列名稱（一項一個 <li>）；之後補上照片與說明時，改成完整 <article>（貼在這個分類標題下方），並刪掉這裡的 <li> -->
+      <ul class="selfpay-more-list selfpay-name-list reveal">
+        <li><h3>埋線減重</h3></li>
+        <li><h3>F.A.C.E. 美顏針</h3></li>
+      </ul>
+
+      <p class="treat-note selfpay-end-note reveal">詳細內容與費用請洽診所櫃檯。</p>
 
     </div>
   </section>

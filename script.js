@@ -666,4 +666,29 @@ const CLINIC_NOTICE = {
       };
     });
   });
+
+
+  /* ---------- 11. 自費頁：錨點自動展開 ----------
+     selfpay.html 的項目（.selfpay-item）平常收合。
+     ・網址帶有項目錨點（例如 selfpay.html#amct）
+     ・或點了頁首的快速跳轉連結
+     就自動展開該項目的「了解更多」，並捲動到該項目位置。
+     其他頁面沒有 .selfpay-item，這段不會執行。 */
+  if (document.querySelector('.selfpay-item')) {
+    const openSelfpayItem = (hash, scroll) => {
+      if (!hash || hash.length < 2) return;
+      let target = null;
+      try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+      if (!target || !target.classList.contains('selfpay-item')) return;
+      const details = target.querySelector('details.selfpay-detail');
+      if (details && !details.open) details.open = true;
+      if (scroll) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    };
+    openSelfpayItem(location.hash, true);                        // 從其他頁面帶錨點進來
+    window.addEventListener('hashchange', () => openSelfpayItem(location.hash, false));
+    document.addEventListener('click', (e) => {                  // 點頁內錨點連結（含重複點同一個）
+      const link = e.target.closest('a[href^="#"]');
+      if (link) openSelfpayItem(link.getAttribute('href'), false);
+    });
+  }
 })();

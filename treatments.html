@@ -211,15 +211,32 @@
 
       <!-- ╔═══════════════════════════════════════════════════════╗
            ║  【項目 六：自費項目 導引】                                ║
-           ║  自費項目的完整介紹在 selfpay.html，這裡只放簡短說明與按鈕   ║
-           ║  ✏️ 可改：說明文字 <p class="treat-guide-text">            ║
+           ║  自費項目的完整介紹在 selfpay.html，這裡依分類列出名稱     ║
+           ║  ✏️ 每個分類一行 <li class="sp-cat-row">：                 ║
+           ║     分類名稱 <span class="sp-cat-name">                   ║
+           ║     項目（一項一個 <li>）：                               ║
+           ║     ・有連結：<li><a class="sp-cat-link"                  ║
+           ║              href="selfpay.html#項目id">名稱</a></li>     ║
+           ║     ・沒有連結：<li>名稱</li>                             ║
+           ║  ⚠️ 之後在 selfpay.html 新增自費項目時，記得在這裡          ║
+           ║     加上名稱與連結（id 要和 selfpay.html 的 id 一致）       ║
+           ║  🎨 每行的 cat-xxx class 決定分類顏色：                     ║
+           ║     評估檢測 cat-assess／筋骨結構調整 cat-structure／       ║
+           ║     針法治療 cat-needle／美容保養 cat-beauty               ║
+           ║  ✏️ 下方小字 <p class="sp-cat-note"> 可改                  ║
            ║  ⚠️ 請勿刪除 id="self-pay"（舊連結可能會連到這裡）          ║
            ╚═══════════════════════════════════════════════════════╝ -->
       <article class="treat-guide reveal" id="self-pay">
         <span class="treatment-no">六</span>
         <h2 class="treat-title">自費項目</h2>
         <p class="treatment-en">Self-pay Services</p>
-        <p class="treat-guide-text">小針刀、徒手矯正結構調整、浮針、美顏針、乾針、AMCT 美式脊骨神經矯正技術等自費治療，皆需經醫師評估後施作。</p>
+        <ul class="sp-cat-list">
+          <li class="sp-cat-row cat-assess"><span class="sp-cat-name">評估檢測</span><ul class="sp-cat-items"><li><a class="sp-cat-link" href="selfpay.html#motiphysio">3D 體態分析</a></li></ul></li>
+          <li class="sp-cat-row cat-structure"><span class="sp-cat-name">筋骨結構調整</span><ul class="sp-cat-items"><li><a class="sp-cat-link" href="selfpay.html#amct">AMCT 脊椎矯正</a></li><li><a class="sp-cat-link" href="selfpay.html#adjustment">徒手矯正結構調整</a></li></ul></li>
+          <li class="sp-cat-row cat-needle"><span class="sp-cat-name">針法治療</span><ul class="sp-cat-items"><li><a class="sp-cat-link" href="selfpay.html#acupotomy">小針刀</a></li><li><a class="sp-cat-link" href="selfpay.html#dryneedling">乾針治療</a></li><li>浮針</li></ul></li>
+          <li class="sp-cat-row cat-beauty"><span class="sp-cat-name">美容保養</span><ul class="sp-cat-items"><li>埋線減重</li><li>F.A.C.E. 美顏針</li></ul></li>
+        </ul>
+        <p class="sp-cat-note">皆需經醫師評估後施作。</p>
         <a href="selfpay.html" class="btn btn-line btn-more">了解自費項目</a>
       </article>
 

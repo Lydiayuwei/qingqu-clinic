@@ -2353,3 +2353,337 @@ a.news-row:hover::after { opacity: 1; transform: translateX(4px); }
   .treat-row.treat-row-compact { grid-template-columns: 1fr; gap: 24px; }
   .treat-row-compact .treat-photo { width: 100%; max-width: 320px; margin: 0 auto; }
 }
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  33. 自費頁：分類與精簡顯示（selfpay.html）                     ║
+   ║  33-1 頁首快速跳轉：依分類分組（灰色小字分類名＋項目連結）       ║
+   ║  33-2 分類標題 .selfpay-cat-head（英文 eyebrow＋中文名稱）       ║
+   ║  33-3 精簡項目 .selfpay-item：小圖 200px＋文字，照片左右交錯     ║
+   ║  33-4 「了解更多 →／收合 ↑」.selfpay-toggle 與展開內容           ║
+   ║  33-5 只有名稱的小清單 .selfpay-name-list、頁尾小字              ║
+   ║  ⚠️ 只加在新的 class 上，treat-row 等既有規則不變                 ║
+   ║     （診療項目頁 treatments.html 也在用 treat-row）              ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ----- 33-1. 快速跳轉：分類分組 ----- */
+.selfpay-jump {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 14px 48px;
+}
+.selfpay-jump-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.treat-jump .selfpay-jump-label {          /* 分類名：小字、文字灰 */
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-body);
+  opacity: .7;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.treat-jump a.selfpay-jump-label:hover,
+.treat-jump a.selfpay-jump-label:focus-visible { color: var(--accent-teal); opacity: 1; }
+
+/* ----- 33-2. 分類標題 ----- */
+.selfpay-cat-head {
+  max-width: 880px; margin: 0 auto;
+  padding: clamp(64px, 7vw, 96px) 0 18px;
+  border-bottom: var(--line);
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}
+.selfpay-cat-head.is-first { padding-top: clamp(24px, 3vw, 40px); }
+.selfpay-cat-head .eyebrow { margin-bottom: 10px; }
+.selfpay-cat-title { font-size: clamp(20px, 1.9vw, 24px); letter-spacing: 0.12em; }
+
+/* ----- 33-3. 精簡項目：小圖＋文字（奇數項照片在左、偶數項在右） ----- */
+.treat-row.selfpay-item {
+  max-width: 880px; margin: 0 auto;
+  grid-template-columns: 200px 1fr;
+  gap: clamp(32px, 4vw, 48px);
+  align-items: start;
+  padding: clamp(40px, 4.5vw, 56px) 0;
+}
+.treat-row.selfpay-item:nth-of-type(even) { grid-template-columns: 1fr 200px; }
+.treat-row.selfpay-item:nth-of-type(even) .treat-photo { order: 2; }
+.selfpay-item .treat-photo.ratio-4x5 { aspect-ratio: 4 / 5; }
+.selfpay-item .treat-photo img {           /* 小圖不做捲動位移，完整顯示 */
+  top: 0; height: 100%;
+  transform: none !important;
+}
+.selfpay-item .treat-text { max-width: none; }
+.selfpay-item .treat-lead { margin-top: 18px; }
+.selfpay-item .treat-text .tag-list { margin-top: 18px; }
+.selfpay-item .treat-body { margin-top: 18px; }
+
+/* ----- 33-4. 了解更多／收合（文字連結，不是按鈕） ----- */
+.selfpay-detail { margin-top: 24px; }
+.selfpay-toggle {
+  display: inline-block;
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding-bottom: 4px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--text-primary);
+}
+.selfpay-toggle::-webkit-details-marker { display: none; }
+.selfpay-toggle::after {                   /* hover：青碧色細線由左往右延伸 */
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--accent-teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.selfpay-toggle:hover::after,
+.selfpay-toggle:focus-visible::after { transform: scaleX(1); }
+.selfpay-toggle:focus-visible { outline: none; }
+.selfpay-toggle-close { display: none; }
+.selfpay-detail[open]:not(.is-closing) .selfpay-toggle-open { display: none; }
+.selfpay-detail[open]:not(.is-closing) .selfpay-toggle-close { display: inline; }
+.selfpay-detail-body { padding-top: 4px; }
+
+/* ----- 33-5. 只有名稱的小清單、頁尾小字 ----- */
+.selfpay-name-list { max-width: 880px; margin: 0 auto; }
+.selfpay-cat-head + .selfpay-name-list { border-top: 0; }   /* 避免和分類標題底線重疊 */
+.selfpay-end-note { max-width: 880px; margin: 32px auto 0; }
+
+/* 平板：小圖縮為 180px，仍左右並排 */
+@media (max-width: 1024px) {
+  .treat-row.selfpay-item { grid-template-columns: 180px 1fr; }
+  .treat-row.selfpay-item:nth-of-type(even) { grid-template-columns: 1fr 180px; }
+}
+/* 手機：圖在上（最寬 280px 置中）、文在下；跳轉連結每組一行 */
+@media (max-width: 767px) {
+  .selfpay-jump { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .treat-row.selfpay-item,
+  .treat-row.selfpay-item:nth-of-type(even) { grid-template-columns: 1fr; gap: 24px; }
+  .treat-row.selfpay-item:nth-of-type(even) .treat-photo { order: 0; }
+  .selfpay-item .treat-photo { width: 100%; max-width: 280px; margin: 0 auto; }
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  34. 診療項目頁：自費分類清單（treatments.html「六 自費項目」）  ║
+   ║  每個分類一行：左邊分類名（小字、文字灰），右邊項目以「・」分隔   ║
+   ║  有連結的項目：hover 時青碧色細線由左往右延伸（約 0.3 秒）        ║
+   ║  手機：分類名在上、項目在下，項目可換行                          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+.sp-cat-list {
+  max-width: 560px;
+  margin: 36px auto 0;
+  text-align: left;
+  border-top: var(--line);
+}
+.sp-cat-row {
+  display: grid;
+  grid-template-columns: 8em 1fr;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: var(--line);
+}
+.sp-cat-name {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--text-body);
+  opacity: .7;
+}
+.sp-cat-items { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 0; min-width: 0; }
+.sp-cat-items li { font-size: 15px; letter-spacing: 0.08em; color: var(--text-primary); }
+.sp-cat-items li:not(:last-child)::after { /* 項目之間的「・」：接在前一項後面，換行時不會出現在行首 */
+  content: "・";
+  margin: 0 6px;
+  color: var(--accent-gold);
+}
+.sp-cat-link {
+  position: relative;
+  padding-bottom: 2px;
+  color: var(--text-primary);
+  transition: color .3s var(--ease);
+}
+.sp-cat-link::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--accent-teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.sp-cat-link:hover,
+.sp-cat-link:focus-visible { color: var(--accent-teal); }
+.sp-cat-link:hover::after,
+.sp-cat-link:focus-visible::after { transform: scaleX(1); }
+.sp-cat-note {
+  margin: 20px auto 36px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  opacity: .75;
+}
+@media (max-width: 600px) {
+  .sp-cat-row { grid-template-columns: 1fr; gap: 6px; }
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  35. 自費分類配色（selfpay.html、treatments.html「六」）         ║
+   ║  ✏️ 換色：只要改下面 :root 裡的四個顏色變數                      ║
+   ║     --cat-assess    評估檢測（青碧）                             ║
+   ║     --cat-structure 筋骨結構調整（赭土）                         ║
+   ║     --cat-needle    針法治療（黛藍）                             ║
+   ║     --cat-beauty    美容保養（藕荷）                             ║
+   ║  套色方式：在元素加上分類 class，由 class 決定顏色               ║
+   ║     cat-assess／cat-structure／cat-needle／cat-beauty            ║
+   ║  ⚠️ 新增自費項目時，<article> 要加所屬分類的 class               ║
+   ║     （跳轉列那一組、分類標題、treatments.html 那一行也都有）      ║
+   ║  淡色（35% 透明）與深色文字由分類色自動算出，不用另外填色碼       ║
+   ║  只改文字、細線、小圓點的顏色：不鋪底色、不做色塊、不加陰影       ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+:root {
+  --cat-assess:    #3E9A90;   /* ✏️ 評估檢測：青碧 */
+  --cat-structure: #A8735A;   /* ✏️ 筋骨結構調整：赭土 */
+  --cat-needle:    #4F6D8A;   /* ✏️ 針法治療：黛藍 */
+  --cat-beauty:    #A87C8C;   /* ✏️ 美容保養：藕荷 */
+}
+.cat-assess    { --cat: var(--cat-assess); }
+.cat-structure { --cat: var(--cat-structure); }
+.cat-needle    { --cat: var(--cat-needle); }
+.cat-beauty    { --cat: var(--cat-beauty); }
+:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) {
+  --cat-soft: color-mix(in srgb, var(--cat) 35%, transparent);   /* 淡色：細線、分隔符號 */
+  --cat-deep: color-mix(in srgb, var(--cat) 80%, #000);          /* 深一點：標籤文字 */
+}
+
+/* ----- 35-1. selfpay.html 頁首跳轉列 ----- */
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .selfpay-jump-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--cat);
+  opacity: 1;
+}
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .selfpay-jump-label::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cat);
+  flex-shrink: 0;
+}
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) a.selfpay-jump-label:hover,
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) a.selfpay-jump-label:focus-visible { color: var(--cat-deep); }
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) ul a {
+  position: relative;
+  border-bottom-color: var(--cat-soft);           /* 平常：淡色底線 */
+}
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) ul a::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: var(--cat);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) ul a:hover,
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) ul a:focus-visible {
+  color: var(--text-primary);                     /* 文字維持深色 */
+  border-color: var(--cat-soft);
+}
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) ul a:hover::after,
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) ul a:focus-visible::after { transform: scaleX(1); }
+.treat-jump :is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) li + li::before { color: var(--cat-soft); }
+
+/* ----- 35-2. selfpay.html 分類標題（中文名、英文 eyebrow、水波記號） ----- */
+.selfpay-cat-head:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .selfpay-cat-title,
+.selfpay-cat-head:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .eyebrow { color: var(--cat); }
+.selfpay-cat-head:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .eyebrow::before {
+  /* 水波形狀當遮罩，填入分類色（形狀與原本的水波相同） */
+  background: var(--cat);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='605.50 429.00 566.50 84.50'%3E%3Cpath fill='%23000' d='M 639.539062 475.34375 C 688.898438 474.28125 737.046875 466.007812 783.027344 457.648438 C 805.25 453.609375 827.257812 449.292969 849.480469 445.257812 C 865.695312 442.3125 882.359375 439.132812 899.515625 437.832031 C 907.105469 437.257812 919.1875 436.640625 922.117188 441.257812 C 924.351562 444.78125 921.921875 449.535156 921.265625 453.121094 C 920.472656 457.492188 919.414062 461.882812 919.476562 466.277344 C 919.574219 473.082031 923.710938 478.972656 939.246094 479.242188 C 950.039062 479.433594 960.925781 477.632812 970.976562 475.890625 C 985.484375 473.378906 999.589844 470.246094 1013.613281 467.148438 C 1043.019531 460.652344 1072.222656 452.9375 1103.324219 448.585938 C 1121.015625 446.109375 1144.992188 444.5625 1148.613281 456.203125 C 1148.417969 455.566406 1170.257812 452.339844 1169.59375 450.203125 C 1157.8125 412.34375 953.859375 498.609375 941.238281 465.222656 C 937.984375 456.613281 942.851562 447.328125 943.507812 438.683594 C 943.898438 433.570312 938.546875 431.453125 928.414062 431.414062 C 913.976562 431.359375 899.191406 434.089844 885.699219 436.332031 C 864.777344 439.8125 844.242188 443.851562 823.609375 447.726562 C 771.121094 457.582031 716.175781 468.085938 659.476562 469.308594 C 655.234375 469.398438 649.699219 471.601562 646.1875 472.667969 C 644.933594 473.050781 638.6875 475.363281 639.539062 475.34375 '/%3E%3Cpath fill='%23000' d='M 607.820312 493.15625 C 658.441406 492.089844 707.941406 485.425781 756.519531 478.769531 C 777.550781 475.886719 798.542969 472.847656 819.855469 470.511719 C 833.085938 469.058594 849.367188 466.917969 862.890625 468.765625 C 875.8125 470.527344 873.664062 476.644531 872.804688 481.992188 C 871.628906 489.285156 867.625 497.84375 871.898438 505.039062 C 876.019531 511.972656 890.214844 512.167969 902.488281 511.074219 C 928.808594 508.734375 954.140625 502.179688 978.304688 496.753906 C 1004.5 490.875 1030.875 484.027344 1058.855469 480.453125 C 1075.882812 478.28125 1096.253906 477.882812 1099.554688 488.492188 C 1099.578125 488.570312 1121.355469 485.132812 1120.535156 482.492188 C 1114.175781 462.0625 1046.636719 479.136719 1026.5625 483.449219 C 1000.699219 489.011719 975.375 495.210938 949.191406 500.40625 C 936.34375 502.953125 907.546875 509.707031 896.054688 502.335938 C 887.824219 497.054688 891.628906 487.835938 892.746094 481.792969 C 893.664062 476.800781 899.300781 467.441406 889.132812 463.894531 C 879.902344 460.671875 865.175781 461.992188 854.929688 462.765625 C 835.253906 464.25 815.960938 466.933594 796.796875 469.539062 C 741.375 477.074219 685.328125 485.695312 627.515625 486.914062 C 622.851562 487.011719 617.707031 488.785156 613.910156 490 C 612.996094 490.292969 605.832031 493.199219 607.820312 493.15625 '/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='605.50 429.00 566.50 84.50'%3E%3Cpath fill='%23000' d='M 639.539062 475.34375 C 688.898438 474.28125 737.046875 466.007812 783.027344 457.648438 C 805.25 453.609375 827.257812 449.292969 849.480469 445.257812 C 865.695312 442.3125 882.359375 439.132812 899.515625 437.832031 C 907.105469 437.257812 919.1875 436.640625 922.117188 441.257812 C 924.351562 444.78125 921.921875 449.535156 921.265625 453.121094 C 920.472656 457.492188 919.414062 461.882812 919.476562 466.277344 C 919.574219 473.082031 923.710938 478.972656 939.246094 479.242188 C 950.039062 479.433594 960.925781 477.632812 970.976562 475.890625 C 985.484375 473.378906 999.589844 470.246094 1013.613281 467.148438 C 1043.019531 460.652344 1072.222656 452.9375 1103.324219 448.585938 C 1121.015625 446.109375 1144.992188 444.5625 1148.613281 456.203125 C 1148.417969 455.566406 1170.257812 452.339844 1169.59375 450.203125 C 1157.8125 412.34375 953.859375 498.609375 941.238281 465.222656 C 937.984375 456.613281 942.851562 447.328125 943.507812 438.683594 C 943.898438 433.570312 938.546875 431.453125 928.414062 431.414062 C 913.976562 431.359375 899.191406 434.089844 885.699219 436.332031 C 864.777344 439.8125 844.242188 443.851562 823.609375 447.726562 C 771.121094 457.582031 716.175781 468.085938 659.476562 469.308594 C 655.234375 469.398438 649.699219 471.601562 646.1875 472.667969 C 644.933594 473.050781 638.6875 475.363281 639.539062 475.34375 '/%3E%3Cpath fill='%23000' d='M 607.820312 493.15625 C 658.441406 492.089844 707.941406 485.425781 756.519531 478.769531 C 777.550781 475.886719 798.542969 472.847656 819.855469 470.511719 C 833.085938 469.058594 849.367188 466.917969 862.890625 468.765625 C 875.8125 470.527344 873.664062 476.644531 872.804688 481.992188 C 871.628906 489.285156 867.625 497.84375 871.898438 505.039062 C 876.019531 511.972656 890.214844 512.167969 902.488281 511.074219 C 928.808594 508.734375 954.140625 502.179688 978.304688 496.753906 C 1004.5 490.875 1030.875 484.027344 1058.855469 480.453125 C 1075.882812 478.28125 1096.253906 477.882812 1099.554688 488.492188 C 1099.578125 488.570312 1121.355469 485.132812 1120.535156 482.492188 C 1114.175781 462.0625 1046.636719 479.136719 1026.5625 483.449219 C 1000.699219 489.011719 975.375 495.210938 949.191406 500.40625 C 936.34375 502.953125 907.546875 509.707031 896.054688 502.335938 C 887.824219 497.054688 891.628906 487.835938 892.746094 481.792969 C 893.664062 476.800781 899.300781 467.441406 889.132812 463.894531 C 879.902344 460.671875 865.175781 461.992188 854.929688 462.765625 C 835.253906 464.25 815.960938 466.933594 796.796875 469.539062 C 741.375 477.074219 685.328125 485.695312 627.515625 486.914062 C 622.851562 487.011719 617.707031 488.785156 613.910156 490 C 612.996094 490.292969 605.832031 493.199219 607.820312 493.15625 '/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ----- 35-3. selfpay.html 每個項目：標籤、了解更多 ----- */
+.selfpay-item:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .tag-list li {
+  border-color: var(--cat-soft);
+  color: var(--cat-deep);
+}
+.selfpay-item:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .selfpay-toggle::after { background: var(--cat); }
+
+/* ----- 35-4. treatments.html「六 自費項目」分類清單 ----- */
+.sp-cat-row:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .sp-cat-name {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--cat);
+  opacity: 1;
+}
+.sp-cat-row:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .sp-cat-name::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cat);
+  flex-shrink: 0;
+}
+.sp-cat-row:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .sp-cat-link {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--cat-soft);       /* 平常：淡色底線 */
+}
+.sp-cat-row:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .sp-cat-link::after {
+  bottom: -1px;
+  background: var(--cat);                         /* hover：分類色由左往右延伸 */
+}
+.sp-cat-row:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .sp-cat-link:hover,
+.sp-cat-row:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .sp-cat-link:focus-visible { color: var(--text-primary); }
+.sp-cat-row:is(.cat-assess, .cat-structure, .cat-needle, .cat-beauty) .sp-cat-items li:not(:last-child)::after { color: var(--cat-soft); }
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  36. 自費頁：施作醫師移出展開區（selfpay.html）                 ║
+   ║  用法：<div class="treat-doctors selfpay-doctors">             ║
+   ║        放在標籤下方、「了解更多」<details> 上方，平常就顯示      ║
+   ║  精簡成一行：灰色小字「施作醫師」＋ 醫師姓名 職稱（「・」分隔）  ║
+   ║  不顯示英文 Doctors 與箭頭；醫師顏色不分類別：                  ║
+   ║  hover 時文字變青碧色，細底線由左往右延伸（約 0.3 秒）           ║
+   ║  ⚠️ 只覆蓋在 .selfpay-doctors 上，第 31 段既有規則不變           ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+.treat-doctors.selfpay-doctors {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 20px;
+  margin-top: 16px;
+  padding-top: 0;
+  border-top: 0;
+}
+.selfpay-doctors .treat-doctors-head { flex-shrink: 0; }
+.selfpay-doctors .treat-doctors-label {      /* 左邊小字、文字灰 */
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--text-body);
+  opacity: .7;
+}
+.selfpay-doctors .treat-doctors-head .treatment-en,
+.selfpay-doctors .treat-doctors-arrow { display: none; }
+.selfpay-doctors .treat-doctors-list {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 0;
+  margin-top: 0;
+  min-width: 0;
+}
+.selfpay-doctors .treat-doctors-list li:not(:last-child)::after {   /* 醫師之間的「・」：接在前一位後面，換行時不會出現在行首 */
+  content: "・";
+  margin: 0 6px;
+  color: var(--accent-gold);
+}
+.selfpay-doctors .treat-doctors-list a {
+  position: relative;
+  gap: 6px;
+  padding: 0 0 2px;
+}
+.selfpay-doctors .treat-doctors-list a::after {          /* hover：細底線由左往右延伸 */
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--accent-teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.selfpay-doctors .treat-doctors-list a:hover::after,
+.selfpay-doctors .treat-doctors-list a:focus-visible::after { transform: scaleX(1); }
+.selfpay-doctors .treat-doctors-name { font-size: 15px; }
+.selfpay-item .selfpay-doctors + .selfpay-detail { margin-top: 18px; }
