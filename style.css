@@ -2687,3 +2687,39 @@ a.news-row:hover::after { opacity: 1; transform: translateX(4px); }
 .selfpay-doctors .treat-doctors-list a:focus-visible::after { transform: scaleX(1); }
 .selfpay-doctors .treat-doctors-name { font-size: 15px; }
 .selfpay-item .selfpay-doctors + .selfpay-detail { margin-top: 18px; }
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  37. 自費頁：點圖放大（selfpay.html 項目小圖）                   ║
+   ║  沿用第 18-3 段的燈箱 .lightbox（script.js 第 9、12 段）         ║
+   ║  這裡只加自費頁專用的 .selfpay-zoom（小圖）與 .lightbox-selfpay  ║
+   ║  （放大圖），首頁與 news.html 的門診表放大不受影響               ║
+   ║  ✏️ 放大圖最大寬度：下方 --selfpay-zoom-w（目前 464px，           ║
+   ║     等於 treatments.html 桌機版照片寬度）                        ║
+   ║  ✏️ 遮罩顏色：下方 .lightbox.lightbox-selfpay 的 background      ║
+   ║  放大圖固定 4:5，高度最多 80vh，手機約螢幕寬 90%，不超過原圖     ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* 小圖：游標變放大鏡，滑過時細框淡淡變青碧色 */
+.selfpay-item .treat-photo.selfpay-zoom {
+  cursor: zoom-in;
+  transition: border-color .3s var(--ease);
+}
+.selfpay-item .treat-photo.selfpay-zoom:hover { border-color: var(--accent-teal); }
+.selfpay-zoom:focus-visible { outline: 1px solid var(--accent-teal); outline-offset: 4px; }
+
+/* 放大圖 */
+.lightbox.lightbox-selfpay {
+  --selfpay-zoom-w: 464px;                   /* ✏️ 放大圖最大寬度 */
+  background: rgba(29, 36, 32, 0.88);        /* ✏️ 遮罩顏色（半透明深松針色，與最新消息放大相同） */
+}
+.lightbox-selfpay .lightbox-img {
+  width: min(var(--selfpay-zoom-w), 90vw, 80vh * 0.8, 1200px);   /* 高度最多 80vh、保持 4:5 */
+  height: auto;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--bg-secondary);
+  border: var(--line);                       /* 淡色細框，不加陰影、不用圓角 */
+}

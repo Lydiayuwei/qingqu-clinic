@@ -691,4 +691,35 @@ const CLINIC_NOTICE = {
       if (link) openSelfpayItem(link.getAttribute('href'), false);
     });
   }
+
+
+  /* ---------- 12. 自費頁：點圖放大 ----------
+     沿用第 9 段「圖片放大燈箱」，不另寫一份：
+     ・自動把 selfpay.html 每個項目的小圖（.selfpay-item .treat-photo）
+       標記成可放大（加 data-lightbox），之後新增的項目也會自動套用
+     ・再啟動第 9 段的燈箱（自費頁沒有最新消息列表，原本不會啟動）
+     ・開啟時燈箱加上 .lightbox-selfpay，放大圖尺寸與細框見 style.css
+       第 37 段，不影響首頁與 news.html 的門診表放大
+     其他頁面沒有 .selfpay-item，這段不會執行。 */
+  const selfpayPhotos = document.querySelectorAll('.selfpay-item .treat-photo');
+  if (selfpayPhotos.length) {
+    selfpayPhotos.forEach((frame) => {
+      const img = frame.querySelector('img');
+      if (!img) return;
+      frame.dataset.lightbox = '';
+      frame.classList.add('selfpay-zoom');
+      frame.setAttribute('role', 'button');
+      frame.setAttribute('tabindex', '0');                         // 鍵盤 Tab 可移到小圖
+      frame.setAttribute('aria-label', `放大圖片：${img.alt || ''}`);
+      frame.addEventListener('keydown', (e) => {                   // Enter／空白鍵放大
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); frame.click(); }
+      });
+    });
+    setupLightbox();
+    document.addEventListener('click', (e) => {                    // 第 9 段開啟燈箱後，加上自費頁專用 class
+      if (!e.target.closest('.selfpay-zoom')) return;
+      const box = document.querySelector('.lightbox');
+      if (box) box.classList.add('lightbox-selfpay');
+    });
+  }
 })();

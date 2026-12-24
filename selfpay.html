@@ -96,8 +96,8 @@
     <div class="container">
       <div class="selfpay-jump">
         <div class="selfpay-jump-group cat-assess"><span class="selfpay-jump-label">評估檢測</span><ul><li><a href="#motiphysio">3D 體態分析</a></li></ul></div>
-        <div class="selfpay-jump-group cat-structure"><span class="selfpay-jump-label">筋骨結構調整</span><ul><li><a href="#amct">AMCT 脊椎矯正</a></li><li><a href="#adjustment">徒手矯正結構調整</a></li></ul></div>
-        <div class="selfpay-jump-group cat-needle"><span class="selfpay-jump-label">針法治療</span><ul><li><a href="#acupotomy">小針刀</a></li><li><a href="#dryneedling">乾針治療</a></li></ul></div>
+        <div class="selfpay-jump-group cat-structure"><span class="selfpay-jump-label">筋骨結構調整</span><ul><li><a href="#amct">AMCT 脊椎矯正</a></li><li><a href="#adjustment">徒手矯正結構調整</a></li><li><a href="#isogai">礒谷式力學療法</a></li></ul></div>
+        <div class="selfpay-jump-group cat-needle"><span class="selfpay-jump-label">針法治療</span><ul><li><a href="#acupotomy">小針刀</a></li><li><a href="#dryneedling">乾針治療</a></li><li><a href="#fsn">浮針治療</a></li></ul></div>
         <div class="selfpay-jump-group cat-beauty"><a class="selfpay-jump-label" href="#cat-beauty">美容保養</a></div>
       </div>
     </div>
@@ -277,6 +277,47 @@
         </div>
       </article>
 
+      <!-- ╔══════════════════════════════════════════════════════╗
+           ║  ── 子項目：礒谷式力學療法（id="isogai"）──             ║
+           ║  分類：筋骨結構調整（cat-structure）                     ║
+           ║  🖼️ 照片：images/selfpay-isogai.webp                    ║
+           ║     （直式 4:5，例如 1200×1500；同檔名覆蓋即可）         ║
+           ║  ✏️ 可改：標題、英文名稱、引言、標籤 <li>、施作醫師 <li>、║
+           ║     內文 <p>（一段一個 <p>，在「了解更多」裡面）          ║
+           ║  ⚠️ 這一項沒有經典引文，所以不放 <blockquote>             ║
+           ╚══════════════════════════════════════════════════════╝ -->
+      <article class="treat-row selfpay-item cat-structure" id="isogai">
+        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/selfpay-isogai.webp｜建議直式 4:5 照片">
+          <img data-parallax="0.05" src="images/selfpay-isogai.webp" alt="醫師協助患者以陶枕與綁帶進行礒谷式力學調整" loading="lazy">
+        </div>
+        <div class="treat-text reveal">
+          <h2 class="treat-title selfpay-title">礒谷式力學療法</h2>
+          <p class="treatment-en">ISOGAI DYNAMIC THERAPY</p>
+          <p class="treat-lead">從髖關節出發，調整身體平衡</p>
+          <ul class="tag-list"><li>髖關節</li><li>骨盆調整</li><li>下肢排列</li><li>脊椎曲線</li><li>姿勢平衡</li></ul>
+
+          <!-- ✏️ 施作醫師：一位醫師一個 <li>（說明見小針刀區塊上方的註解框） -->
+          <div class="treat-doctors selfpay-doctors">
+            <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
+            <ul class="treat-doctors-list">
+              <li><a href="doctor-wang.html"><span class="treat-doctors-name">王雨薇</span><span class="treat-doctors-title">院長</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+
+          <!-- ✏️ 「了解更多 →／收合 ↑」文字可改；點開才顯示：內文 -->
+          <details class="selfpay-detail" data-collapse>
+            <summary class="selfpay-toggle"><span class="selfpay-toggle-open">了解更多 →</span><span class="selfpay-toggle-close">收合 ↑</span></summary>
+            <div class="selfpay-detail-body">
+              <div class="treat-body">
+                <p>礒谷式力學療法由日本的礒谷公良於 1951 年提出，是一套以髖關節力學為核心的身體調整方法。它重視左右髖關節角度與下肢排列的關係，透過觀察雙側肢體長度與姿勢變化，評估骨盆與身體力學的平衡狀態。</p>
+                <p>療法運用綁帶調整、壓膝矯正、骨盆調整、正坐法與陶枕矯正法等方式，藉由特定姿勢、伸展與輔具的配合，調整髖關節的活動角度與身體排列。其中，正坐法與陶枕矯正法是礒谷式的重要特色，透過特定姿勢與支撐方式，協助調整脊椎曲線與身體平衡。</p>
+                <p>清渠重視個別化評估，依不同年齡與身體狀態選擇合適的調整方式，從髖關節、骨盆到脊椎，關注全身力學的協調與日常姿勢的平衡。施作前，醫師會先評估是否適合。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
       <!-- ── 分類：針法治療（✏️ 中文分類名、英文 eyebrow 小字可改）── -->
       <div class="selfpay-cat-head cat-needle reveal" id="cat-needle">
         <p class="eyebrow">NEEDLE THERAPY</p>
@@ -379,10 +420,63 @@
           </details>
         </div>
       </article>
-      <!-- ✏️ 還沒有完整介紹的針法項目：只列名稱（一項一個 <li>）；完成介紹後改成上方的完整 <article>，並刪掉這裡的 <li> -->
+
+      <!-- ╔══════════════════════════════════════════════════════╗
+           ║  ── 子項目：浮針治療（id="fsn"）──                      ║
+           ║  分類：針法治療（cat-needle）                            ║
+           ║  🖼️ 照片：images/selfpay-fsn.webp                       ║
+           ║     （直式 4:5，例如 1200×1500；同檔名覆蓋即可）         ║
+           ║  ✏️ 可改：標題、英文名稱、引言、標籤 <li>、施作醫師 <li>、║
+           ║     「了解更多」裡的引文與出處、內文 <p>（一段一個 <p>）  ║
+           ╚══════════════════════════════════════════════════════╝ -->
+      <article class="treat-row selfpay-item cat-needle" id="fsn">
+        <div class="photo-frame ratio-4x5 treat-photo reveal" data-placeholder="images/selfpay-fsn.webp｜建議直式 4:5">
+          <img data-parallax="0.05" src="images/selfpay-fsn.webp" alt="醫師以浮針於前臂平行皮膚進針示意" loading="lazy">
+        </div>
+        <div class="treat-text reveal">
+          <h2 class="treat-title selfpay-title">浮針治療</h2>
+          <p class="treatment-en">FU'S SUBCUTANEOUS NEEDLING</p>
+          <p class="treat-lead">淺層鬆解，舒緩筋膜張力</p>
+          <ul class="tag-list"><li>肩頸僵硬</li><li>五十肩</li><li>網球肘</li><li>媽媽手</li><li>下背痛</li><li>足底筋膜</li></ul>
+
+          <!-- ✏️ 施作醫師：一位醫師一個 <li>（說明見小針刀區塊上方的註解框） -->
+          <div class="treat-doctors selfpay-doctors">
+            <p class="treat-doctors-head"><span class="treat-doctors-label">施作醫師</span><span class="treatment-en">Doctors</span></p>
+            <ul class="treat-doctors-list">
+              <li><a href="doctor-wang.html"><span class="treat-doctors-name">王雨薇</span><span class="treat-doctors-title">院長</span><span class="treat-doctors-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+
+          <!-- ✏️ 「了解更多 →／收合 ↑」文字可改；點開才顯示：引文、內文 -->
+          <details class="selfpay-detail" data-collapse>
+            <summary class="selfpay-toggle"><span class="selfpay-toggle-open">了解更多 →</span><span class="selfpay-toggle-close">收合 ↑</span></summary>
+            <div class="selfpay-detail-body">
+              <blockquote class="verse treat-verse">
+                <p>直鍼刺者，引皮乃刺之，以治寒氣之淺者也。</p>
+                <cite>——《黃帝內經・靈樞》〈官針〉</cite>
+              </blockquote>
+              <div class="treat-body">
+                <p>古代針刺已有淺層進針的概念，現代浮針則在此基礎上，結合解剖學與肌筋膜疼痛觀點，發展出不同的操作技術。</p>
+                <p>浮針（FSN）由符仲華博士於 1996 年創立。操作時使用特製套管針，平行於皮膚刺入，將針具留置在皮下疏鬆結締組織層（淺筋膜）內。針具雖不深入肌肉層，卻是針對引起不適的「患肌」治療；透過扇形「掃散」手法鬆動皮下組織，協助放鬆緊繃的筋膜，讓過度緊繃的筋膜與肌肉獲得舒緩，進而調整局部張力。</p>
+                <p>治療時，醫師會依患肌狀態選擇進針位置，並配合「再灌注活動」，引導患部進行適當的肢體活動，讓針刺與動作調整相互配合。相較於傳統針灸以經絡穴位為依據，浮針更著重淺筋膜層的操作，以及肌肉筋膜相關疼痛的處理，兩者各有所長。</p>
+                <p>常應用於肩頸僵硬、五十肩、網球肘、媽媽手、下背痛、膝部不適及足底筋膜疼痛等問題。施作前，醫師會先評估是否適合。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ╔══════════════════════════════════════════════════════╗
+           ║  【針法治療：只列名稱的小清單】目前沒有項目，先隱藏       ║
+           ║  （浮針已改成上方的完整項目，所以清單是空的）              ║
+           ║  ✏️ 之後有「還沒有完整介紹、只列名稱」的針法項目時：       ║
+           ║     把下面這段前後的註解符號拿掉即可打開，                 ║
+           ║     一項一個 <li><h3>名稱</h3></li>                       ║
+           ╚══════════════════════════════════════════════════════╝
       <ul class="selfpay-more-list selfpay-name-list reveal">
-        <li><h3>浮針</h3></li>
+        <li><h3>名稱</h3></li>
       </ul>
+      -->
 
       <!-- ── 分類：美容保養（✏️ 中文分類名、英文 eyebrow 小字可改）── -->
       <div class="selfpay-cat-head cat-beauty reveal" id="cat-beauty">
