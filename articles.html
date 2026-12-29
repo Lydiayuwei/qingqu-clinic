@@ -67,8 +67,13 @@
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumb" aria-label="目前位置"><a href="index.html">首頁</a><span>／</span>衛教專欄</nav>
-      <p class="eyebrow reveal">JOURNAL</p>
-      <h1 class="page-title reveal">衛教專欄</h1>
+      <header class="section-head page-head">
+        <span class="vertical-mark" aria-hidden="true">衛教</span>
+        <div>
+          <p class="eyebrow reveal">JOURNAL</p>
+          <h1 class="page-title reveal">衛教專欄</h1>
+        </div>
+      </header>
       <p class="page-lead reveal">從節氣、飲食到日常作息，分享貼近生活的中醫觀點。</p>
     </div>
     <div class="wave-divider" aria-hidden="true">
@@ -80,49 +85,34 @@
 
   <!-- ╔══════════════════════════════════════════════════════════╗
        ║  【衛教文章列表】                                           ║
-       ║  ✏️ 每個 <article class="article-card"> 是一篇文章預覽        ║
-       ║     可改：分類標籤、日期、標題、摘要                           ║
-       ║  🔗 文章連結：改 href="#" 為文章頁面網址                      ║
+       ║  ✏️ 文章內容不在這裡改！請改 data/articles.json                ║
+       ║     （之後由 Pages CMS 後台編輯）                              ║
+       ║  📝 data/articles.json 格式：{ "articles": [ 每篇文章, ... ] }  ║
+       ║     id        網址代號（必填）：小寫英文與 -，例如 winter-care  ║
+       ║               文章網址會是 article.html?id=winter-care          ║
+       ║     title     標題（必填）                                    ║
+       ║     date      日期（必填），格式 "2026-12-15"                 ║
+       ║     summary   摘要（必填），一兩句，列表頁顯示                 ║
+       ║     body      內文（必填），HTML 文字（後台編輯器會自動產生）   ║
+       ║     category  分類（選填），例如 內科調理、針傷保健             ║
+       ║               分類由文章自動收集，新增或改名不用改程式          ║
+       ║     author    作者醫師（選填），填姓名，例如 王雨薇             ║
+       ║               → 顯示「文／王雨薇 院長」並連到醫師個人頁          ║
+       ║     cover     封面圖片（選填）："images/articles/檔名.webp"     ║
+       ║     cover_alt 封面圖片說明文字（選填），沒填就用標題            ║
+       ║     tags      標籤（選填），例如 ["冬季", "睡眠"]               ║
+       ║  🖼️ 封面圖片放在 images/articles/ 資料夾                       ║
+       ║     （沒有封面的文章不顯示圖片框）                             ║
+       ║  ・依日期新到舊自動排列；分類篩選由文章的分類自動產生           ║
+       ║    （實際用到的分類少於 2 類時，篩選列不顯示）                  ║
+       ║  ⚠️ 下面的篩選列與 <ul data-articles-list> 由 script.js 自動填入 ║
+       ║  ⚠️ 本機要用預覽伺服器 http://localhost:8000 看                 ║
        ╚══════════════════════════════════════════════════════════╝ -->
   <section class="section articles">
-    <div class="container article-grid">
-
-        <article class="article-card reveal">
-          <a href="#">
-            <div class="article-meta">
-              <span class="article-tag">四季養生</span>
-              <time datetime="2026-12-01">2026.12.01</time>
-            </div>
-            <h2>冬至前後，如何順應「藏」的節氣照顧自己</h2>
-            <p>冬季在中醫觀點中屬「藏」，是蓄養精氣的時節。從作息、飲食到情緒，談談這個季節可以留意的生活細節。</p>
-            <span class="read-more">閱讀全文</span>
-          </a>
-        </article>
-
-        <article class="article-card reveal">
-          <a href="#">
-            <div class="article-meta">
-              <span class="article-tag">睡眠</span>
-              <time datetime="2026-11-15">2026.11.15</time>
-            </div>
-            <h2>睡不好，不一定只是「想太多」：從中醫看睡眠</h2>
-            <p>難以入睡、容易醒來、多夢——這些不同的睡眠困擾，在中醫裡可能對應不同的體質傾向。本文帶您初步認識。</p>
-            <span class="read-more">閱讀全文</span>
-          </a>
-        </article>
-
-        <article class="article-card reveal">
-          <a href="#">
-            <div class="article-meta">
-              <span class="article-tag">婦科</span>
-              <time datetime="2026-10-28">2026.10.28</time>
-            </div>
-            <h2>經期前後的身體訊號，值得被好好記錄</h2>
-            <p>週期長短、經血顏色、經前情緒與睡眠變化，都是看診時重要的參考。分享一個簡單的自我記錄方式。</p>
-            <span class="read-more">閱讀全文</span>
-          </a>
-        </article>
-
+    <div class="container">
+      <div class="hn-filter" data-articles-filter role="group" aria-label="依分類篩選文章" hidden></div>
+      <ul class="hn-grid" data-articles-list></ul>
+      <noscript><p class="news-empty">請開啟瀏覽器的 JavaScript 以顯示文章。</p></noscript>
     </div>
   </section>
 

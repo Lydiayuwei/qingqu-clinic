@@ -307,8 +307,12 @@
 
   <!-- ╔══════════════════════════════════════════════════════════╗
        ║  【首頁摘要：衛教專欄】最新三篇（只放標題）                    ║
-       ║  ✏️ 可改：分類、日期、標題                                    ║
-       ║  🔗「了解更多」→ articles.html                                ║
+       ║  ✏️ 文章內容不在這裡改！請改 data/articles.json                ║
+       ║     （之後由 Pages CMS 後台編輯；欄位說明見 articles.html）     ║
+       ║  ✏️ data-limit="3"：首頁列幾篇                                ║
+       ║  🔗 每篇連到 article.html?id=文章代號；「了解更多」→ articles.html ║
+       ║  ⚠️ 下面的 <ul data-articles-home> 是空的，由 script.js 自動填入 ║
+       ║  ⚠️ 本機要用預覽伺服器 http://localhost:8000 看                 ║
        ╚══════════════════════════════════════════════════════════╝ -->
   <section class="section section-compact articles" id="articles">
     <div class="container">
@@ -323,29 +327,8 @@
         <a href="articles.html" class="btn btn-line btn-more reveal">了解更多</a>
       </div>
 
-      <ul class="article-list">
-        <li class="reveal">
-          <a href="articles.html">
-            <time datetime="2026-12-01">2026.12.01</time>
-            <span class="article-tag">四季養生</span>
-            <span class="article-title">冬至前後，如何順應「藏」的節氣照顧自己</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="articles.html">
-            <time datetime="2026-11-15">2026.11.15</time>
-            <span class="article-tag">睡眠</span>
-            <span class="article-title">睡不好，不一定只是「想太多」：從中醫看睡眠</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="articles.html">
-            <time datetime="2026-10-28">2026.10.28</time>
-            <span class="article-tag">婦科</span>
-            <span class="article-title">經期前後的身體訊號，值得被好好記錄</span>
-          </a>
-        </li>
-      </ul>
+      <ul class="article-list" data-articles-home data-limit="3"></ul>
+      <noscript><p class="news-empty">請開啟瀏覽器的 JavaScript 以顯示文章，或前往 <a href="articles.html">衛教專欄</a> 頁面。</p></noscript>
     </div>
   </section>
 

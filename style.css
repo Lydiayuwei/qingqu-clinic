@@ -2723,3 +2723,246 @@ a.news-row:hover::after { opacity: 1; transform: translateX(4px); }
   background: var(--bg-secondary);
   border: var(--line);                       /* 淡色細框，不加陰影、不用圓角 */
 }
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  38. 衛教專欄：列表頁與文章頁（articles.html、article.html）    ║
+   ║  文章資料：data/articles.json（script.js 第 13 段讀取）          ║
+   ║  38-1 列表頁：分類篩選（細框標籤）、文章卡片 .hn-card            ║
+   ║       桌機 3 欄／平板 2 欄／手機 1 欄；沒有封面不顯示圖片框      ║
+   ║  38-2 文章頁：標題區、作者、封面、內文 .hn-prose、標籤、回列表   ║
+   ║  38-3 同分類其他文章（沿用首頁 .article-list 標題列表樣式）      ║
+   ║  ⚠️ 沿用既有的 .article-meta／.article-tag／.read-more／        ║
+   ║     .photo-frame／.verse／.tag-list，只用新的 hn- class 補樣式   ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ----- 38-1. 列表頁 ----- */
+.hn-filter {                                   /* 分類篩選：細框標籤 */
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: clamp(36px, 4vw, 56px);
+}
+.hn-filter button {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  padding: 4px 16px;
+  color: var(--text-body);
+  background: none;
+  border: var(--line);
+  cursor: pointer;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.hn-filter button:hover { color: var(--accent-teal); border-color: var(--accent-teal); }
+.hn-filter button[aria-pressed="true"] { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+.hn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 4vw, 56px) clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+.hn-card a {
+  display: block;
+  padding-top: 24px;
+  border-top: 1px solid var(--text-primary);   /* 與原本文章卡片相同的頂端細線 */
+}
+.hn-card-cover { margin-bottom: 22px; }
+.hn-card-cover img { top: 0; height: 100%; }  /* 不做視差，圖片完整不裁切上下 */
+.hn-card-title {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.65;
+  margin-bottom: 14px;
+  transition: color .4s var(--ease);
+}
+.hn-card-summary { font-size: 14px; }
+.hn-card a:hover .hn-card-title { color: var(--accent-teal); }
+.hn-card a:hover .read-more { border-color: var(--accent-teal); }
+
+/* ----- 38-2. 文章頁 ----- */
+.hn-article-wrap { max-width: 760px; }
+.hn-article-meta { margin-bottom: 14px; }
+.hn-article-title { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.5; margin-bottom: 14px; }
+.hn-author { font-size: 14px; letter-spacing: 0.12em; }
+.hn-author-link {
+  color: var(--text-primary);
+  border-bottom: var(--line);
+  padding-bottom: 2px;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.hn-author-link:hover { color: var(--accent-teal); border-color: var(--accent-teal); }
+.hn-article-missing { margin-top: 8px; }
+.hn-article-section { padding-top: clamp(40px, 5vw, 64px); }
+.hn-article-cover { margin: 0 0 clamp(36px, 4vw, 48px); }
+.hn-article-cover img { top: 0; height: 100%; }
+
+/* 內文：標題 Noto Serif TC、內文 Noto Sans TC */
+.hn-prose { font-size: 15px; line-height: 2; color: var(--text-body); }
+.hn-prose > * + * { margin-top: 1.4em; }
+.hn-prose h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2vw, 24px);
+  letter-spacing: 0.08em;
+  margin-top: 2.4em;
+}
+.hn-prose h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.6vw, 19px);
+  letter-spacing: 0.06em;
+  margin-top: 2em;
+}
+.hn-prose h2 + *, .hn-prose h3 + * { margin-top: 0.8em; }
+.hn-prose ul { list-style: disc; padding-left: 1.4em; }
+.hn-prose ol { list-style: decimal; padding-left: 1.6em; }
+.hn-prose li + li { margin-top: 0.4em; }
+.hn-prose li::marker { color: var(--accent-teal); }
+.hn-prose strong, .hn-prose b { font-weight: 500; color: var(--text-primary); }
+.hn-prose a {
+  color: var(--accent-teal);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+.hn-prose img { display: block; max-width: 100%; height: auto; border: var(--line); }
+.hn-prose .hn-verse {                          /* 引文：沿用 .verse（左側細線），字級配合內文縮小 */
+  margin: 2em 0;
+  padding: 16px 0 16px 24px;
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.7vw, 19px);
+  line-height: 1.9;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+.hn-prose .hn-verse p { font-size: inherit; letter-spacing: inherit; }
+.hn-article-tags { margin-top: clamp(36px, 4vw, 48px); }
+
+.hn-back { margin-top: clamp(48px, 5vw, 64px); }
+.hn-back-link {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  padding-bottom: 4px;
+  border-bottom: var(--line);
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.hn-back-link:hover { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+/* ----- 38-3. 同分類其他文章 ----- */
+.hn-related { margin-top: clamp(64px, 7vw, 96px); }
+.hn-related-title { font-size: clamp(18px, 1.7vw, 21px); letter-spacing: 0.12em; margin-bottom: 20px; }
+
+@media (max-width: 1024px) {
+  .hn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .hn-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  39. 最新消息：公告信紙版型（news.html 展開區）                  ║
+   ║  套用條件與產生方式：script.js 第 7-2 段                         ║
+   ║  （分類「門診公告」「休診」且沒有圖片的消息；首頁不套用）         ║
+   ║  卡片由上到下：● NOTICE＋日期 → 標題 → 青綠短線 → 內文 → Logo    ║
+   ║  ✏️ 公告文字由 data/news.json（後台）編輯，這裡只管樣式          ║
+   ║     內文用 **文字** 包起來 → 青綠色粗體；標題前後【】自動拿掉    ║
+   ║  ✏️ 信紙底色：--notice-paper；強調色：--notice-teal              ║
+   ║  🖼️ 換圖片：右下角 Logo images/logo-full.svg（同檔名覆蓋即可）    ║
+   ║  🖼️ 換圖片：卡片布紋 images/paper-texture.webp（同檔名覆蓋即可；  ║
+   ║     圖檔 800px、顯示成 400px 重複鋪滿，高解析度螢幕也清楚；      ║
+   ║     圖片讀不到時顯示底色 #FEFCF8）                                ║
+   ║     大小：.notice-letter-logo 的 width（桌機 140px／手機 110px）  ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+.news-body.news-body-letter {              /* 信紙放在整列中間，不靠標題欄 */
+  padding-left: 40px;
+  max-width: none;
+}
+.notice-letter {
+  --notice-paper: #FEFCF8;                 /* ✏️ 信紙底色 */
+  --notice-teal: #14A195;                  /* ✏️ 圓點、短線、粗體字的青綠色 */
+  max-width: 560px;
+  margin: 8px auto 0;
+  padding: 56px 56px 44px;                 /* 四周留白寬鬆；內文多長卡片就多高 */
+  background: var(--notice-paper);
+  border: var(--line);                     /* 淡色細框，比照 photo-frame；不加陰影、不用圓角 */
+}
+.notice-letter {                           /* 🖼️ 卡片布紋質地：重複鋪滿；底色 --notice-paper 當備用 */
+  background-color: var(--notice-paper);
+  background-image: url("images/paper-texture.webp");
+  background-repeat: repeat;
+  background-size: 400px;
+}
+
+/* ● NOTICE　2026.12.10 */
+.notice-letter .notice-letter-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 16px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8A8A85;                          /* 灰色小字 */
+}
+.notice-letter .notice-letter-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  letter-spacing: 0.36em;
+}
+.notice-letter .notice-letter-label::before {   /* 青綠色小圓點 */
+  content: "";
+  flex: none;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--notice-teal);
+}
+.notice-letter .notice-letter-date { letter-spacing: 0.14em; }
+
+/* 標題 */
+.notice-letter .notice-letter-title {
+  margin: 22px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  color: var(--text-primary);
+}
+
+/* 標題下方的青綠短線 */
+.notice-letter .notice-letter-rule {
+  display: block;
+  width: 48px; height: 2px;
+  margin: 22px 0 28px;
+  background: var(--notice-teal);
+}
+
+/* 內文 */
+.notice-letter .notice-letter-p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 2.1;
+  letter-spacing: 0.06em;
+  color: var(--text-body);
+}
+.notice-letter .notice-letter-p + .notice-letter-p { margin-top: 1em; }
+.notice-letter .notice-letter-em {         /* **文字** → 青綠色粗體 */
+  color: var(--notice-teal);
+  font-weight: 500;
+}
+
+/* 右下角 Logo */
+.notice-letter .notice-letter-sign {
+  display: flex; justify-content: flex-end;
+  margin-top: 48px;
+}
+.notice-letter .notice-letter-sign[hidden] { display: none; }
+.notice-letter .notice-letter-logo {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+
+@media (max-width: 767px) {                /* 手機：信紙滿版寬 */
+  .news-body.news-body-letter { padding-left: 0; padding-right: 0; }
+  .notice-letter { max-width: none; padding: 36px 28px 32px; }
+  .notice-letter .notice-letter-logo { width: 110px; }
+  .notice-letter .notice-letter-sign { margin-top: 40px; }
+}

@@ -1,0 +1,69 @@
+# Pages CMS 後台設定（https://pagescms.org）
+# ・後台可編輯「最新消息」data/news.json 與「衛教專欄」data/articles.json
+# ・後台上傳的圖片存放在 images/uploads/
+# ・欄位名稱必須和 JSON 檔一致；新增醫師時，作者醫師選單與 script.js 的 ARTICLE_DOCTORS 都要加
+media:
+  input: images/uploads
+  output: images/uploads
+
+content:
+  - name: news
+    label: 最新消息
+    type: file
+    path: data/news.json
+    format: json
+    fields:
+      - name: news
+        label: 消息
+        type: object
+        list: true
+        fields:
+          - { name: date, label: 日期, type: date, required: true }
+          - { name: pinned, label: 置頂（首頁置頂區）, type: boolean }
+          - name: category
+            label: 分類
+            type: select
+            required: true
+            options:
+              values: [診所消息, 門診公告, 休診, 活動]
+          - { name: title, label: 標題, type: string, required: true, description: 例如【休診公告】 }
+          - { name: image, label: 圖片（做好的公告圖可只放這個）, type: image }
+          - { name: image_alt, label: 圖片說明文字, type: string }
+          - name: body
+            label: 內文（每換一行是一段；用兩個星號包住的字會變青綠色粗體）
+            type: text
+
+  - name: articles
+    label: 衛教專欄
+    type: file
+    path: data/articles.json
+    format: json
+    fields:
+      - name: articles
+        label: 文章
+        type: object
+        list: true
+        fields:
+          - { name: id, label: 網址代號（小寫英文與連字號，不可重複）, type: string, required: true }
+          - { name: title, label: 標題, type: string, required: true }
+          - { name: date, label: 日期, type: date, required: true }
+          - name: category
+            label: 分類
+            type: select
+            options:
+              values: [內科調理, 針傷保健]
+          - name: author
+            label: 作者醫師
+            type: select
+            options:
+              values: [王雨薇, 呂桓毅, 許千慧, 林運芸, 黃盟嵐, 陳廷陽]
+          - { name: cover, label: 封面圖片, type: image }
+          - { name: cover_alt, label: 封面圖片說明文字, type: string }
+          - { name: summary, label: 摘要（列表頁顯示，一兩句）, type: text, required: true }
+          - name: body
+            label: 內文
+            type: rich-text
+            required: true
+            options:
+              format: html
+          - { name: tags, label: 標籤, type: string, list: true }

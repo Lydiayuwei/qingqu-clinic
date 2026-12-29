@@ -208,6 +208,23 @@ const CLINIC_NOTICE = {
   }
 
 
+  /* ---------- 6-1. 後台（Pages CMS）資料整理小工具 ----------
+     後台存檔時，沒填的欄位可能是 ""、null 或 []；這裡統一當成「沒填」
+     ・cmsText：有內容才回傳文字，否則回傳 ''（不會出現「null」）
+     ・cmsPath：圖片路徑；去掉開頭的 /（正式網站在 /qingqu-clinic/ 底下，
+                開頭有 / 會找不到圖），例如 /images/uploads/a.webp → images/uploads/a.webp
+     ・cmsDate：只取 YYYY-MM-DD（後台若存成含時間的格式也能正常顯示） */
+  const cmsText = (v) => (v == null ? '' : String(v).trim());
+  const cmsPath = (v) => {
+    const p = cmsText(v);
+    return /^(https?:)?\/\//i.test(p) ? p : p.replace(/^\/+/, '');
+  };
+  const cmsDate = (v) => {
+    const d = cmsText(v);
+    const m = d.match(/^\d{4}-\d{2}-\d{2}/);
+    return m ? m[0] : d;
+  };
+
   /* ---------- 7. 最新消息 ----------
      資料來源：data/news.json（{ "news": [ 每則消息, ... ] }，之後由 Pages CMS 後台編輯）
      ・用 fetch 讀取；讀取失敗時，消息區顯示一行小字「消息載入中，請稍後重新整理」
@@ -247,21 +264,22 @@ const CLINIC_NOTICE = {
     // 依日期由新到舊排序，並給每則一個固定的 id（首頁連結會用到）
     const seen = {};
     const items = data
-      .filter((n) => n && n.date && n.title)
-      .slice()
-      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .filter((n) => n && cmsDate(n.date) && cmsText(n.title))
+      .map((n) => ({ ...n, date: cmsDate(n.date) }))
+      .sort((a, b) => b.date.localeCompare(a.date))
       .map((n) => {
         seen[n.date] = (seen[n.date] || 0) + 1;
+        // body：一段文字，每一行（換行）是一個段落；也接受清單格式（每一項一段）；沒填就是空的
+        const lines = Array.isArray(n.body) ? n.body.map(cmsText) : cmsText(n.body).split(/\r?\n/);
         return {
           id: `news-${n.date}-${seen[n.date]}`,
-          date: String(n.date),
-          category: n.category || '',
-          title: String(n.title),
-          // body：一段文字，每一行（換行）是一個段落；沒填就是空的
-          content: String(n.body || '').split(/\r?\n/).map((p) => p.trim()).filter(Boolean),
+          date: n.date,
+          category: cmsText(n.category),
+          title: cmsText(n.title),
+          content: lines.map((p) => p.trim()).filter(Boolean),
           pinned: n.pinned === true,
-          image: n.image ? String(n.image) : '',
-          imageAlt: n.image_alt ? String(n.image_alt) : String(n.title),
+          image: cmsPath(n.image),
+          imageAlt: cmsText(n.image_alt) || cmsText(n.title),
         };
       })
       // 置頂的消息排到最前面（置頂之間仍依日期新到舊）
@@ -274,6 +292,63 @@ const CLINIC_NOTICE = {
       if (className) node.className = className;
       if (text != null) node.textContent = text;
       return node;
+    }
+
+    /* ----- 7-2. 公告信紙版型（只用在 news.html） -----
+       ・套用條件：分類是「門診公告」或「休診」，而且沒有圖片（只有文字）
+       ・有圖片的消息、其他分類、首頁：維持原本的顯示方式
+       ・信紙由上到下：● NOTICE＋日期 → 標題（去掉前後【】）→ 青綠短線
+               → 內文（**文字** 顯示成青綠色粗體）→ 右下角 Logo
+       ✏️ 想讓其他分類也套信紙：在下面 LETTER_CATS 加上分類名稱
+       🖼️ 右下角 Logo：images/logo-full.svg（樣式在 style.css 第 39 段） */
+    const LETTER_CATS = ['門診公告', '休診'];
+    const isLetter = (n) => LETTER_CATS.includes(n.category) && !n.image && n.content.length > 0;
+
+    // 一段文字：把 **文字** 換成青綠色粗體（星號不顯示），其他照原樣
+    function letterParagraph(text) {
+      const p = el('p', 'notice-letter-p');
+      text.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
+        if (!part) return;
+        p.append(i % 2 ? el('strong', 'notice-letter-em', part) : document.createTextNode(part));
+      });
+      return p;
+    }
+
+    function letterCard(n) {
+      const card = el('div', 'notice-letter');
+
+      const meta = el('p', 'notice-letter-meta');
+      const time = el('time', 'notice-letter-date', formatDate(n.date));
+      time.dateTime = n.date;
+      meta.append(el('span', 'notice-letter-label', 'NOTICE'), time);
+
+      const title = el('h3', 'notice-letter-title', n.title.replace(/^\s*【\s*/, '').replace(/\s*】\s*$/, ''));
+      const rule = el('span', 'notice-letter-rule');
+      rule.setAttribute('aria-hidden', 'true');
+
+      const body = el('div', 'notice-letter-text');
+      n.content.forEach((text) => body.append(letterParagraph(text)));
+
+      const sign = el('div', 'notice-letter-sign');
+      const logo = el('img', 'notice-letter-logo');
+      logo.src = 'images/logo-full.svg';
+      logo.alt = '清渠中醫';
+      logo.addEventListener('error', () => { sign.hidden = true; });   // Logo 檔不見時不顯示破圖
+      sign.append(logo);
+
+      card.append(meta, title, rule, body, sign);
+      return card;
+    }
+
+    // news.html 展開區的內容：符合條件放信紙，其他照原本（內文段落＋圖片）
+    function fillNewsBody(body, n) {
+      if (isLetter(n)) {
+        body.classList.add('news-body-letter');
+        body.append(letterCard(n));
+        return;
+      }
+      n.content.forEach((p) => body.append(el('p', null, p)));
+      if (n.image) body.append(newsFigure(n));
     }
 
     // news.html 消息圖片：顯示在內文下方，點一下全螢幕放大（第 9 段）
@@ -384,8 +459,7 @@ const CLINIC_NOTICE = {
             const row = el('div', 'news-row is-static');
             rowContent(row, n, 'date');
             const body = el('div', 'news-body is-visible');
-            n.content.forEach((p) => body.append(el('p', null, p)));
-            if (n.image) body.append(newsFigure(n));
+            fillNewsBody(body, n);
             li.append(row, body);
           } else if (n.content.length || n.image) {
             // 有內文或圖片：可展開
@@ -399,9 +473,7 @@ const CLINIC_NOTICE = {
             const body = el('div', 'news-body');
             body.id = `${n.id}-body`;
             body.hidden = true;
-            n.content.forEach((p) => body.append(el('p', null, p)));
-
-            if (n.image) body.append(newsFigure(n));
+            fillNewsBody(body, n);
 
             btn.addEventListener('click', () => toggleNews(li));
             li.append(btn, body);
@@ -742,5 +814,262 @@ const CLINIC_NOTICE = {
       const box = document.querySelector('.lightbox');
       if (box) box.classList.add('lightbox-selfpay');
     });
+  }
+
+
+  /* ---------- 13. 衛教專欄：列表頁與文章頁 ----------
+     資料來源：data/articles.json（{ "articles": [ 每篇文章, ... ] }，之後由 Pages CMS 後台編輯）
+     ・首頁：<ul data-articles-home data-limit="3">  列最新幾篇標題，連到文章頁
+     ・articles.html：<ul data-articles-list>  全部文章卡片＋分類篩選（分類由文章自動收集）
+     ・article.html?id=文章代號：文章內頁
+     ・讀取失敗時只顯示一行小字「文章載入中，請稍後重新整理」，頁面其他部分照常
+     ✏️ 新增醫師時，在下面 ARTICLE_DOCTORS 加一行（姓名、職稱、個人頁） */
+  const ARTICLE_DOCTORS = {
+    '王雨薇': { title: '院長', page: 'doctor-wang.html' },
+    '呂桓毅': { title: '醫師', page: 'doctor-lu.html' },
+    '許千慧': { title: '醫師', page: 'doctor-xu.html' },
+    '林運芸': { title: '醫師', page: 'doctor-lin.html' },
+    '黃盟嵐': { title: '醫師', page: 'doctor-huang.html' },
+    '陳廷陽': { title: '醫師', page: 'doctor-chen.html' },
+  };
+
+  const artHome = document.querySelector('[data-articles-home]');
+  const artList = document.querySelector('[data-articles-list]');
+  const artPage = document.querySelector('[data-article-body]');
+
+  if (artHome || artList || artPage) {
+    fetch('data/articles.json', { cache: 'no-cache' })
+      .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then((json) => {
+        const data = json && json.articles;
+        if (!Array.isArray(data)) throw new Error('format');
+        renderArticles(normalizeArticles(data));
+      })
+      .catch(() => {
+        const msg = '<p class="news-empty">文章載入中，請稍後重新整理</p>';
+        if (artHome) artHome.insertAdjacentHTML('afterend', msg);
+        if (artList) artList.insertAdjacentHTML('afterend', msg);
+        if (artPage) {
+          const status = document.querySelector('[data-article-status]');
+          if (status) status.textContent = '文章載入中，請稍後重新整理';
+        }
+      });
+  }
+
+  // 整理資料：必填欄位不完整的文章略過；依日期新到舊排列
+  function normalizeArticles(data) {
+    return data
+      .filter((a) => a && cmsText(a.id) && cmsText(a.title) && cmsDate(a.date))
+      .map((a) => ({
+        id: cmsText(a.id),
+        title: cmsText(a.title),
+        date: cmsDate(a.date),
+        category: cmsText(a.category),
+        author: cmsText(a.author),
+        cover: cmsPath(a.cover),
+        coverAlt: cmsText(a.cover_alt) || cmsText(a.title),
+        summary: cmsText(a.summary),
+        body: cmsText(a.body),
+        tags: Array.isArray(a.tags) ? a.tags.map(cmsText).filter(Boolean) : [],   // 空的標籤不顯示
+      }))
+      .sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  function artEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  const artDate = (d) => d.replace(/-/g, '.');
+  const artUrl = (a) => `article.html?id=${encodeURIComponent(a.id)}`;
+
+  // 首頁與「同分類文章」共用的一列標題（沿用首頁 .article-list 樣式）
+  function articleRow(a) {
+    const li = artEl('li', 'reveal');
+    const link = artEl('a');
+    link.href = artUrl(a);
+    const time = artEl('time', null, artDate(a.date));
+    time.dateTime = a.date;
+    link.append(time, artEl('span', 'article-tag', a.category), artEl('span', 'article-title', a.title));
+    li.append(link);
+    return li;
+  }
+
+  // 內文（HTML）安全整理：只保留文章會用到的標籤，移除可能執行程式的內容
+  function cleanArticleHtml(html) {
+    const allowed = ['H2', 'H3', 'P', 'UL', 'OL', 'LI', 'STRONG', 'EM', 'B', 'I', 'A', 'BLOCKQUOTE', 'IMG', 'BR'];
+    const drop = ['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'FORM', 'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'LINK', 'META'];
+    const safeUrl = (u) => !/^\s*(javascript|data|vbscript):/i.test(u || '');
+    const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
+    const root = doc.body.firstElementChild;
+    (function walk(node) {
+      [...node.children].forEach((child) => {
+        const tag = child.tagName;
+        if (drop.includes(tag)) { child.remove(); return; }
+        walk(child);
+        if (!allowed.includes(tag)) { child.replaceWith(...child.childNodes); return; }   // 不認識的標籤：只留文字
+        [...child.attributes].forEach((attr) => {
+          const keep = (tag === 'A' && attr.name === 'href') || (tag === 'IMG' && (attr.name === 'src' || attr.name === 'alt'));
+          if (!keep || !safeUrl(attr.value)) child.removeAttribute(attr.name);
+        });
+        if (tag === 'IMG') {
+          const src = cmsPath(child.getAttribute('src'));
+          if (!src) { child.remove(); return; }              // 沒有圖片路徑：不顯示破圖
+          child.setAttribute('src', src);
+        }
+        if (tag === 'A' && !child.getAttribute('href')) { child.replaceWith(...child.childNodes); return; }   // 沒有網址的連結：只留文字
+        if (tag === 'A' && /^https?:/i.test(child.getAttribute('href') || '')) {
+          child.target = '_blank'; child.rel = 'noopener';        // 外部連結開新分頁
+        }
+        if (tag === 'IMG') child.loading = 'lazy';
+        if (tag === 'BLOCKQUOTE') child.className = 'verse hn-verse';   // 沿用首頁詩句的 verse 樣式
+      });
+    })(root);
+    return root.innerHTML;
+  }
+
+  function renderArticles(items) {
+    const fresh = [];   // 新產生、要套浮現效果的元素
+
+    // ----- 首頁：最新幾篇標題 -----
+    if (artHome) {
+      const limit = parseInt(artHome.dataset.limit, 10) || 3;
+      const shown = items.slice(0, limit);
+      if (!shown.length) artHome.insertAdjacentHTML('afterend', '<p class="news-empty">文章準備中，敬請期待</p>');
+      shown.forEach((a) => { const li = articleRow(a); artHome.append(li); fresh.push(li); });
+    }
+
+    // ----- articles.html：卡片列表＋分類篩選 -----
+    if (artList) {
+      if (!items.length) {
+        artList.insertAdjacentHTML('afterend', '<p class="news-empty">文章準備中，敬請期待</p>');
+      }
+      items.forEach((a) => {
+        const li = artEl('li', 'hn-card reveal');
+        li.dataset.category = a.category;
+        const link = artEl('a');
+        link.href = artUrl(a);
+        if (a.cover) {                                   // 沒有封面：不顯示圖片框
+          const frame = artEl('div', 'photo-frame ratio-3x2 hn-card-cover');
+          const img = artEl('img');
+          img.src = a.cover; img.alt = a.coverAlt; img.loading = 'lazy';
+          frame.append(img);
+          link.append(frame);
+        }
+        const meta = artEl('div', 'article-meta');
+        if (a.category) meta.append(artEl('span', 'article-tag', a.category));   // 沒填分類：不顯示分類
+        const time = artEl('time', null, artDate(a.date));
+        time.dateTime = a.date;
+        meta.append(time);
+        link.append(meta, artEl('h2', 'hn-card-title', a.title));
+        if (a.summary) link.append(artEl('p', 'hn-card-summary', a.summary));
+        link.append(artEl('span', 'read-more', '閱讀全文 →'));
+        li.append(link);
+        artList.append(li);
+        fresh.push(li);
+      });
+
+      // 分類篩選：只列出有文章的分類；用到的分類少於 2 類時不顯示
+      const bar = document.querySelector('[data-articles-filter]');
+      const cats = [...new Set(items.map((a) => a.category).filter(Boolean))];
+      if (bar && cats.length >= 2) {
+        ['全部', ...cats].forEach((c, idx) => {
+          const btn = artEl('button', null, c);
+          btn.type = 'button';
+          btn.dataset.filter = idx === 0 ? 'all' : c;
+          btn.setAttribute('aria-pressed', String(idx === 0));
+          bar.append(btn);
+        });
+        bar.hidden = false;
+        bar.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-filter]');
+          if (!btn) return;
+          bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          artList.querySelectorAll('.hn-card').forEach((li) => {
+            const match = btn.dataset.filter === 'all' || li.dataset.category === btn.dataset.filter;
+            li.hidden = !match;
+            if (match) li.classList.add('is-visible');
+          });
+        });
+      }
+    }
+
+    // ----- article.html：文章內頁 -----
+    if (artPage) {
+      const id = new URLSearchParams(location.search).get('id') || '';
+      const a = items.find((x) => x.id === id);
+      const head = document.querySelector('[data-article-head]');
+      const crumb = document.querySelector('[data-article-crumb]');
+      head.textContent = '';
+
+      if (!a) {
+        // 找不到這篇文章
+        head.append(artEl('h1', 'page-title hn-article-title', '找不到這篇文章'));
+        const p = artEl('p', 'hn-article-missing');
+        const back = artEl('a', 'hn-back-link', '← 回到衛教專欄');
+        back.href = 'articles.html';
+        p.append(back);
+        head.append(p);
+        if (crumb) crumb.textContent = '找不到文章';
+        document.title = '找不到這篇文章｜清渠中醫診所';
+        document.querySelector('.hn-back')?.setAttribute('hidden', '');
+        return void watchReveal(fresh);
+      }
+
+      document.title = `${a.title}｜清渠中醫診所`;
+      if (crumb) crumb.textContent = a.title;
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc && a.summary) desc.setAttribute('content', a.summary);
+
+      // 分類・日期 → 標題 → 作者
+      const meta = artEl('div', 'article-meta hn-article-meta');
+      if (a.category) meta.append(artEl('span', 'article-tag', a.category));
+      const time = artEl('time', null, artDate(a.date));
+      time.dateTime = a.date;
+      meta.append(time);
+      head.append(meta, artEl('h1', 'page-title hn-article-title', a.title));
+      if (a.author) {
+        const doc = ARTICLE_DOCTORS[a.author];
+        const by = artEl('p', 'hn-author');
+        by.append(document.createTextNode('文／'));
+        if (doc) {
+          const link = artEl('a', 'hn-author-link', `${a.author} ${doc.title}`);
+          link.href = doc.page;
+          by.append(link);
+        } else {
+          by.append(document.createTextNode(a.author));   // 對照表裡沒有的姓名：只顯示文字
+        }
+        head.append(by);
+      }
+
+      // 封面 → 內文 → 標籤
+      if (a.cover) {
+        const frame = artEl('figure', 'photo-frame ratio-3x2 hn-article-cover');
+        const img = artEl('img');
+        img.src = a.cover; img.alt = a.coverAlt;
+        frame.append(img);
+        artPage.append(frame);
+      }
+      const prose = artEl('div', 'hn-prose');
+      prose.innerHTML = cleanArticleHtml(a.body);
+      artPage.append(prose);
+      if (a.tags.length) {
+        const tags = artEl('ul', 'tag-list hn-article-tags');
+        a.tags.forEach((t) => tags.append(artEl('li', null, t)));
+        artPage.append(tags);
+      }
+
+      // 同分類的其他文章（最多 3 篇）
+      const related = a.category ? items.filter((x) => x.category === a.category && x !== a).slice(0, 3) : [];
+      if (related.length) {
+        const box = document.querySelector('[data-article-related]');
+        const list = document.querySelector('[data-article-related-list]');
+        related.forEach((r) => { const li = articleRow(r); list.append(li); fresh.push(li); });
+        box.hidden = false;
+      }
+    }
+
+    watchReveal(fresh);
   }
 })();
