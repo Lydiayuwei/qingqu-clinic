@@ -12,37 +12,36 @@
    9. 圖片放大燈箱
    ------------------------------------------------------------
    一般改文字、換圖片不需要動這個檔案。
-   要發「臨時公告」只要改下面的 CLINIC_NOTICE。
+   要發「臨時公告」請到 Pages CMS 後台的「頂部公告列」（data/announcement.json）。
    ============================================================ */
 
 
 /* ╔══════════════════════════════════════════════════════════════╗
    ║  【頂部臨時公告列 設定】所有頁面共用這一則公告                     ║
    ║                                                                  ║
-   ║  ✏️ 發公告：把文字寫在 text 的雙引號裡，存檔後重新整理網頁         ║
-   ║       text: "12/24（三）晚診臨時休診，造成不便敬請見諒",           ║
+   ║  ✏️ 公告列文字已改到後台（data/announcement.json）               ║
+   ║     到 Pages CMS 後台「頂部公告列」編輯，不需要改這個檔案         ║
    ║                                                                  ║
-   ║  ✏️ 撤掉公告：把 text 改回空的雙引號（兩個引號中間什麼都不寫）      ║
-   ║       text: "",                                                  ║
-   ║     公告列就會完全消失，不會留下空白。                              ║
-   ║                                                                  ║
-   ║  🔗 連結（選填）：想讓訪客點「詳情 →」看完整說明時填寫               ║
-   ║       連到最新消息頁：      link: "news.html"                     ║
-   ║       直接展開某一則消息：  link: "news.html#news-2026-12-10-1"   ║
-   ║         （# 後面是「news-日期-1」；同一天有兩則時，                ║
-   ║           在 data/news.json 裡排在上面的是 -1，下面那則是 -2）     ║
-   ║       不需要連結：          link: ""                              ║
+   ║  欄位說明：                                                       ║
+   ║     enabled  顯示公告列（勾選＝顯示；取消勾選＝整條不出現）        ║
+   ║     text     公告文字，例如：12/31（三）晚診休診，造成不便敬請見諒 ║
+   ║     link     「詳情 →」要去的網址（選填）                         ║
+   ║                連到最新消息頁：      news.html                    ║
+   ║                直接展開某一則消息：  news.html#news-2026-12-10-1  ║
+   ║                  （# 後面是「news-日期-1」；同一天有兩則時，      ║
+   ║                    在 data/news.json 裡排在上面的是 -1）          ║
+   ║                沒填就不顯示「詳情 →」                             ║
+   ║     end_date 自動下架日期 YYYY-MM-DD（選填，台灣時間）             ║
+   ║                當天還會顯示，隔天起自動不顯示；沒填就一直顯示      ║
    ║                                                                  ║
    ║  ⚠️ 注意事項：                                                     ║
-   ║     ・文字要放在英文雙引號 "  " 之間，裡面要用引號請用「」          ║
+   ║     ・沒勾選、沒寫文字、已過下架日期、或檔案讀不到時，             ║
+   ║       公告列完全不出現，不會留下空白                               ║
    ║     ・訪客按 × 關掉後，這次瀏覽期間不會再出現；                     ║
    ║       只要公告文字有改，就會重新顯示給所有人                        ║
    ║     ・文案請避免「治癒」「保證」「根治」等字眼（醫療法規範）          ║
+   ║     ・程式在檔案下方第 8 段                                        ║
    ╚══════════════════════════════════════════════════════════════╝ */
-const CLINIC_NOTICE = {
-  text: "【測試公告】這是臨時公告列的範例，正式上線前請改成實際內容或清空",
-  link: "news.html"
-};
 
 
 (function () {
@@ -150,8 +149,8 @@ const CLINIC_NOTICE = {
   updateParallax();
 
 
-  // 插入頂部臨時公告列（程式在檔案最下方第 8 段）
-  setupNotice();
+  // 插入頂部臨時公告列（程式在檔案最下方第 8 段）：從 data/announcement.json 讀取
+  loadNotice();
 
   // 讀取最新消息（程式在檔案最下方第 7 段）：從 data/news.json 讀取，
   // 資料到了才產生消息，產生後會交給下面第 5 段的浮現動畫（watchReveal）
@@ -556,14 +555,32 @@ const CLINIC_NOTICE = {
 
 
   /* ---------- 8. 頂部臨時公告列 ----------
-     公告內容請改檔案最上方的 CLINIC_NOTICE，不需要改這裡。
+     公告內容由後台編輯：data/announcement.json（enabled、text、link、end_date）
+     ・沒勾選、沒文字、已過下架日期（台灣時間）、讀取失敗：整條不出現
      ・公告列放在頁面最上方，會跟著頁面捲走
      ・Header 依公告列高度往下讓位，捲動時平順回到最頂端
      ・關閉後記在 sessionStorage（這次瀏覽期間有效），公告文字改了就重新顯示 */
-  function setupNotice() {
-    const config = (typeof CLINIC_NOTICE === 'object' && CLINIC_NOTICE) || {};
-    const text = String(config.text || '').trim();
-    const link = String(config.link || '').trim();
+  function loadNotice() {
+    fetch('data/announcement.json', { cache: 'no-cache' })
+      .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then((data) => {
+        if (!data || data.enabled !== true) return;              // 沒勾選「顯示公告列」
+        const end = cmsDate(data.end_date);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(end)) {
+          // 今天的日期（台灣時間），格式 YYYY-MM-DD
+          const today = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+          }).format(new Date());
+          if (today > end) return;                               // 已過下架日期
+        }
+        let link = cmsText(data.link);
+        if (/^\s*(javascript|data|vbscript):/i.test(link)) link = '';   // 不安全的網址不使用
+        setupNotice(cmsText(data.text), link);
+      })
+      .catch(() => { /* 讀不到或格式錯誤：不顯示公告列，頁面其他部分照常 */ });
+  }
+
+  function setupNotice(text, link) {
     if (!text) return;                                   // 沒有公告：完全不顯示
 
     const STORAGE_KEY = 'qingqu-notice-dismissed';
@@ -618,7 +635,9 @@ const CLINIC_NOTICE = {
       if (!ticking) { ticking = true; requestAnimationFrame(setOffset); }
     };
 
-    const animate = !reduceMotion.matches;
+    // 資料讀到時訪客已往下捲：直接放好不播動畫，並補回捲動位置避免畫面跳動
+    const startY = window.scrollY;
+    const animate = !reduceMotion.matches && startY === 0;
 
     // 出現：由上往下滑入，Header 跟著平順下移
     root.style.setProperty('--notice-h', '0px');
@@ -629,6 +648,7 @@ const CLINIC_NOTICE = {
     measure();
     bar.classList.add('is-shown');
     if (animate) setTimeout(() => root.classList.remove('notice-animating'), 600);
+    if (startY > 0) window.scrollTo(0, startY + barHeight);
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', measure);
