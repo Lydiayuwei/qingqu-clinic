@@ -144,7 +144,9 @@
 
   <!-- ╔══════════════════════════════════════════════════════════╗
        ║  【首頁摘要：最新消息】置頂門診表＋最新 2 則                   ║
-       ║  ✏️ 消息內容不在這裡改！請改 news-data.js                      ║
+       ║  ✏️ 消息內容不在這裡改！請改 data/news.json                    ║
+       ║     （之後由 Pages CMS 後台編輯；欄位說明見 news.html 註解框）  ║
+       ║  ⚠️ 本機要用預覽伺服器 http://localhost:8000 看                 ║
        ║  🔗「了解更多」→ news.html                                    ║
        ║  ⚠️ 下面的 <ul data-news-list> 是空的，內容由 script.js 自動填入 ║
        ╚══════════════════════════════════════════════════════════╝ -->
@@ -164,8 +166,9 @@
       <!-- ╔══════════════════════════════════════════════════════╗
            ║  【置頂消息：門診時間表】固定展開，不能收合                 ║
            ║  桌機：左文右圖（圖約 3/5 寬）；平板與手機：文字在上、圖在下 ║
-           ║  ✏️ 文字與圖片不在這裡改！請改 news-data.js 裡                ║
-           ║     pinned: true 的那一則（title、content、image）          ║
+           ║  ✏️ 文字與圖片不在這裡改！請改 data/news.json 裡             ║
+           ║     "pinned": true 的那一則（title、body、image）            ║
+           ║     只有圖片、沒有內文時，只顯示標題與圖片                    ║
            ║  🖼️ 換門診表：用同檔名覆蓋 images/schedule.webp 即可         ║
            ║  ⚠️ 下面的 <div data-news-feature> 是空的，由 script.js 填入 ║
            ║     沒有「置頂＋圖片」的消息時，這區自動隱藏，清單改列 3 則  ║
@@ -479,8 +482,7 @@
   </div>
 </footer>
 
-<!-- 最新消息資料（要新增消息請改 news-data.js） -->
-<script src="news-data.js"></script>
+<!-- 最新消息資料：script.js 會讀取 data/news.json（news-data.js 已停用） -->
 <script src="script.js"></script>
 </body>
 </html>

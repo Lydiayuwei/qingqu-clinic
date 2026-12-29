@@ -7,7 +7,7 @@
    4. 滾動視差（Parallax）
    5. 捲動漸進浮現（Scroll Reveal）
    6. 頁尾年份自動更新
-   7. 最新消息（讀取 news-data.js、分類篩選、展開內文）
+   7. 最新消息（讀取 data/news.json、分類篩選、展開內文）
    8. 頂部臨時公告列
    9. 圖片放大燈箱
    ------------------------------------------------------------
@@ -30,7 +30,7 @@
    ║       連到最新消息頁：      link: "news.html"                     ║
    ║       直接展開某一則消息：  link: "news.html#news-2026-12-10-1"   ║
    ║         （# 後面是「news-日期-1」；同一天有兩則時，                ║
-   ║           在 news-data.js 裡排在上面的是 -1，下面那則是 -2）        ║
+   ║           在 data/news.json 裡排在上面的是 -1，下面那則是 -2）     ║
    ║       不需要連結：          link: ""                              ║
    ║                                                                  ║
    ║  ⚠️ 注意事項：                                                     ║
@@ -153,17 +153,18 @@ const CLINIC_NOTICE = {
   // 插入頂部臨時公告列（程式在檔案最下方第 8 段）
   setupNotice();
 
-  // 先把最新消息產生出來（程式在檔案最下方第 7 段），新消息才會套用到下面的浮現動畫
+  // 讀取最新消息（程式在檔案最下方第 7 段）：從 data/news.json 讀取，
+  // 資料到了才產生消息，產生後會交給下面第 5 段的浮現動畫（watchReveal）
   renderNews();
 
 
   /* ---------- 5. 捲動漸進浮現 ----------
      加上 class="reveal" 的元素，進入畫面時會緩緩浮現。 */
-  const revealItems = document.querySelectorAll('.reveal');
+  // watchReveal(元素們)：讓元素套用浮現效果。
+  // 之後才產生的內容（例如從 data/news.json 讀進來的最新消息）也用它補上。
+  let watchReveal = (els) => els.forEach((el) => el.classList.add('is-visible'));
 
-  if (!('IntersectionObserver' in window) || reduceMotion.matches) {
-    revealItems.forEach((el) => el.classList.add('is-visible'));
-  } else {
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -173,13 +174,14 @@ const CLINIC_NOTICE = {
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
     // 同一層的元素依序錯開浮現（手機上間隔較短）
-    revealItems.forEach((el) => {
+    watchReveal = (els) => els.forEach((el) => {
       const group = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
       const step = isMobile.matches ? 0.06 : 0.12;
       el.style.transitionDelay = `${Math.min(group.indexOf(el), 4) * step}s`;
       io.observe(el);
     });
   }
+  watchReveal([...document.querySelectorAll('.reveal')]);
 
 
   /* ---------- 6. 頁尾年份自動更新 ---------- */
@@ -207,7 +209,9 @@ const CLINIC_NOTICE = {
 
 
   /* ---------- 7. 最新消息 ----------
-     資料來源：news-data.js 裡的 window.CLINIC_NEWS
+     資料來源：data/news.json（{ "news": [ 每則消息, ... ] }，之後由 Pages CMS 後台編輯）
+     ・用 fetch 讀取；讀取失敗時，消息區顯示一行小字「消息載入中，請稍後重新整理」
+     ・⚠️ 直接雙擊打開 HTML 時瀏覽器不允許讀 JSON，本機請用預覽伺服器 http://localhost:8000 看
      ・首頁：<ul data-news-list data-limit="3" data-mode="link">
              只列最新幾則，點標題會到 news.html 並展開該則
      ・news.html：<ul data-news-list data-mode="accordion">
@@ -215,20 +219,30 @@ const CLINIC_NOTICE = {
      ・置頂（pinned: true）：永遠排最前面；news.html 固定展開（不能收合）並以「置頂」取代日期
              首頁：有圖片的置頂消息顯示在 <div data-news-feature>（左文右圖、固定展開），見 7-1
      ・圖片（image）：顯示在內文下方，點擊用第 9 段的燈箱放大
-     要新增消息請改 news-data.js，不需要改這裡。 */
+     要新增或修改消息請改 data/news.json（欄位說明見 news.html 的註解框），不需要改這裡。 */
   function renderNews() {
     const lists = document.querySelectorAll('[data-news-list]');
     if (!lists.length) return;
 
-    const data = window.CLINIC_NEWS;
-    if (!Array.isArray(data)) {
-      // news-data.js 不存在或格式寫錯
-      lists.forEach((list) => {
-        list.insertAdjacentHTML('afterend',
-          '<p class="news-empty">消息資料讀取失敗，請檢查 news-data.js 的格式（引號、逗號是否完整）。</p>');
+    fetch('data/news.json', { cache: 'no-cache' })     // no-cache：後台改完，網站盡快看到新內容
+      .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then((json) => {
+        const data = json && json.news;
+        if (!Array.isArray(data)) throw new Error('format');
+        buildNews(lists, data);
+      })
+      .catch(() => {
+        // 讀不到檔案、或 JSON 格式寫錯：只在消息區顯示一行小字，頁面其他部分照常
+        const featureBox = document.querySelector('[data-news-feature]');
+        if (featureBox) featureBox.hidden = true;
+        lists.forEach((list) => {
+          list.insertAdjacentHTML('afterend', '<p class="news-empty">消息載入中，請稍後重新整理</p>');
+        });
       });
-      return;
-    }
+  }
+
+  // 用讀到的資料產生消息（data/news.json 的欄位：date、title、category、pinned、image、image_alt、body）
+  function buildNews(lists, data) {
 
     // 依日期由新到舊排序，並給每則一個固定的 id（首頁連結會用到）
     const seen = {};
@@ -243,10 +257,11 @@ const CLINIC_NOTICE = {
           date: String(n.date),
           category: n.category || '',
           title: String(n.title),
-          content: Array.isArray(n.content) ? n.content.filter(Boolean) : (n.content ? [String(n.content)] : []),
+          // body：一段文字，每一行（換行）是一個段落；沒填就是空的
+          content: String(n.body || '').split(/\r?\n/).map((p) => p.trim()).filter(Boolean),
           pinned: n.pinned === true,
           image: n.image ? String(n.image) : '',
-          imageAlt: n.imageAlt ? String(n.imageAlt) : String(n.title),
+          imageAlt: n.image_alt ? String(n.image_alt) : String(n.title),
         };
       })
       // 置頂的消息排到最前面（置頂之間仍依日期新到舊）
@@ -312,9 +327,12 @@ const CLINIC_NOTICE = {
       const cat = el('span', 'news-cat', n.category);
       cat.dataset.cat = n.category;
       meta.append(el('span', 'news-pin', '置頂'), cat);
-      const body = el('div', 'news-feature-body');
-      n.content.forEach((p) => body.append(el('p', null, p)));
-      text.append(meta, el('h3', 'news-feature-title', n.title), body);
+      text.append(meta, el('h3', 'news-feature-title', n.title));
+      if (n.content.length) {                          // 只有圖片、沒有內文：不留空白的內文區
+        const body = el('div', 'news-feature-body');
+        n.content.forEach((p) => body.append(el('p', null, p)));
+        text.append(body);
+      }
 
       // 圖片：點一下用第 9 段的燈箱放大
       const fig = el('figure', 'news-feature-figure reveal');
@@ -397,6 +415,9 @@ const CLINIC_NOTICE = {
         list.append(li);
       });
     });
+
+    // 新產生的消息補上浮現效果（第 5 段）
+    watchReveal([...document.querySelectorAll('[data-news-list] .reveal, [data-news-feature] .reveal')]);
 
     setupNewsFilter();
     setupLightbox();

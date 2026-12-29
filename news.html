@@ -85,9 +85,24 @@
 
   <!-- ╔══════════════════════════════════════════════════════════╗
        ║  【最新消息 列表】                                           ║
-       ║  ✏️ 消息內容不在這裡改！請打開 news-data.js 修改               ║
+       ║  ✏️ 消息內容不在這裡改！請改 data/news.json                    ║
+       ║     （之後由 Pages CMS 後台編輯）                              ║
+       ║  📝 data/news.json 格式：{ "news": [ 每則消息, ... ] }         ║
+       ║     每則消息的欄位：                                         ║
+       ║     date      日期（必填），格式 "2026-12-15"                 ║
+       ║     title     標題（必填）                                    ║
+       ║     category  分類（必填）：診所消息／門診公告／休診／活動     ║
+       ║     pinned    置頂（選填）：true＝排最前面、固定展開           ║
+       ║     image     圖片（選填）："images/檔名.webp"，點圖可放大     ║
+       ║     image_alt 圖片說明文字（選填），沒填就用標題               ║
+       ║     body      內文（選填），每一行（換行）是一個段落           ║
+       ║     ・內文、圖片都是選填：可以只有文字、只有圖片或兩者都有     ║
+       ║       （只有圖片時不會留空白內文區；兩者都有時文字在上、圖在下）║
+       ║     ・網頁會自動依日期新到舊排列，寫的順序不影響顯示           ║
        ║  ✏️ 分類按鈕文字可改，但 data-filter="..." 要和                ║
-       ║     news-data.js 裡的分類名稱一字不差                         ║
+       ║     data/news.json 裡的 category 一字不差                     ║
+       ║  ⚠️ 本機要用預覽伺服器 http://localhost:8000 看，               ║
+       ║     直接雙擊打開 HTML 時，消息會顯示「消息載入中」              ║
        ║  ⚠️ 下面的 <ul data-news-list> 是空的，內容由 script.js 自動填入 ║
        ╚══════════════════════════════════════════════════════════╝ -->
   <section class="section news-page">
@@ -250,8 +265,7 @@
   </div>
 </footer>
 
-<!-- 最新消息資料（要新增消息請改 news-data.js） -->
-<script src="news-data.js"></script>
+<!-- 最新消息資料：script.js 會讀取 data/news.json（news-data.js 已停用） -->
 <script src="script.js"></script>
 </body>
 </html>
