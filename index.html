@@ -169,7 +169,8 @@
            ║  ✏️ 文字與圖片不在這裡改！請改 data/news.json 裡             ║
            ║     "pinned": true 的那一則（title、body、image）            ║
            ║     只有圖片、沒有內文時，只顯示標題與圖片                    ║
-           ║  🖼️ 換門診表：用同檔名覆蓋 images/schedule.webp 即可         ║
+           ║  🖼️ 換門診表：圖片路徑寫在 data/news.json 那一則的 image     ║
+           ║     （目前是 images/uploads/schedule.webp），同檔名覆蓋即可  ║
            ║  ⚠️ 下面的 <div data-news-feature> 是空的，由 script.js 填入 ║
            ║     沒有「置頂＋圖片」的消息時，這區自動隱藏，清單改列 3 則  ║
            ╚══════════════════════════════════════════════════════╝ -->
@@ -416,7 +417,7 @@
           <tr><th scope="row">晚診<small>18:00–21:30</small></th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr>
         </tbody>
       </table>
-      <p class="footer-note">※ 休診前 10 分鐘停止掛號。國定假日另行公告。</p>
+      <p class="footer-note">※ 週六晚診為 17:00–21:00，20:30 停止掛號；其他時段休診前 10 分鐘停止掛號。國定假日另行公告。</p>
     </div>
 
     <!-- ╔═══════════════════════════════════════════════════════╗

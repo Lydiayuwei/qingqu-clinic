@@ -2966,3 +2966,27 @@ a.news-row:hover::after { opacity: 1; transform: translateX(4px); }
   .notice-letter .notice-letter-logo { width: 110px; }
   .notice-letter .notice-letter-sign { margin-top: 40px; }
 }
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  40. 醫師門診時段：時間小字（目前用在許千慧頁「週六晚診」）     ║
+   ║  放在圓圈下方，位置與「自費」標記相同；手機版改成無框小字        ║
+   ║  ✏️ 時間文字在 doctor-xu.html 表格裡改                           ║
+   ║     <span class="dr-sched-note-time">17:00–21:00</span>          ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+.dr-sched-note-time {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 26px);
+  transform: translateX(-50%);
+  padding: 0 5px;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--text-body);
+  border: 1px solid rgba(45, 56, 50, 0.35);
+}
+@media (max-width: 600px) {
+  .dr-sched-note-time { top: calc(50% + 20px); padding: 0; font-size: 9px; letter-spacing: 0; border: 0; }
+}
