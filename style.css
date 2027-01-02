@@ -2990,3 +2990,103 @@ a.news-row:hover::after { opacity: 1; transform: translateX(4px); }
 @media (max-width: 600px) {
   .dr-sched-note-time { top: calc(50% + 20px); padding: 0; font-size: 9px; letter-spacing: 0; border: 0; }
 }
+
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  41. 最新消息：醫師請假／代診（news.html 展開區的請假卡片）      ║
+   ║  產生方式：script.js 第 7-3 段（資料 data/leaves.json）           ║
+   ║  ・卡片固定 A4 直式比例 210:297，字級與間距用 cqw（卡片寬度的 %），║
+   ║    手機和電腦看起來完全一樣，內容多寡都不改變卡片大小            ║
+   ║  🖼️ 換圖片：信紙底圖 images/notice-letter-a4.webp                 ║
+   ║     （已含左上角 Logo 與下方山水，同檔名覆蓋即可）               ║
+   ║  ✏️ 卡片上的文字（醫師請假、代診句子）在 script.js 的 LEAVE_TEXT 改║
+   ╚══════════════════════════════════════════════════════════════╝ */
+.leave-card {
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 210 / 297;
+  margin: 0 auto;
+  background: #FEFCF8 url("images/notice-letter-a4.webp") center / 100% 100% no-repeat;
+  outline: 1px solid var(--accent-gold);
+}
+.news-body-leave .leave-card {             /* 不受外層的最大高度或 flex 影響而變形 */
+  flex: none;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+}
+.leave-card-inner {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 7cqw;
+  height: 100%;
+  padding: 36cqw 7cqw 0 10cqw;
+}
+.leave-card-title {
+  writing-mode: vertical-rl;
+  margin: 0;
+  padding-right: 5.5cqw;
+  min-height: 46cqw;
+  border-right: 1px solid #14A195;
+  font-family: var(--font-serif);
+  font-size: 8.4cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.32em;
+  color: var(--text-primary);
+}
+.leave-card-body p { margin: 0; }
+.leave-card-body .leave-card-doctor {
+  font-family: var(--font-serif);
+  font-size: 9.2cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.leave-card-doctor small {
+  margin-left: 1cqw;
+  font-size: 4.8cqw;
+  font-weight: 400;
+}
+.leave-card-body .leave-card-date {
+  margin-top: 4.5cqw;
+  font-size: 5.8cqw;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: #14857C;
+}
+.leave-card-body .leave-card-when {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  margin-top: 2cqw;
+  font-size: 5.2cqw;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.leave-card-session {
+  padding: 0.3cqw 2cqw;
+  font-size: 4.5cqw;
+  letter-spacing: 0.06em;
+  color: #14857C;
+  border: 1px solid #14A195;
+}
+.leave-card-off { margin-left: 1cqw; letter-spacing: 0.12em; }
+.leave-card-body .leave-card-text {
+  margin-top: 6.5cqw;
+  font-size: 5.2cqw;
+  line-height: 1.75;
+  white-space: nowrap;
+  color: var(--text-body);
+}
+.leave-card-text span { display: block; }

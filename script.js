@@ -7,7 +7,7 @@
    4. 滾動視差（Parallax）
    5. 捲動漸進浮現（Scroll Reveal）
    6. 頁尾年份自動更新
-   7. 最新消息（讀取 data/news.json、分類篩選、展開內文）
+   7. 最新消息（讀取 data/news.json、分類篩選、展開內文；7-3 醫師請假／代診）
    8. 頂部臨時公告列
    9. 圖片放大燈箱
    ------------------------------------------------------------
@@ -240,12 +240,24 @@
     const lists = document.querySelectorAll('[data-news-list]');
     if (!lists.length) return;
 
-    fetch('data/news.json', { cache: 'no-cache' })     // no-cache：後台改完，網站盡快看到新內容
-      .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
-      .then((json) => {
+    // no-cache：後台改完，網站盡快看到新內容（不拿瀏覽器的舊快取）
+    const getJson = (url) => fetch(url, { cache: 'no-cache' })
+      .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); });
+
+    Promise.all([
+      getJson('data/news.json'),
+      getJson('data/leaves.json').catch(() => null),   // 醫師請假：讀不到就當作沒有請假（其他消息照常）
+      // ⚠️ data/duty.json 是門診班表，用來自動找「對診醫師」代診；
+      //    改班表時（醫師頁、門診總表）這個檔案要一起改。讀不到：請假公告照常，只是不自動帶代診
+      getJson('data/duty.json').catch(() => null),
+    ])
+      .then(([json, leavesJson, dutyJson]) => {
         const data = json && json.news;
         if (!Array.isArray(data)) throw new Error('format');
-        buildNews(lists, data);
+        let leaveItems = [];
+        try { leaveItems = buildLeaveItems(leavesJson, dutyJson); }
+        catch (e) { console.warn('[醫師請假] 資料處理失敗，請假公告暫不顯示：', e); }
+        buildNews(lists, data, leaveItems);
       })
       .catch(() => {
         // 讀不到檔案、或 JSON 格式寫錯：只在消息區顯示一行小字，頁面其他部分照常
@@ -258,11 +270,11 @@
   }
 
   // 用讀到的資料產生消息（data/news.json 的欄位：date、title、category、pinned、image、image_alt、body）
-  function buildNews(lists, data) {
+  function buildNews(lists, data, leaveItems = []) {
 
     // 依日期由新到舊排序，並給每則一個固定的 id（首頁連結會用到）
     const seen = {};
-    const items = data
+    const newsItems = data
       .filter((n) => n && cmsDate(n.date) && cmsText(n.title))
       .map((n) => ({ ...n, date: cmsDate(n.date) }))
       .sort((a, b) => b.date.localeCompare(a.date))
@@ -283,6 +295,13 @@
       })
       // 置頂的消息排到最前面（置頂之間仍依日期新到舊）
       .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+
+    // 排列：置頂消息 → 醫師請假公告（日期近的在前，見 7-3）→ 一般消息
+    const items = [
+      ...newsItems.filter((n) => n.pinned),
+      ...leaveItems,
+      ...newsItems.filter((n) => !n.pinned),
+    ];
 
     const formatDate = (d) => d.replace(/-/g, '.');
 
@@ -341,6 +360,11 @@
 
     // news.html 展開區的內容：符合條件放信紙，其他照原本（內文段落＋圖片）
     function fillNewsBody(body, n) {
+      if (n.leave) {                                   // 醫師請假：請假專用卡片（7-3）
+        body.classList.add('news-body-letter', 'news-body-leave');
+        body.append(leaveCard(n.leave));
+        return;
+      }
       if (isLetter(n)) {
         body.classList.add('news-body-letter');
         body.append(letterCard(n));
@@ -452,7 +476,7 @@
           li.append(a);
         } else {
           li.id = n.id;
-          if (n.pinned && (n.content.length || n.image)) {
+          if (n.pinned && (n.content.length || n.image || n.leave)) {
             // 置頂：永遠展開，沒有「＋／－」，點標題也不會收合
             li.classList.add('is-open', 'is-fixed');
             const row = el('div', 'news-row is-static');
@@ -460,8 +484,8 @@
             const body = el('div', 'news-body is-visible');
             fillNewsBody(body, n);
             li.append(row, body);
-          } else if (n.content.length || n.image) {
-            // 有內文或圖片：可展開
+          } else if (n.content.length || n.image || n.leave) {
+            // 有內文或圖片（或是請假公告）：可展開
             const btn = el('button', 'news-row');
             btn.type = 'button';
             btn.setAttribute('aria-expanded', 'false');
@@ -494,6 +518,179 @@
     setupLightbox();
     openNewsFromHash();
     window.addEventListener('hashchange', openNewsFromHash);
+  }
+
+  /* ╔══════════════════════════════════════════════════════════════╗
+     ║  7-3. 最新消息：醫師請假／代診                                   ║
+     ║  資料：data/leaves.json（Pages CMS 後台「醫師請假／代診」填寫）  ║
+     ║        data/duty.json （門診班表，自動找對診醫師用）             ║
+     ║  ・一筆請假 → 自動變成一則「門診公告」，排在置頂消息後面          ║
+     ║  ・公告日期（列表左邊的日期）＝開始顯示的日期，取下面兩者較晚的：║
+     ║      請假日前 LEAVE_MONTHS_AHEAD 個月的同一天                    ║
+     ║      （那個月沒有同一天就用該月最後一天）                        ║
+     ║      後台填的「發布日期」published（臨時請假請填當天）           ║
+     ║    published 留空、格式不對或晚於請假日：當作沒填                ║
+     ║    從公告日期 00:00 起顯示，請假日當天整天都看得到，             ║
+     ║    隔天 00:00 起自動下架（一律台灣時間）                          ║
+     ║  ・代診：後台選醫師 → 全部診別由他代診；選「無代診」→ 不寫代診；  ║
+     ║    留空 → 每一診自動帶同一天同一診的另一位醫師（對方也請假就不帶）║
+     ║  ✏️ 公告的標題與句子：改下面 LEAVE_TEXT                          ║
+     ║  ✏️ 提前幾個月顯示：改下面 LEAVE_MONTHS_AHEAD（目前 1 個月）      ║
+     ║  🖼️ 卡片信紙底圖：images/notice-letter-a4.webp（樣式 style.css   ║
+     ║     第 41 段；同檔名覆蓋即可換圖）                               ║
+     ╚══════════════════════════════════════════════════════════════╝ */
+  const LEAVE_MONTHS_AHEAD = 1;              // ✏️ 提前幾個月開始顯示
+  const LEAVE_TEXT = {                       // ✏️ 公告的標題與句子（用字一律「請假」）
+    category: '門診公告',                                          // 分類
+    title: (doctor, date, sessions) => `${doctor}醫師 ${date}${sessions}請假`,   // 列表標題
+    cardTitle: '醫師請假',                                         // 卡片左側直排標題
+    off: '請假',                                                   // 診別後面的黑字
+    subAll: (name) => `由${name}醫師代診，`,                       // 全部診別同一位代診
+    subPart: (sessions, name) => `${sessions}由${name}醫師代診，`, // 各診代診不同／部分有代診
+    closing: '造成不便，敬請見諒。',                               // 結尾
+  };
+  const LEAVE_SESSIONS = ['早診', '午診', '晚診'];
+  const WEEKDAYS = '日一二三四五六';
+
+  // 今天的日期（台灣時間），格式 YYYY-MM-DD；不用訪客電腦的時區
+  function taipeiToday() {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(new Date());
+  }
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  // 解析 YYYY-MM-DD；不是真的日期（例如 2027-02-30）就回傳 null
+  function parseYmd(str) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+    if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3];
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y, mo, d, wd: WEEKDAYS[dt.getUTCDay()] };
+  }
+
+  // 往前推 n 個日曆月的同一天；那個月沒有同一天時用該月最後一天（3/31 → 2/28，閏年 2/29）
+  function monthsBefore(p, n) {
+    let y = p.y, mo = p.mo - n;
+    while (mo < 1) { mo += 12; y -= 1; }
+    const last = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    return `${y}-${pad2(mo)}-${pad2(Math.min(p.d, last))}`;
+  }
+
+  function buildLeaveItems(leavesJson, dutyJson) {
+    const raw = leavesJson && Array.isArray(leavesJson.leaves) ? leavesJson.leaves : [];
+    const duty = dutyJson && dutyJson.duty && typeof dutyJson.duty === 'object' ? dutyJson.duty : null;
+    const today = taipeiToday();
+
+    // 1. 整理資料：doctor、date、sessions 缺一項就略過
+    const entries = [];
+    raw.forEach((r, i) => {
+      if (!r || typeof r !== 'object') return;
+      const doctor = cmsText(r.doctor);
+      const date = cmsDate(r.date);
+      const list = Array.isArray(r.sessions) ? r.sessions : (r.sessions == null ? [] : [r.sessions]);
+      const picked = list.map(cmsText);
+      const sessions = LEAVE_SESSIONS.filter((s) => picked.includes(s));   // 依早、午、晚排序
+      const p = parseYmd(date);
+      const missing = [!doctor && '請假醫師', !p && '請假日期', !sessions.length && '診別'].filter(Boolean);
+      if (missing.length) {
+        console.warn(`[醫師請假] 第 ${i + 1} 筆沒有顯示：${missing.join('、')}沒填或格式不正確`, r);
+        return;
+      }
+      let sub = cmsText(r.substitute);
+      if (sub.startsWith('無代診')) sub = 'none';                 // 「無代診」「無代診（休診）」都當作無代診
+      else if (sub === doctor) {
+        console.warn(`[醫師請假] 第 ${i + 1} 筆：代診醫師選成請假醫師本人（${doctor}），當作沒有填代診`);
+        sub = '';
+      }
+      // 公告日期：「請假日前 N 個月」和「後台填的發布日期」取較晚的；發布日期晚於請假日就不用
+      let post = monthsBefore(p, LEAVE_MONTHS_AHEAD);
+      const pub = cmsDate(r.published);
+      if (cmsText(r.published) && !parseYmd(pub)) {
+        console.warn(`[醫師請假] 第 ${i + 1} 筆：發布日期格式不正確（${cmsText(r.published)}），改用請假日前一個月`);
+      } else if (parseYmd(pub) && pub > date) {
+        console.warn(`[醫師請假] 第 ${i + 1} 筆：發布日期 ${pub} 晚於請假日 ${date}，改用請假日前一個月`);
+      } else if (parseYmd(pub) && pub > post) {
+        post = pub;
+      }
+      entries.push({ doctor, date, p, sessions, sub, post });
+    });
+
+    // 同一天同一診請假的醫師（找對診醫師時排除）
+    const onLeave = new Set();
+    entries.forEach((e) => e.sessions.forEach((s) => onLeave.add(`${e.date}|${s}|${e.doctor}`)));
+
+    // 2. 每一診的代診醫師
+    function autoSub(e, session) {
+      if (!duty) return '';                                      // 讀不到班表：不自動帶
+      const names = ((duty[session] || {})[e.p.wd] || []).map(cmsText).filter(Boolean);
+      if (!names.includes(e.doctor)) {
+        console.warn(`[醫師請假] ${e.doctor} ${e.date}（${e.p.wd}）${session}在班表上本來就沒有門診，不自動帶代診`);
+        return '';
+      }
+      return names.find((n) => n !== e.doctor && !onLeave.has(`${e.date}|${session}|${n}`)) || '';
+    }
+
+    // 3. 只留顯示期間內的，轉成消息
+    const count = {};
+    return entries
+      .filter((e) => e.post <= today && today <= e.date)
+      .sort((a, b) => a.date.localeCompare(b.date))               // 日期近的在前
+      .map((e) => {
+        const subs = e.sessions.map((s) => (e.sub === 'none' ? '' : (e.sub || autoSub(e, s))));
+        const lines = [];
+        const first = subs[0];
+        if (first && subs.every((x) => x === first)) {
+          lines.push(LEAVE_TEXT.subAll(first));
+        } else {
+          [...new Set(subs.filter(Boolean))].forEach((name) => {
+            const ss = e.sessions.filter((s, k) => subs[k] === name);
+            lines.push(LEAVE_TEXT.subPart(ss.join('、'), name));
+          });
+        }
+        lines.push(LEAVE_TEXT.closing);
+
+        const dateLabel = `${e.p.mo} 月 ${e.p.d} 日（${e.p.wd}）`;
+        count[e.date] = (count[e.date] || 0) + 1;
+        return {
+          id: `news-leave-${e.date}-${count[e.date]}`,
+          date: e.post,                                           // 列表左邊顯示公告日期（不是請假日期）
+          category: LEAVE_TEXT.category,
+          title: LEAVE_TEXT.title(e.doctor, dateLabel, e.sessions.join('、')),
+          content: [],
+          pinned: false,
+          image: '',
+          imageAlt: '',
+          leave: { doctor: e.doctor, dateLabel, sessions: e.sessions, lines },
+        };
+      });
+  }
+
+  // 請假專用卡片（news.html 展開區）
+  function leaveCard(lv) {
+    const mk = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+    const card = mk('article', 'leave-card');
+    const inner = mk('div', 'leave-card-inner');
+    const body = mk('div', 'leave-card-body');
+
+    const doctor = mk('p', 'leave-card-doctor', lv.doctor);
+    doctor.append(mk('small', null, '醫師'));
+    const when = mk('p', 'leave-card-when');
+    lv.sessions.forEach((s) => when.append(mk('span', 'leave-card-session', s)));
+    when.append(mk('span', 'leave-card-off', LEAVE_TEXT.off));   // 「請假」只寫一次，放最後
+    const text = mk('p', 'leave-card-text');
+    lv.lines.forEach((line) => text.append(mk('span', null, line)));
+
+    body.append(doctor, mk('p', 'leave-card-date', lv.dateLabel), when, text);
+    inner.append(mk('h3', 'leave-card-title', LEAVE_TEXT.cardTitle), body);
+    card.append(inner);
+    return card;
   }
 
   // 展開／收合一則消息
